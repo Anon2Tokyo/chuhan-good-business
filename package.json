@@ -1,0 +1,15 @@
+{
+  "name": "chuhan-good-business",
+  "private": true,
+  "version": "0.1.0",
+  "description": "楚汉争霸是门好生意 — 3D 历史黑色幽默策略小游戏（TapTap H5 IAA 广告变现版）",
+  "scripts": {
+    "build": "node scripts/build-web.cjs",
+    "dev": "node scripts/build-web.cjs && node scripts/dev-server.cjs",
+    "models": "node scripts/roster-build.cjs"
+  },
+  "devDependencies": {
+    "three": "0.180.0",
+    "meshoptimizer": "0.24.0"
+  }
+}
