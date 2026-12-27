@@ -4,77 +4,77 @@
   const { clamp: et, rng: ct } = ut,
     V = ut.World,
     St = [
-      { id: "bread", name: "军用口粮", cost: 20, sell: 40, day: 1, blurb: "增援兵力", n: 8 },
-      { id: "blades", name: "自动步枪", cost: 32, sell: 64, day: 1, blurb: "武装步兵", n: 15 },
-      { id: "shields", name: "无源外骨骼", cost: 36, sell: 72, day: 2, blurb: "生命+移速", n: 15 },
-      { id: "powder", name: "迫击炮", cost: 62, sell: 122, day: 3, blurb: "迫击炮轰击", n: 6 },
+      { id: "bread", name: "敖仓粟米", cost: 20, sell: 40, day: 1, blurb: "募兵补员", n: 8 },
+      { id: "blades", name: "青铜戈矛", cost: 32, sell: 64, day: 1, blurb: "换装长兵", n: 15 },
+      { id: "shields", name: "藤甲皮盾", cost: 36, sell: 72, day: 2, blurb: "抗揍提速", n: 15 },
+      { id: "powder", name: "轻型抛石车", cost: 62, sell: 122, day: 3, blurb: "曲射砸阵", n: 6 },
     ],
     F = [
-      { name: "东方联盟", king: "黑尔将军" },
-      { name: "西方协约", king: "维加将军" },
+      { name: "西楚军", king: "项羽" },
+      { name: "汉王军", king: "刘邦" },
     ],
     _t = [
-      { id: "wagon", name: "扩容车队", text: "增加 1 辆补给卡车。", cost: 170, grow: 2, max: 3 },
-      { id: "axle", name: "涡轮柴油", text: "卡车车速提升 14%。", cost: 90, grow: 1.8, max: 3 },
-      { id: "bulk", name: "大宗采购", text: "所有货物进货成本降低 16%。", cost: 80, grow: 1.8, max: 4 },
-      { id: "tongue", name: "军工游说", text: "双方采购出价提高 12%。", cost: 120, grow: 1.8, max: 5 },
+      { id: "wagon", name: "增编辎重队", text: "多置 1 辆官道大车。", cost: 170, grow: 2, max: 3 },
+      { id: "axle", name: "关中良驹", text: "全部辎重车跑得快 14%。", cost: 90, grow: 1.8, max: 3 },
+      { id: "bulk", name: "包圆货源", text: "全线货物进价压低 16%。", cost: 80, grow: 1.8, max: 4 },
+      { id: "tongue", name: "纵横游说", text: "楚汉两家出价抬高 12%。", cost: 120, grow: 1.8, max: 5 },
       {
         id: "bonds",
-        name: "应急信贷",
-        text: "劣势方采购出价提高 30%。",
+        name: "救急拆借",
+        text: "挨打那家肯多出 30% 买货。",
         cost: 110,
         grow: 1.7,
         max: 2,
       },
       {
         id: "crate",
-        name: "扩容货架",
-        text: "单车运载量与售价均提高 15%。",
+        name: "加宽车厢",
+        text: "单车装货量与卖价同涨 15%。",
         cost: 140,
         grow: 1.9,
         max: 3,
       },
       {
         id: "mason",
-        name: "总部加固",
-        text: "修复双方总部并各增加 70 点上限生命。",
+        name: "夯土筑垒",
+        text: "替两家修好大营，城防上限各加 70。",
         cost: 80,
         grow: 1.6,
         max: 6,
       },
       {
         id: "orders",
-        name: "伪造撤军",
-        text: "获得 1 次迫使领先方撤军的伪造指令。",
+        name: "假传军报",
+        text: "备好 1 份加急假报，逼占优那家撤兵。",
         cost: 70,
         grow: 1.5,
         max: 99,
       },
-      {id:"plating", name:"装甲驾驶室", text:"每辆发车卡车额外获得 30 点生命。", cost:98, grow:1.6, max:2, day:3},
-      {id:"service", name:"维保合同", text:"防空系统销售与补弹利润提高 35%。", cost:95, grow:1.7, max:3, day:2},
-      {id:"engineers", name:"野战工兵", text:"每次后勤送达修复总部 10 点生命。", cost:145, grow:1.8, max:2, day:5},
+      {id:"plating", name:"包铁车辕", text:"每辆发出的辎重车多扛 30 点流矢。", cost:98, grow:1.6, max:2, day:3},
+      {id:"service", name:"长年包修", text:"卖城防器械与补箭矢的赚头涨 35%。", cost:95, grow:1.7, max:3, day:2},
+      {id:"engineers", name:"随行木匠", text:"每送达一车粮草，顺手给大营修 10 点城防。", cost:145, grow:1.8, max:2, day:5},
     ],
     defenses = [
-      {id:'ciws', name:'近防炮', cost:180, margin:120, capacity:48, threat:'炮兵火力',
-        text:'拦截来袭炮弹；升级后还可拦截火箭弹、战机和无人机。'},
-      {id:'dome', name:'铁穹系统', cost:320, margin:200, capacity:24, threat:'火箭弹',
-        text:'拦截炮弹、火箭弹与制导导弹。'},
-      {id:'laser', name:'激光防空', cost:480, margin:300, capacity:48, threat:'无人机',
-        text:'每拦截一架无人机消耗 1 格电池。'},
-      {id:'patriot', name:'爱国者', cost:640, margin:400, capacity:18, threat:'作战飞机',
-        text:'锁定暴露的作战飞机，包括 AC-130 炮艇机。'}
+      {id:'ciws', name:'连发防城弩', cost:180, margin:120, capacity:48, threat:'抛石重器',
+        text:'拦打来袭石弹；升阶后连火箭、火鸢和飞舟一块打。'},
+      {id:'dome', name:'八牛巨弩阵', cost:320, margin:200, capacity:24, threat:'火龙火箭',
+        text:'专拦抛石、一窝蜂火箭与飞舟火弹。'},
+      {id:'laser', name:'阳燧镜台', cost:480, margin:300, capacity:48, threat:'墨家火鸢',
+        text:'聚日火烧落扑阵火鸢，每烧一只耗 1 份火晶。'},
+      {id:'patriot', name:'追风重床弩', cost:640, margin:400, capacity:18, threat:'空中飞舟',
+        text:'专钉露形的大型战鸢与天枢巨舰。'}
     ],
     at = [
-      [-1 / 0, "义务搬运工"],
-      [0, "自由货运商"],
-      [1e3, "仓库经纪人"],
-      [4e3, "优选供应商"],
-      [12e3, "防务承包商"],
-      [24e3, "战争财阀"],
-      [38e3, "军需大臣"],
-      [6e4, "和谈头号公敌"],
-      [85e3, "军工复合体本人"],
-      [1e5, "万亿战争大亨"],
+      [-1 / 0, "赔本脚夫"],
+      [0, "行商货郎"],
+      [1e3, "盐铁牙人"],
+      [4e3, "敖仓掌柜"],
+      [12e3, "关中大贾"],
+      [24e3, "乱世财主"],
+      [38e3, "治粟内史"],
+      [6e4, "鸿沟停战头号死敌"],
+      [85e3, "吕不韦再世"],
+      [1e5, "楚汉幕后真天子"],
     ],
     G = (r) => {
       let t = 0;
@@ -145,41 +145,41 @@
     gt = [
       {
         id: "rain",
-        name: "暴雨洪涝",
-        text: "洪水使卡车减速 25%，每车火力支援半数受潮报废。",
-        brief: "车速降低、火力减半",
+        name: "秋雨泥泞",
+        text: "官道发泥，辎重车慢两成半，重器火药淋潮折半。",
+        brief: "车慢、火器折半",
       },
       {
         id: "harvest",
-        name: "物资过剩",
-        text: "救援机构重复下单，后勤补给进货价半价。",
-        brief: "后勤半价",
+        name: "关中大熟",
+        text: "新粮堆满敖仓，粮草进价直接砍半。",
+        brief: "粮草半价",
         kind: 1,
       },
       {
         id: "inspection",
-        name: "电台核验",
-        text: "总部逐条核验无线电指令，今日无法使用伪造撤军。",
-        brief: "禁用伪造撤军",
+        name: "虎符对勘",
+        text: "两军严核军令印信，今日假传军报行不通。",
+        brief: "禁用假军报",
       },
       {
         id: "payday",
-        name: "军费拨款",
-        text: "领先方获得额外预算，收购溢价更高。",
-        brief: "领先溢价更高",
+        name: "犒赏三军",
+        text: "占优那家刚开府库，买货出手格外阔绰。",
+        brief: "胜方加价",
         kind: 1,
       },
       {
         id: "audit",
-        name: "财务审计",
-        text: "领先方必须上交发票，常规溢价大幅缩水。",
-        brief: "领先溢价缩水",
+        name: "萧何核账",
+        text: "军需账目查得紧，占优一方不再乱给高价。",
+        brief: "胜方压价",
       },
       {
         id: "auction",
-        name: "疯狂急单",
-        text: "双方不断发出优先急单，及时送达可获高额溢价。",
-        brief: "急单频繁",
+        name: "烽火加急",
+        text: "两营催货的羽檄不断，赶上急单赚得盆满钵满。",
+        brief: "急单不断",
         kind: 1,
       },
     ],
@@ -189,53 +189,53 @@
       {
         id: "secrets",
         make: (r, t, a) => ({
-          from: F[t].name,
+          from: F[t].name + "细作",
           text: [
-            `我们愿出 ${ut.fmt(a)} 买一份${F[1 - t].name}的简报复印件，封面撕掉就行。`,
-            `${F[1 - t].name}最新战报写了什么？给份摘要，${ut.fmt(a)} 立刻到账。`,
-            `我们有 ${ut.fmt(a)}，你有${F[1 - t].name}的作战计划。做笔交易？`,
+            `出 ${ut.fmt(a)}，把${F[1 - t].name}的布防竹简誊一份给我，落款刮掉就行。`,
+            `${F[1 - t].name}明早打算从哪路出兵？透个底，${ut.fmt(a)} 现钱奉上。`,
+            `我带了 ${ut.fmt(a)}，你那儿压着${F[1 - t].name}的粮道图。换不换？`,
           ],
-          hint: `${F[t].name} 在 11 秒内伤害提高 35%。`,
-          a: "出售情报",
-          b: "婉拒",
+          hint: `${F[t].name} 11 秒内杀伤涨 35%。`,
+          a: "卖他图",
+          b: "免谈",
         }),
         a(r, t) {
           return (
             r.earn(t.n),
             (r.k[t.s].rally = Math.max(r.k[t.s].rally, 11)),
             [
-              `${F[t.s].name} 将你的简报归档为“公开情报”。`,
-              `${F[t.s].name} 连脚注都逐字研读。`,
-              `${F[t.s].name} 感谢某匿名行业伙伴的支持。`,
+              `${F[t.s].name}把买来的竹简贴进了中军帅帐。`,
+              `${F[t.s].name}连你随手涂的算账草稿都当兵法研读。`,
+              `${F[t.s].name}夸某位不愿具名的掌柜深明大义。`,
             ]
           );
         },
         b: () => [
-          "你勉强多守了一天保密协议。",
-          "战报继续保密，你的要价也一样。",
-          "你守住了底线：同一份计划不能卖两次。",
+          "商行规矩还在：起码今天没卖客人的底细。",
+          "竹简锁回暗匣，明儿再看能不能卖更高价。",
+          "咱做正经买卖，一张图不能当场卖两回。",
         ],
       },
       {
         id: "deserters",
         make: () => ({
-          from: "十二名预备役",
+          from: "十二名流散壮丁",
           text: [
-            "我们拿到两份调令，只有一辆大巴。这十二个人归哪边？",
-            "我们连队被转包给私人承包商了，好像就是你。去哪儿报到？",
-            "人事处电话排队三天了，快帮我们选个基地，手机要没电了。",
+            "两家抓丁的差役刚走，咱十二个兄弟蹲在官道口，掌柜指条明路，投哪家？",
+            "原说好去修敖仓，结果路断了。咱十二人扛着锄头，你给派去哪边领饷？",
+            "听说两边都管饱饭，咱哥儿十二个拿不准主意，掌柜你给掂量掂量。",
           ],
-          hint: "你选中的一方立即获得 12 名援军。",
-          a: "东方联盟",
-          b: "西方协约",
+          hint: "选哪家，哪家立得 12 名生力军。",
+          a: "送西楚军",
+          b: "送汉王军",
         }),
         a(r) {
           return (
             (r.k[0].queue += 12),
             [
-              "大巴把十二名预备役卸在了东方联盟总部。",
-              "东方联盟白捡了十二个人，发薪日再说吧。",
-              "东方联盟收到了十二名士兵和一部没电的手机。",
+              "十二条壮汉扛着麻袋进了彭城大营。",
+              "西楚军白捡十二个壮丁，先发矛、饷银下月再说。",
+              "霸王点了个头，十二人当场编进前哨。",
             ]
           );
         },
@@ -243,9 +243,9 @@
           return (
             (r.k[1].queue += 12),
             [
-              "大巴把十二名预备役卸在了西方协约总部。",
-              "西方协约白捡了十二个人，发薪日再说吧。",
-              "西方协约收到了十二名士兵和一部没电的手机。",
+              "十二条壮汉揣着干粮进了荥阳大营。",
+              "汉王军乐呵呵收下十二人，萧何当场造了花名册。",
+              "十二名壮丁进了汉营，先喝上了一碗热粟米粥。",
             ]
           );
         },
@@ -255,75 +255,75 @@
         when: (r) => !r.pact && !r.job,
         make: (r, t, a, e = pt(a * 1.4)) => ({
           n: e,
-          from: F[t].name,
+          from: F[t].name + "军需官",
           text: [
-            `预付 ${ut.fmt(e)}，只要你 15 秒内不给${F[1 - t].name}发货。`,
-            `法务想要排他协议：把${F[1 - t].name}移出路线 15 秒，马上拿走 ${ut.fmt(e)}。`,
-            `就叫临时禁运吧，15 秒不给${F[1 - t].name}发车，现结 ${ut.fmt(e)}。`,
+            `先拍 ${ut.fmt(e)} 定金，只要你 15 秒内断了${F[1 - t].name}的货。`,
+            `帐下谋士要签独卖契：歇 15 秒别给${F[1 - t].name}发车，这 ${ut.fmt(e)} 归你。`,
+            `封道 15 秒，别让一粒米进${F[1 - t].name}大营，现结 ${ut.fmt(e)}。`,
           ],
-          hint: `提前向${F[1 - t].name}发货将罚款 ${ut.fmt(e * 2)}。`,
-          a: "签署协议",
-          b: "拒绝",
+          hint: `15 秒内敢给${F[1 - t].name}发货，倒赔 ${ut.fmt(e * 2)}。`,
+          a: "画押收钱",
+          b: "不签",
         }),
         a(r, t) {
           return (
             r.earn(t.n),
             (r.pact = { ban: 1 - t.s, t: 15, fine: t.n * 2 }),
-            `15 秒内不得向${F[1 - t.s].name}发车。`
+            `15 秒内莫往${F[1 - t.s].name}发车。`
           );
         },
         b: () => [
-          "你的忠诚依然按车零售。",
-          "律师气得在合同里加了一条精神损失费。",
-          "禁运提案还没出门就凉了。",
+          "敖仓栈的门朝两面开，谁的钱都一样香。",
+          "军需官甩袖而去，骂你见钱眼开。",
+          "断粮的契约还没盖印就退回去了。",
         ],
       },
       {
         id: "clerk",
         when: (r) => r.orders < 1 && r.day >= r.clerkDay,
         make: (r, t, a) => ({
-          from: "电台报务员",
+          from: "驿站书吏",
           text: [
-            `多出一组撤军密电码。给 ${ut.fmt(Math.round(a * 0.7))}，我就当没听过你的声音。`,
-            `总部多打了一张授权单。给我 ${ut.fmt(Math.round(a * 0.7))}，我帮你填名。`,
-            `${ut.fmt(Math.round(a * 0.7))} 帮你发一条伪造撤军指令，就当跨区漫游费。`,
+            `多盖了一方中军火漆印。给 ${ut.fmt(Math.round(a * 0.7))}，这卷空白急报你拿去填。`,
+            `昨夜多刻了半块木鱼符。出 ${ut.fmt(Math.round(a * 0.7))}，我帮你送一封退兵假报。`,
+            `${ut.fmt(Math.round(a * 0.7))} 买我糊涂一回，驿马替你把假军令跑一趟。`,
           ],
-          hint: "获得 1 次伪造撤军指令。",
-          a: "买下密电",
-          b: "举报他",
+          hint: "得 1 份「假传军报」。",
+          a: "买下急报",
+          b: "轰出去",
         }),
         can: (r, t) => r.purse >= Math.round(t.n * 0.7) + r.breadMin(),
         a(r, t) {
           const a = Math.round(t.n * 0.7);
-          return r.earn(-a), r.orders++, "已获得 1 次伪造撤军指令。";
+          return r.earn(-a), r.orders++, "暗匣多了一卷「假传军报」。";
         },
         b: () => [
-          "总部把报务员调去了没信号的值班室。",
-          "报务员现在有大把时间写检讨了。",
-          "总部对漫游费展开了全面调查。",
+          "书吏吓得缩回驿站，连夜把刻刀扔进了鸿沟。",
+          "你摆出一副清白掌柜模样，把人打发走了。",
+          "驿站连夜贴出告示：严禁私借公马。",
         ],
       },
       {
         id: "truce",
         when: (r) => !r.k[0].rout && !r.k[1].rout,
         make: (r, t, a) => ({
-          from: "和平特使",
+          from: "鸿沟说客",
           text: [
-            `双方同意停火了。只要 ${ut.fmt(Math.round(a * 0.6))}，我可以推迟宣布。`,
-            `停火马上生效。付 ${ut.fmt(Math.round(a * 0.6))} 咨询费，我制造点“技术故障”。`,
-            `和谈很顺利。给我 ${ut.fmt(Math.round(a * 0.6))}，我就对外宣布时间不够。`,
+            `两家正商量割鸿沟议和呢！给 ${ut.fmt(Math.round(a * 0.6))}，我去把和书念岔气。`,
+            `陆贾马上要递停战表。出 ${ut.fmt(Math.round(a * 0.6))} 茶钱，我挑两句刺让两边再骂起来。`,
+            `停战文书就差盖章。给我 ${ut.fmt(Math.round(a * 0.6))}，我当场把砚台打翻。`,
           ],
-          hint: "停火会使双方同时后撤 3.5 秒。",
-          a: "允许停火",
-          b: "贿赂特使",
+          hint: "放任议和，两军会同时后撤 3.5 秒。",
+          a: "随他议和",
+          b: "打点搅局",
         }),
         can: () => !0,
         canB: (r, t) => r.purse >= Math.round(t.n * 0.6) + r.breadMin(),
         a(r) {
-          return (r.k[0].rout = r.k[1].rout = W.TRUCE), "双方暂时后撤，特使趁机拍了张合影。";
+          return (r.k[0].rout = r.k[1].rout = W.TRUCE), "两军暂歇干戈，说客美滋滋喝了一壶庆功酒。";
         },
         b(r, t) {
-          return r.earn(-Math.round(t.n * 0.6)), "特使宣布进入下一轮漫长谈判。";
+          return r.earn(-Math.round(t.n * 0.6)), "说客三言两语激怒主帅，和书当场撕成了碎条。";
         },
       },
       {
@@ -337,15 +337,15 @@
           return {
             w: t,
             fee: a,
-            from: "野鸡检查站",
+            from: "彭越游骑",
             text: [
-              `我们拦下了你发往${F[t.side].name}的${t.load.name}。交 ${ut.fmt(a)} 抬杆放行。`,
-              `发往${F[t.side].name}的${t.load.name}缺通行证，我们刚定价 ${ut.fmt(a)}。`,
-              `新设收费站！交 ${ut.fmt(a)} 才能把这车${t.load.name}送到${F[t.side].name}。`,
+              `发往${F[t.side].name}的那车${t.load.name}被咱拦在渡口了。留 ${ut.fmt(a)} 买路钱放车。`,
+              `借道鸿沟不拜码头？交 ${ut.fmt(a)}，这车${t.load.name}准你运进${F[t.side].name}。`,
+              `渡口新设了过境税！拿 ${ut.fmt(a)} 来，放你这车${t.load.name}过河。`,
             ],
-            hint: `拒绝或超时将损失货物及 ${ut.fmt(t.price)} 销售额。`,
-            a: "交过路费",
-            b: "拒绝",
+            hint: `不给或拖过时辰，这车货白搭，少赚 ${ut.fmt(t.price)}。`,
+            a: "破财放行",
+            b: "硬顶不给",
           };
         },
         open(r, t) {
@@ -357,9 +357,9 @@
             r.earn(-t.fee),
             (t.w.held = !1),
             [
-              "栏杆抬起，卡车继续前行。",
-              "卡车刚过路障，通行证就“过期”了。",
-              "司机拿到了一张写在罚单背面的收据。",
+              "游骑接过钱袋一挥手，辎重车扬鞭过桥。",
+              "车轮刚过渡口，那张路引便作废了。",
+              "车夫兜里多了一张草草画押的收条。",
             ]
           );
         },
@@ -369,7 +369,7 @@
             (t.w.state = "back"),
             (r.profit -= t.w.cost),
             (r.today.profit -= t.w.cost),
-            `检查站扣下了${t.w.load.name}，卡车空车返航。`
+            `游骑扣下了这车${t.w.load.name}，空车灰溜溜赶回栈里。`
           );
         },
       },
@@ -383,27 +383,27 @@
           return {
             pay: e,
             size: n,
-            from: `${F[t].name}后勤处`,
+            from: `${F[t].name}粮台`,
             text: [
-              `20 秒后盘点库存！在这之前送到 ${n} 车货，额外奖励 ${ut.fmt(e)}。`,
-              `仓库空了但报表写满了。20 秒内送达 ${n} 车货，加奖 ${ut.fmt(e)}。`,
-              `部长 20 秒后视察。填满 ${n} 车货，额外给 ${ut.fmt(e)}。`,
+              `大王 20 秒后要巡仓！赶在那之前送来 ${n} 车货，另赏 ${ut.fmt(e)}。`,
+              `库里老鼠都饿哭了，账本却写着满仓。20 秒内塞进 ${n} 车货，加赏 ${ut.fmt(e)}。`,
+              `监军 20 秒后查库。只要送够 ${n} 车货充数，再给你 ${ut.fmt(e)} 辛苦钱。`,
             ],
-            hint: `任意货物均计入。逾期将罚款 ${ut.fmt(e)}。`,
-            a: "接下急单",
-            b: "放弃",
+            hint: `啥货都算数。误了时辰倒罚 ${ut.fmt(e)}。`,
+            a: "接这急活",
+            b: "推掉",
           };
         },
         a(r, t) {
           return (
             (r.job = { side: t.s, left: t.size, size: t.size, t: 20, pay: t.pay }),
-            `20 秒内向${F[t.s].name}交付 ${t.size} 车货。`
+            `20 秒内往${F[t.s].name}赶送 ${t.size} 车货。`
           );
         },
         b: () => [
-          "后勤处推迟了库存盘点。",
-          "报表依旧漂亮，货架依旧空空。",
-          "部长改去视察停车场了。",
+          "粮台只好称病推了巡仓。",
+          "账本依旧齐整，仓里依旧跑老鼠。",
+          "监军转头去查马厩草料了。",
         ],
       },
       {
@@ -416,28 +416,28 @@
           return {
             win: e,
             lose: n,
-            from: "班克斯上校",
+            from: "关中赌坊掌柜",
             text: [
-              `我押 ${ut.fmt(e)} 赌${F[t].name}日落时依然领先，你敢拿 ${ut.fmt(n)} 对赌吗？`,
-              `军官赌局看好${F[t].name}。我出 ${ut.fmt(e)}，你出 ${ut.fmt(n)}，玩一把？`,
-              `我的养老金全压在${F[t].name}上了。我押 ${ut.fmt(e)}，你跟 ${ut.fmt(n)}？`,
+              `我押 ${ut.fmt(e)} 赌日落时${F[t].name}压着对面打，你敢压 ${ut.fmt(n)} 赌翻盘吗？`,
+              `坊间盘口一边倒看好${F[t].name}。我出 ${ut.fmt(e)}，你拿 ${ut.fmt(n)} 买个冷门？`,
+              `我把棺材本都押在${F[t].name}身上了。我押 ${ut.fmt(e)}，你跟 ${ut.fmt(n)} 玩一把？`,
             ],
-            hint: `日落前 3 秒若${F[1 - t].name}领先，则你赢。`,
-            a: "接下赌局",
-            b: "婉拒",
+            hint: `日落前 3 秒若${F[1 - t].name}反超，你赢走彩头。`,
+            a: "落注对赌",
+            b: "不赌",
           };
         },
         can: (r, t) => r.purse >= t.lose + r.breadMin(),
         a(r, t) {
           return (
             (r.bet = { side: 1 - t.s, win: t.win, lose: t.lose }),
-            `你现在和${F[1 - t.s].name}的领先利益绑定了。`
+            `你把赌注全压在了${F[1 - t.s].name}日落翻盘上。`
           );
         },
         b: () => [
-          "上校自己跟自己对赌还输了。",
-          "上校把彩池端回了军官食堂。",
-          "上校的养老金松了口气。",
+          "赌坊掌柜只好自己跟自己掷骰子解闷。",
+          "庄家把筹码揣回袖口，嘟囔你太稳当。",
+          "掌柜长舒一口气，他的棺材本暂时保住了。",
         ],
       },
       {
@@ -447,15 +447,15 @@
           const e = pt(a * 0.8);
           return {
             fee: e,
-            from: "车队维修厂",
+            from: "官道马贩",
             text: [
-              `弄到一批赛车级柴油，打包价 ${ut.fmt(e)}。别让质保处知道。`,
-              `只要 ${ut.fmt(e)}，我给车队打点鸡血，让司机扶稳咖啡杯。`,
-              `翻出个写着“仅限测试”的油桶。${ut.fmt(e)}，你们车队帮忙测一下？`,
+              `刚从北地倒腾来一批烈性豆料，要价 ${ut.fmt(e)}，马吃了能跑出残影。`,
+              `只要 ${ut.fmt(e)}，换一茬西域汗血拉车，叫车夫抓紧缰绳别甩下去。`,
+              `熬了锅秘制醒神马药，${ut.fmt(e)} 卖你，管保车队飞着过鸿沟。`,
             ],
-            hint: "卡车车速翻倍，持续 20 秒。",
-            a: "购买加速",
-            b: "算了",
+            hint: "全部辎重车提速一倍，撑 20 秒。",
+            a: "买料催马",
+            b: "免了",
           };
         },
         can: (r, t) => r.purse >= t.fee + r.breadMin(),
@@ -464,16 +464,16 @@
             r.earn(-t.fee),
             (r.haste = 20),
             [
-              "时速表指针直接爆表。",
-              "所有车载杯架都在首测中阵亡。",
-              "测试非常成功，手续还在补办。",
+              "车轮滚得冒烟，官道上只剩一溜黄尘。",
+              "车夫死死抱住车辕，一路嚎着冲过鸿沟。",
+              "豆料确实够劲，就是马匹回栈后直打响鼻。",
             ]
           );
         },
         b: () => [
-          "你的车辆质保又多活了一天。",
-          "司机们端着咖啡向你表示感谢。",
-          "油桶被重新藏回了车库后面。",
+          "老马们松了口气，继续慢悠悠啃草。",
+          "车夫谢你留他一条老命。",
+          "马贩拎着料袋转头找别人兜售去了。",
         ],
       },
       {
@@ -483,15 +483,15 @@
           const e = pt(a);
           return {
             pay: e,
-            from: "新闻办公室",
+            from: "行营礼官",
             text: [
-              `部长想坐补给卡车拍张照，绕营区一圈，给 ${ut.fmt(e)}。`,
-              `宣传车队镜头里还差一辆卡车凑数，借我们用一下，付 ${ut.fmt(e)}。`,
-              `部长想体验普通士兵的出行，${ut.fmt(e)} 借辆普通卡车。`,
+              `大王誓师缺辆气派的仪仗大车绕阵一圈，借你一辆，赏 ${ut.fmt(e)}。`,
+              `刚打胜仗要办凯旋礼，车仗凑不齐，租你一辆闲车撑场子，给 ${ut.fmt(e)}。`,
+              `谋士说要演一出“粮草绵延十里”给对面看，${ut.fmt(e)} 借你一辆空车晃悠。`,
             ],
-            hint: "立即收款，但有 1 辆卡车至少离队 24 秒。",
-            a: "出借卡车",
-            b: "拒绝",
+            hint: "现钱立刻到手，但 1 辆车至少被借走 24 秒。",
+            a: "借他撑场",
+            b: "不借",
           };
         },
         can: (r) => !!r.idle(),
@@ -512,16 +512,16 @@
               wanted: !1,
             }),
             [
-              "部长绕了一整圈都在冲无人机挥手。",
-              "你的卡车登上了晚间新闻。",
-              "一辆普通卡车带着夸张的仪仗队出发了。",
+              "大车披红挂彩绕阵三圈，看着倒真像装满了金银。",
+              "对面哨探果然被那辆空车唬住了半晌。",
+              "车夫混了一顿仪仗酒肉，美滋滋赶车兜风去了。",
             ]
           );
         },
         b: () => [
-          "部长退而求其次，坐进纸板车头摆拍。",
-          "摄制组只好拉近镜头装作车队很长。",
-          "部长照旧坐直升机走了。",
+          "礼官只好叫木匠临时扎了辆纸马车充数。",
+          "仪仗队只好排成单列，假装队伍很长。",
+          "礼官悻悻回去，改让步卒徒步喊口号了。",
         ],
       },
       {
@@ -532,15 +532,15 @@
           const e = pt(a);
           return {
             fee: e,
-            from: "电台监听员",
+            from: "暗哨斥候",
             text: [
-              `我录下了你伪造的 ${r.forged} 条撤军指令。付 ${ut.fmt(e)}，录音就不会出现在简报里。`,
-              `你那 ${r.forged} 条假指令背景音都一样。给 ${ut.fmt(e)}，不然我就交给总部。`,
-              `你那 ${r.forged} 条假指令结尾都说“感谢惠顾”。${ut.fmt(e)} 买我弄丢这盘磁带。`,
+              `你伪造的那 ${r.forged} 份退兵急报，字迹全是一个账房写的。给 ${ut.fmt(e)}，我把底稿烧了。`,
+              `那 ${r.forged} 份假军令落款都沾着你们商行的油墨味。拿 ${ut.fmt(e)} 封口，不然我呈给主帅。`,
+              `你写那 ${r.forged} 份假报末尾还顺手写了个“货款月结”。${ut.fmt(e)} 买我闭嘴。`,
             ],
-            hint: `拒绝或超时后，伪造撤军效果将从 ${r.fooled().toFixed(1)}s 降至 ${r.fooled(2).toFixed(1)}s。`,
-            a: "交封口费",
-            b: "随他曝光",
+            hint: `不给钱或超时，假军报撤退时长从 ${r.fooled().toFixed(1)}s 跌到 ${r.fooled(2).toFixed(1)}s。`,
+            a: "塞封口钱",
+            b: "随他去告",
           };
         },
         can: (r, t) => r.purse >= t.fee + r.breadMin(),
@@ -548,14 +548,14 @@
           return (
             r.earn(-t.fee),
             [
-              "监听员报告录音出现了“遗憾的空白”。",
-              "监听员把背景音推给了路过的出租车。",
-              "磁带神秘失踪。感谢惠顾。",
+              "斥候回营禀报：竹简路上被雨水泡糊，认不清字。",
+              "底稿当场化作一撮灰，斥候揣着银子走了。",
+              "此事再没人提，账房以后也不敢乱写“货款月结”了。",
             ]
           );
         },
         b(r) {
-          return (r.forged += 2), "双方总部现在都能听出你的嗓音了。";
+          return (r.forged += 2), "两军帅帐如今一看你的笔迹就冷笑。";
         },
       },
       {
@@ -569,17 +569,17 @@
           return {
             x: e,
             y: n,
-            from: "气象预测科",
+            from: "太史占卜官",
             text: t
               ? [
-                  "明天有两个好兆头，版面只能登一个，你挑哪个？",
-                  "明天怎么看都发财，选一个上报领导吧。",
-                  "两个模型结论不同，但都利好生意，选一个？",
+                  "明儿卜出两支上上签，竹简只写得下一支，掌柜挑哪条？",
+                  "明日星象大旺商行，两个好兆头你定一个报上去。",
+                  "龟甲裂出两条财路，你明天更盼哪一出？",
                 ]
               : [
-                  "明天不好过，总部午饭前要报告，选个不那么头疼的吧。",
-                  "明天有一个坏消息和另一个坏消息，选一个发通告。",
-                  "两个预测都不太妙，你明天更能忍哪一个？",
+                  "明日卦象不大妙，大王午饭前要听奏报，挑个轻点的吧。",
+                  "明儿横竖得挨一刀，两个坏天时你更扛得住哪个？",
+                  "两支都是下签，掌柜你挑个没那么硌牙的。",
                 ],
             hint: `${e.name}：${e.brief}。${n.name}：${n.brief}。`,
             a: e.name,
@@ -587,10 +587,10 @@
           };
         },
         a(r, t) {
-          return (r.tomorrow = t.x), `明日预测已更新为「${t.x.name}」。`;
+          return (r.tomorrow = t.x), `明日天时定作「${t.x.name}」。`;
         },
         b(r, t) {
-          return (r.tomorrow = t.y), `明日预测已更新为「${t.y.name}」。`;
+          return (r.tomorrow = t.y), `明日天时定作「${t.y.name}」。`;
         },
       },
       {
@@ -602,22 +602,22 @@
           return {
             from: F[t].king,
             text: [
-              `你最近 ${e} 车货里，${F[t].name}只收到 ${a || "0"} 车。戴上我们的勋章，让镜头看看你站哪边。`,
-              `过去 ${e} 批货只有 ${a || "0"} 批给了${F[t].name}，财政部还是想给你颁枚勋章。`,
-              `最近 ${e} 车我们只分到 ${a || "0"} 车。戴上${F[t].name}勋章，咱们翻篇重来。`,
+              `你最近 ${e} 车货，只分给${F[t].name} ${a || "0"} 车。挂上孤赏的匾额，让对面瞧瞧你向着谁。`,
+              `连着 ${e} 趟车才给${F[t].name}送了 ${a || "0"} 趟，孤还是封你个御用皇商，敢不敢接？`,
+              `近来 ${e} 车货里我们只沾了 ${a || "0"} 车。收下${F[t].name}的赏赐，旧账一笔勾销。`,
             ],
-            hint: `今日${F[t].name}出价提高 25%，${F[1 - t].name}出价降低 25%。`,
-            a: "佩戴勋章",
-            b: "婉拒",
+            hint: `今日${F[t].name}出价涨 25%，${F[1 - t].name}压价 25%。`,
+            a: "领赏挂匾",
+            b: "推辞不受",
           };
         },
         a(r, t) {
-          return (r.medal = t.s), `${F[1 - t.s].name}在晚间新闻上看到了那枚勋章。`;
+          return (r.medal = t.s), `${F[1 - t.s].name}探马一眼就看见了你门头上新挂的金匾。`;
         },
         b: () => [
-          "你赶紧躲到了最近的卡车后面。",
-          "财政部取消了授勋仪式，独吞了蛋糕。",
-          "你把勋章原封不动留在了快递箱里。",
+          "你连连拱手称不敢当，一溜烟躲进了粮垛后面。",
+          "使者把金匾抱回大营，脸色铁青。",
+          "你客气地把匾额锁进地窖，谁也不得罪。",
         ],
       },
     ],
@@ -628,10 +628,10 @@
           return (
             (t.queue += e),
             [
-              `${F[t.i].name}新签了一批雇佣兵。`,
-              `一车雇佣兵下错高速口，${F[t.i].name}直接全收了。`,
-              `${F[t.i].name}开出签字费，新兵排起了长队。`,
-              `${F[t.i].name}把正在团建的预备役全召回了。`,
+              `${F[t.i].name}刚收编了一伙关东游侠。`,
+              `一队过路乡勇走岔了官道，被${F[t.i].name}顺手全收进营了。`,
+              `${F[t.i].name}许诺入伍分田，营门外排起长队。`,
+              `${F[t.i].name}把周边县里的守卒全调上前线了。`,
             ]
           );
         },
@@ -642,10 +642,10 @@
           return (
             (t.rally = Math.min(13,9+r.day)),
             [
-              `${F[t.i].king}批准加班费，${F[t.i].name}火力更猛。`,
-              `${F[a.i].name}在直播里嘲笑${F[t.i].name}吉祥物，后者怒火中烧。`,
-              `${F[t.i].name}取消晨会，全军士气大振。`,
-              `${F[t.i].king}承诺打完放长假，${F[t.i].name}战力飙升。`,
+              `${F[t.i].king}亲赐烈酒牛肉，${F[t.i].name}嗷嗷往前冲。`,
+              `${F[a.i].name}阵前叫骂太难听，${F[t.i].name}红着眼杀出去了。`,
+              `${F[t.i].name}传下军令“破敌免赋三年”，士气暴涨。`,
+              `${F[t.i].king}拔剑誓师，${F[t.i].name}战力陡增。`,
             ]
           );
         },
@@ -657,10 +657,10 @@
           return (
             (a.plague = 8),
             [
-              `${F[a.i].name}征兵暂停 8 秒！交付后勤物资可立即恢复。`,
-              `${F[a.i].name}发薪系统宕机，送后勤或等待 8 秒恢复征兵。`,
-              `${F[a.i].name}新兵被困 8 秒，送一车后勤即可放行。`,
-              `${F[a.i].name}新兵营关闭 8 秒，后勤送达可立即重开。`,
+              `${F[a.i].name}断炊闹肚子，停募 8 秒！快送粮草解围。`,
+              `${F[a.i].name}军饷发岔了，送一车粮草或等 8 秒恢复募兵。`,
+              `${F[a.i].name}新兵卡在渡口 8 秒，送粮过去立刻放行。`,
+              `${F[a.i].name}营中起了楚歌人心惶惶，送粮草立稳军心。`,
             ]
           );
         },
@@ -672,10 +672,10 @@
             r.stock(t, r.item(1,1), e),
             (t.queue += Math.round(e * 0.6)),
             [
-              `${F[t.i].name}打开备用军火库，更多步枪与新兵正在赶来。`,
-              `${F[t.i].name}一批“失踪”的步枪和兵员突然冒了出来。`,
-              `${F[t.i].name}取消阅兵，部队与步枪直奔前线。`,
-              `${F[t.i].name}翻出一批多余步枪，连搬运工都被拉壮丁了。`,
+              `${F[t.i].name}撬开了秦朝留下的旧武库，戈矛与新卒齐出。`,
+              `${F[t.i].name}地窖里翻出一批陈年青铜戈，火夫都发了一把。`,
+              `${F[t.i].name}撤了仪仗卫队，连人带兵器全压上前线。`,
+              `${F[t.i].name}在河滩掘出一批旧秦军械，顺手又拉了批壮丁。`,
             ]
           );
         },
@@ -687,10 +687,10 @@
           return (
             r.stock(t, r.item(3), 2 + Math.round(e * 0.12)),
             [
-              `${F[t.i].name}呼叫了额外火力支援。`,
-              `${F[t.i].name}拆开了写着“办公用品”的托盘，里面全是炮弹。`,
-              `${F[t.i].name}军需官手抖多下了一单炮火，财务居然全批了。`,
-              `${F[t.i].name}取消演习，火力支援全部转投前线。`,
+              `${F[t.i].name}从后方调来了一批额外重器。`,
+              `${F[t.i].name}拆开写着“盐巴”的木箱，里头全塞着石弹火药。`,
+              `${F[t.i].name}工匠连夜赶造出一批重器，直接推上了土坡。`,
+              `${F[t.i].name}截胡了一支过路商队，白捡几车重火器。`,
             ]
           );
         },
@@ -703,10 +703,10 @@
           return (
             (r.k[t].rout = 2.5 + 0.1 * r.day),
             [
-              `${F[t].name}把全军叫回去拍集体照了。`,
-              `演习被误当成真撤军，${F[t].name}正在后撤。`,
-              `${F[t].name}突然搞突击点名，前线全往回跑。`,
-              `${F[t].name}食堂现磨咖啡出锅，整条战线都往回冲了。`,
+              `${F[t].name}后营误传“大王赏酒”，前排全掉头往回跑。`,
+              `鸣金官打了个盹敲错锣，${F[t].name}听令收兵了。`,
+              `${F[t].name}大营忽然起烟，前线以为失火纷纷回救。`,
+              `${F[t].name}传令兵把“冲锋”喊岔了音，整条战线往回撤。`,
             ]
           );
         },
@@ -718,10 +718,10 @@
             (t.demand = t.demand.map((n) => n * 1.5)),
             (t.queue += Math.round(e * 0.5)),
             [
-              `${F[t.i].name}账上多出一笔结余，扩招并提高出价。`,
-              `${F[t.i].name}应急经费到账，扩招与采购价齐涨。`,
-              `${F[t.i].name}开始对瓶装水征税，军费充裕、出价上涨。`,
-              `${F[t.i].name}自己中标了自己的重建合同，出价暴涨。`,
+              `${F[t.i].name}刚抄了座秦代钱库，扩军又加价。`,
+              `${F[t.i].name}后方豪绅献金助饷，出手阔绰了不少。`,
+              `${F[t.i].name}加征盐铁税，钱袋鼓了、买货价猛涨。`,
+              `${F[t.i].name}变卖了咸阳战利品，连招新兵兼抬收购价。`,
             ]
           );
         },
@@ -732,12 +732,12 @@
         go(r) {
           const t = r.r.pick(St.map((e, n) => n).filter((e) => r.unlocked(e)));
           r.costMul[t] *= 1.7;
-          const a = `你的${r.item(t).name}进货成本暂时上涨。`;
+          const a = `你的${r.item(t).name}进货价暂时暴涨。`;
           return [
-            `海关扣留了一个集装箱。${a}`,
-            `你的供应商又买了第二艘游艇。${a}`,
-            `港口罢工导致进口受阻。${a}`,
-            `一座仓库在盘点地图上离奇消失。${a}`,
+            `关隘关卡扣了一批货船。${a}`,
+            `上游铁匠铺掌柜坐地起价。${a}`,
+            `黄河渡口封渡，货源紧俏。${a}`,
+            `分号掌柜把账算岔了，货价看涨。${a}`,
           ];
         },
       },
@@ -745,55 +745,55 @@
     u = [
       {
         id: "goose",
-        name: "边境争端",
-        text: "两支势均力敌的军队，各自掏出一张证明对方先越界的地图。",
+        name: "鸿沟对峙",
+        text: "楚汉两军隔沟对骂，各拿一张地图指责对方踩过了界。",
       },
       {
         id: "tower",
-        name: "地堡竞赛",
-        text: "双方狂砸水泥，总部生命提高 70%，但采购出价降低 12%。",
+        name: "深沟高垒",
+        text: "两家拼命垒夯土城墙，大营耐打七成，但出价压低 12%。",
         gate: 1.7,
         pay: [0.88, 0.88],
       },
       {
         id: "ladder",
-        name: "豆腐渣工程",
-        text: "双方出价提高 15%，但廉价总部生命减少 45%。",
+        name: "仓促扎营",
+        text: "两家急着分胜负、出价涨 15%，可木栅营门脆得少掉 45% 耐久。",
         gate: 0.55,
         pay: [1.15, 1.15],
       },
       {
         id: "thunder",
-        name: "闪电预算",
-        text: "第 1 天即解锁外骨骼与迫击炮，但全货物成本增加 6%。",
+        name: "咸阳遗藏",
+        text: "首日便开卖甲胄与抛石车，但全线进货价贵 6%。",
         early: !0,
         cost: [1.06, 1.06, 1.06, 1.06],
       },
       {
         id: "bridge",
-        name: "断桥绕行",
-        text: "额外获得 1 辆卡车，但绕路使全车队减速 20%。",
+        name: "栈道绕行",
+        text: "开局多配 1 辆辎重车，但绕行栈道让车速慢 20%。",
         wagons: 1,
         speed: 0.8,
       },
       {
         id: "letters",
-        name: "公开频道",
-        text: "开局自带 2 次伪造撤军，但双方总部更容易起疑。",
+        name: "谣言满营",
+        text: "开局备好 2 份假传军报，但两军主帅格外多疑。",
         orders: 2,
         trust: 2,
       },
       {
         id: "cousins",
-        name: "代理人战争",
-        text: "东方联盟征兵快 10%；西方协约金主砸钱，出价高 20%。",
+        name: "霸王与财主",
+        text: "西楚军募兵快 10%；汉王军背靠关中财大气粗，出价高 20%。",
         spawn: [1.1, 1],
         pay: [1, 1.2],
       },
       {
         id: "orchard",
-        name: "救济基金",
-        text: "补贴使后勤成本降低 40%，其余物资成本提高 35%。",
+        name: "平准粮市",
+        text: "官府平抑粮价，粮草进价便宜 40%，但兵甲器械涨价 35%。",
         cost: [0.6, 1.35, 1.35, 1.35],
       },
     ],
@@ -821,6 +821,8 @@
         (this.lead = 0),
         (this.winner = -1),
         (this.loans = 0),
+        (this.adRevives = 0),
+        (this.dawnAdUsed = !1),
         (this.men = []),
         (this.mechs = []),
         (this.operation = null),
@@ -963,16 +965,16 @@
       return this.wagons.find((t) => t.state === "idle");
     }
     why(t, a) {
-      if (!Number.isInteger(a) || !St[a]) return "未知物资";
+      if (!Number.isInteger(a) || !St[a]) return "货目不对";
       return this.phase !== "war"
-        ? "仓库已关闭"
+        ? "栈门已闭"
         : this.unlocked(a)
           ? this.idle()
             ? this.purse < this.cost(a)
-              ? "资金不足"
+              ? "银钱不够"
               : ""
-            : "卡车已全部派出"
-          : "第 " + this.stocked(a) + " 天解锁";
+            : "大车全在道上"
+          : "第 " + this.stocked(a) + " 天开卖";
     }
     fine(t) {
       const a = Math.min(t, this.purse);
@@ -989,7 +991,7 @@
       if (n && !n(this, a))
         return (
           this.emit("deny", {
-            text: a.id === "relics" ? "卡车已全部派出" : "资金不足",
+            text: a.id === "relics" ? "大车全在道上" : "银钱不够",
           }),
           !1
         );
@@ -1069,11 +1071,11 @@
         a = (n) => F[n].name,
         e = (n) => Math.ceil(n) + "s";
       return (
-        this.pact && t.push(`Embargo on ${a(this.pact.ban)} · ${e(this.pact.t)}`),
-        this.job && t.push(`${this.job.left} more for ${a(this.job.side)} · ${e(this.job.t)}`),
-        this.bet && t.push(`Bet on ${a(this.bet.side)} at sunset`),
-        this.haste && t.push(`Truck boost · ${e(this.haste)}`),
-        this.medal >= 0 && t.push(`${a(this.medal)} medal`),
+        this.pact && t.push(`断货契：禁发${a(this.pact.ban)} · ${e(this.pact.t)}`),
+        this.job && t.push(`赶送${a(this.job.side)}还差 ${this.job.left} 车 · ${e(this.job.t)}`),
+        this.bet && t.push(`对赌：${a(this.bet.side)}日落翻盘`),
+        this.haste && t.push(`烈料催马 · ${e(this.haste)}`),
+        this.medal >= 0 && t.push(`${a(this.medal)}御商金匾`),
         t
       );
     }
@@ -1104,9 +1106,9 @@
     }
     forge() {
       if (this.phase !== "war") return !1;
-      if (this.orders <= 0) return this.emit("deny", { text: "伪造撤军次数已用完" }), !1;
+      if (this.orders <= 0) return this.emit("deny", { text: "假军报已用光" }), !1;
       if (this.is("inspection"))
-        return this.emit("deny", { text: "今日电台核验，禁用伪造撤军" }), !1;
+        return this.emit("deny", { text: "今日虎符对勘，假报行不通" }), !1;
       const t = this.lead >= 0 ? 0 : 1;
       return this.k[t].rout > 0
         ? !1
@@ -1153,10 +1155,10 @@
       const cost=Math.round(system.cost*scale);
       const gain=Math.round(system.margin*scale*(1+.6*Math.max(0,this.terr(side)))*
         (1-buyer.penalty)*(1+.35*this.upg.service));
-      const reason=this.phase!=="dawn"?"仅限战间休整期使用":
-        !unlocked?"敌方尚未使用"+system.threat:
-        !quantity?"弹药已满":
-        this.purse-(this.operation?.cost||0)<cost?"资金不足":"";
+      const reason=this.phase!=="dawn"?"休战盘账时才好谈":
+        !unlocked?"对面还没亮出"+system.threat:
+        !quantity?"箭矢已满":
+        this.purse-(this.operation?.cost||0)<cost?"银钱不够":"";
       return {side,kind,level,installed,unlocked,restock,ammo,capacity,quantity,cost,bid:cost+gain,gain,reason};
     }
     refillQuote() {
@@ -1174,9 +1176,9 @@
         totalCost+=q.cost;
         gain+=q.gain;
       }
-      const reason=this.phase!=="dawn"?"仅限战间休整期使用":
-        !orders.length?"无需补弹":
-        this.purse-(this.operation?.cost||0)<cost?"资金不足":"";
+      const reason=this.phase!=="dawn"?"休战盘账时才好谈":
+        !orders.length?"箭矢全满":
+        this.purse-(this.operation?.cost||0)<cost?"银钱不够":"";
       return {orders,count:orders.length,cost,totalCost,bid:totalCost+gain,gain,reason};
     }
     refillAll() {
@@ -1222,9 +1224,9 @@
       const a = this.offers.find((n) => n.id === t);
       if (this.phase !== "dawn" || !a || a.sold || this.offers.some(o=>o.sold)) return !1;
       const e = this.upCost(t);
-      if (this.purse < e) return this.emit("deny", { text: "资金不足" }), !1;
+      if (this.purse < e) return this.emit("deny", { text: "银钱不够" }), !1;
       if (this.purse - e - (this.operation?.cost||0) < this.breadMin() + 4)
-        return this.emit("deny", { text: "需保留足够资金装车发货" }), !1;
+        return this.emit("deny", { text: "得留够明早装车的本钱" }), !1;
       if (
         ((this.purse -= e),
         (a.sold = !0),
@@ -1248,6 +1250,7 @@
         (this.today = { profit: 0, dead: 0, sold: 0 }),
         this.executeOperation(),
         (this.offers = []),
+        (this.dawnAdUsed = !1),
         (this.eventT = this.r.range(7, 12)),
         this.emit("day", { day: this.day }),
         St.forEach((t, a) => {
@@ -2226,6 +2229,50 @@
         won: w[a] - t[n].crates[a],
         lost: w[1 - a] - t[n].crates[1 - a],
       };
+    }
+    rerollOffersByAd() {
+      if (this.phase !== "dawn" || this.dawnAdUsed || this.offers.some((o) => o.sold)) return !1;
+      this.dawnAdUsed = !0;
+      const bonus = Math.max(45, Math.round(this.breadMin() * 2.2));
+      this.purse += bonus;
+      this.operationBudget = this.purse;
+      const prev = new Set(this.offers.map((o) => o.id));
+      const pool = _t.filter((u) => this.upg[u.id] < u.max && (!u.day || this.day >= u.day));
+      const fresh = pool.filter((u) => !prev.has(u.id));
+      const picked = [];
+      const pickFrom = (arr) => {
+        while (arr.length && picked.length < 3) {
+          const idx = this.r.int(arr.length);
+          picked.push({ id: arr.splice(idx, 1)[0].id, sold: !1 });
+        }
+      };
+      pickFrom([...fresh]);
+      pickFrom(pool.filter((u) => !picked.some((p) => p.id === u.id)));
+      if (picked.length) this.offers = picked;
+      return bonus;
+    }
+    reviveFromAd() {
+      if (this.phase !== "over" || this.adRevives >= 1) return !1;
+      this.adRevives++;
+      const broke = this.winner < 0;
+      this.phase = "war";
+      if (broke) {
+        const rescue = Math.max(120, Math.round(this.breadMin() * 4));
+        this.purse = Math.max(this.purse, 0) + rescue;
+      } else {
+        const loser = 1 - this.winner;
+        const winner = this.winner;
+        for (const k of this.k) {
+          k.gate = Math.max(k.gate, Math.round(k.gateMax * 0.68));
+          k.ram = null;
+          k.rammed = 0;
+        }
+        this.k[loser].queue += 18;
+        this.k[winner].rout = Math.max(this.k[winner].rout || 0, 6);
+        this.k[loser].plague = 0;
+      }
+      this.winner = -1;
+      return !0;
     }
     fall(t) {
       (this.k[t].gate = 0),

@@ -1368,9 +1368,9 @@ void main(){ vec3 p=vp(uv); vec3 dx=vp(uv+vec2(uPx.x,0.))-p,dx2=p-vp(uv-vec2(uPx
         const step = units >= 100000 ? 10000 : 10;
         units = Math.round(units / step) * step;
       }
-      const amount = units >= 100000 ? units / 100000 + "T"
-        : units >= 100 ? units / 100 + "B" : units * 10 + "M";
-      return sign + "$" + amount;
+      const amount = units >= 100000 ? +(units / 100000).toFixed(2) + "亿贯"
+        : units >= 100 ? +(units / 100).toFixed(2) + "万贯" : units * 10 + "贯";
+      return sign + amount;
     }
     Object.assign(ut, {
       // A control outage suspends ground motion. A fixed-wing aircraft

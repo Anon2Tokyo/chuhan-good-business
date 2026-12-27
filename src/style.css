@@ -302,7 +302,7 @@ article{min-height:0;position:relative;border:0;border-top:1px solid #edf7ec29;b
 .cargo:after{display:none}
 .cargo small{font:700 clamp(10px,.78vw,13px)/1 Barlow;color:#9faeaa;letter-spacing:.18em}
 .cargo h3{font-weight:700;font-size:clamp(18px,min(1.58vw,2.5vh),28px);letter-spacing:.01em;color:#fffdf5}
-article:not(.locked) .cost::before{content:"Cost "}
+article:not(.locked) .cost::before{content:"进价 "}
 .cost{margin-top:2px;font:500 clamp(10px,.78vw,14px)/1.2 Plex;color:var(--am)}
 .split{gap:6px}
 .split button{justify-content:flex-start;gap:clamp(7px,1vw,14px);border-radius:6px;background:linear-gradient(115deg,rgba(var(--t),.22),rgba(var(--t),.1));border:1px solid rgba(var(--t),.42);padding:0 clamp(7px,.76vw,12px);height:clamp(40px,5.35vh,59px);text-align:left}
@@ -793,3 +793,320 @@ article:not(.locked) .cost::before{content:"Cost "}
  .shop:has(.baseMarket) .system p{width:100%;margin:0}
  .shop:has(.baseMarket) .system small{font-size:10px;letter-spacing:.06em}
 }
+
+/* ==========================================================================
+   楚汉漆器黑金游戏化视觉层（Qin-Han Lacquer & Bronze Game UI）
+   ========================================================================== */
+:root{
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","Microsoft YaHei",serif;
+  --black:#120e0b;
+  --ink:#1b1510;
+  --hud:linear-gradient(180deg,#231a13f2,#15100cf5);
+  --line:#e6be772e;
+  --fg:#f6eedc;
+  --quiet:#c5b49a;
+  --muted:#c3b297;
+  --gold:#ebb453;
+  --am:#f1be62;
+  --orange:#d97828;
+  --red:#e65a4c;
+  --blue:#5fb4f5;
+  --bronze:#b68842;
+  --lacquer-border:#d8a8565e;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-left:env(safe-area-inset-left,0px);
+  --safe-right:env(safe-area-inset-right,0px);
+}
+body{background:#120d0a;color:var(--fg)}
+
+/* 标题页：战国书法金匾 + 暖金烽火质感 */
+.title #screen{background:#100c09}
+.cover{
+  background:
+    linear-gradient(96deg,#0f0a07ee 0%,#140e0ac4 34%,#18100a40 58%,transparent 78%),
+    linear-gradient(0deg,#110c08d8 0%,transparent 32%),
+    url(ART) 58% 50%/cover;
+}
+#dust i{background:#ffbe55;box-shadow:0 0 8px #ff6e1a}
+.edition{
+  font-family:var(--serif);
+  font-weight:700;
+  letter-spacing:.26em;
+  color:#f3c46b;
+  text-shadow:0 2px 10px #000a;
+}
+.edition .emblem svg{width:2.55em;filter:drop-shadow(0 3px 10px #000a)}
+h1{
+  font-family:var(--serif);
+  font-weight:900;
+  letter-spacing:.06em;
+  line-height:1.08;
+  text-transform:none;
+}
+h1 span{
+  background:linear-gradient(180deg,#fff9ea 15%,#e5d2ae 95%);
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+  filter:drop-shadow(0 6px 14px #000b);
+}
+h1 b{
+  font-family:var(--serif);
+  font-weight:900;
+  font-size:1.22em;
+  letter-spacing:.05em;
+  margin-top:.04em;
+  background-image:linear-gradient(180deg,#ffe39c 0%,#f0b248 52%,#c97420 100%);
+  filter:drop-shadow(0 8px 18px #1a0600cc);
+}
+.titleGroup p{
+  color:#eee2cc;
+  font-weight:600;
+  letter-spacing:.03em;
+  text-shadow:0 2px 12px #090604;
+}
+.complianceNote{
+  margin-top:16px;
+  font-size:12px;
+  color:#a8967c;
+  letter-spacing:.08em;
+  opacity:.85;
+}
+
+/* 立体游戏化按钮（铜印/朱漆按压厚边） */
+.primary{
+  color:#1f1206;
+  font-family:var(--serif);
+  font-weight:900;
+  letter-spacing:.12em;
+  background:linear-gradient(180deg,#ffd67c 0%,#eaa63d 58%,#c97d1d 100%);
+  border:1px solid #ffe9b3;
+  border-radius:7px;
+  box-shadow:inset 0 1px 0 #fff5d8,0 4px 0 #6e3c08,0 10px 26px #0009;
+  transition:transform .1s ease,filter .15s ease,box-shadow .1s ease;
+}
+.primary:hover{filter:brightness(1.08)}
+.primary:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #fff5d8,0 2px 0 #6e3c08,0 4px 12px #0008}
+.secondary,.utility button,.x{
+  color:#efe3cc;
+  background:linear-gradient(180deg,#2b2017d8,#1a130ee6);
+  border:1px solid #d4a65766;
+  border-radius:7px;
+  box-shadow:inset 0 1px 0 #f6d38b2e,0 3px 0 #0d0907,0 6px 16px #0006;
+}
+.secondary:hover,.utility button:hover,.x:hover{
+  color:#ffe29d;
+  border-color:#f0be63;
+  background:linear-gradient(180deg,#38291ce6,#211810f0);
+}
+.secondary:active,.utility button:active,.x:active{transform:translateY(2px);box-shadow:0 1px 0 #0d0907}
+
+/* 战场 HUD：黑漆鎏金框 + 移动端安全区 */
+#control,#viewTools{
+  background:linear-gradient(180deg,#241b14eb,#15100cf2);
+  border:1px solid var(--lacquer-border);
+  box-shadow:inset 0 1px 0 #ffe4a826,0 5px 18px #0009;
+}
+#control{top:calc(var(--edge) + var(--safe-top));left:calc(var(--edge) + var(--safe-left))}
+#viewTools{bottom:calc(var(--edge) + var(--safe-bottom));left:calc(var(--edge) + var(--safe-left))}
+#track{top:calc(var(--edge) + var(--safe-top))}
+.east{--t:217,72,59;--cl:#ff7869}
+.west{--t:62,142,208;--cl:#79c4ff}
+.side{
+  background:linear-gradient(90deg,rgba(var(--t),.32),#1a1410ee 72%),#18120ef2;
+  border-top:1px solid #e7bd7355;
+  border-bottom:1px solid #00000099;
+}
+.side.west{
+  background:linear-gradient(-90deg,rgba(var(--t),.34),#15181cee 72%),#141619f2;
+}
+.side strong{font-family:var(--serif);font-weight:900;letter-spacing:.08em}
+.side .flag{border:1px solid #e6ba6b78;box-shadow:0 3px 8px #0008}
+#time{
+  background:radial-gradient(circle at 50% 25%,#332417,#18110c 78%);
+  box-shadow:0 0 0 3px #120d09,0 0 0 5px #d4a34f80,0 6px 18px #0009;
+}
+#dayn{font-family:var(--serif);color:#f3c46b;letter-spacing:.12em}
+#line{height:5px;background:#3a89cc;box-shadow:0 1px 4px #0008;border-radius:3px}
+#terr{background:#cf4032;border-radius:3px 0 0 3px}
+#cursor{background:#ffe59d;box-shadow:0 0 8px #ffb73d}
+.ram{background:#f2b64c;border:2px solid #2b1507;box-shadow:0 0 8px #ff7733}
+
+/* 右侧/底部 敖仓货栈：漆木铜边面板 */
+#market{
+  inset:calc(var(--edge) + var(--safe-top)) calc(var(--edge) + var(--safe-right)) calc(var(--edge) + var(--safe-bottom)) auto;
+  border:1px solid #dfaf5c66;
+  border-top:2px solid #f0c26b99;
+  border-radius:12px;
+  background:
+    radial-gradient(circle at 12% 0%,#442d1a55,transparent 48%),
+    linear-gradient(165deg,#241b15f6 0%,#18120ef7 48%,#120d0af9 100%);
+  box-shadow:inset 0 1px 0 #ffe6b033,0 14px 44px #00000099;
+}
+#purse{border-bottom:1px solid #dfaf5c38}
+#purse b{color:#ffe6b0;text-shadow:0 2px 6px #0009}
+#inventoryLine strong{font-family:var(--serif);font-weight:900;letter-spacing:.08em;color:#f5d593}
+article{border-top:1px solid #dfaf5c29}
+.cargo small{color:#c9a66b;letter-spacing:.2em}
+.cargo h3{font-family:var(--serif);font-weight:800;color:#fff7e6;letter-spacing:.04em}
+.cost{color:#f3be61}
+#goods .cargo img{border:1px solid #e0b15f44;box-shadow:0 3px 10px #0006}
+
+/* 货栈发车与暗招按钮：立体按键质感 */
+.split button{
+  border-radius:7px;
+  background:linear-gradient(180deg,rgba(var(--t),.3),rgba(var(--t),.15));
+  border:1px solid rgba(var(--t),.55);
+  box-shadow:inset 0 1px 0 #ffffff22,0 3px 0 rgba(0,0,0,.55);
+}
+.split button:not(.off):hover{
+  background:linear-gradient(180deg,rgba(var(--t),.48),rgba(var(--t),.26));
+  border-color:rgb(var(--t));
+}
+.split button:not(.off):active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.55)}
+.split button.wanted{
+  border-color:#ffd06b;
+  box-shadow:0 0 0 1px #ffbe4270,0 0 14px #f5a62344,0 3px 0 rgba(0,0,0,.55);
+}
+#forge{
+  border-radius:7px;
+  color:#ffd585;
+  background:linear-gradient(180deg,#523618d8,#34210ee6);
+  border:1px solid #e5b15680;
+  box-shadow:inset 0 1px 0 #ffe8b530,0 3px 0 #1b1006;
+}
+#forge:not(.off):hover{background:linear-gradient(180deg,#68441ee8,#432a12f0);border-color:#ffd073}
+#forge:not(.off):active{transform:translateY(2px);box-shadow:0 1px 0 #1b1006}
+.ops{border-top:1px solid #dfaf5c38}
+.brickTitle{font-family:var(--serif);font-weight:800;color:#f5dfc0}
+
+/* 加急竹简密信 & 战报横幅 */
+#letter{
+  background:linear-gradient(180deg,#2c2117fa,#1b140efa);
+  border:1px solid #e5b3598c;
+  border-top:3px solid #f2c063;
+  box-shadow:0 14px 40px #000a,inset 0 1px 0 #ffe8b236;
+}
+.signal{font-family:var(--serif);font-weight:800;letter-spacing:.12em;color:#f6c86e}
+#ltext{color:#fbf2df;font-weight:700}
+#lhint{color:#d3c0a3}
+.answers button{
+  border-radius:6px;
+  font-weight:700;
+  box-shadow:0 3px 0 #0e0a07;
+}
+.answers button:first-child{
+  background:linear-gradient(180deg,#7a4a18d8,#4b2c0de6);
+  border-color:#ebb55699;
+  color:#fff2d1;
+}
+#newsArea{
+  background:linear-gradient(180deg,#241b13f0,#15100cf5);
+  border:1px solid #dfa9535e;
+  color:#f9edd7;
+  box-shadow:0 6px 22px #0008;
+}
+#newsArea.bad{border-color:#e56750b8;background:linear-gradient(180deg,#331814f2,#1d0e0cf5)}
+#notices>div{
+  background:linear-gradient(90deg,#261b12f2,#18110ce8);
+  border-left:3px solid #ebb453;
+  color:#fce8c0;
+  box-shadow:0 4px 16px #0008;
+}
+#hint{
+  background:#1d150ffa;
+  border:1px solid #dfa95380;
+  color:#f8eedb;
+  box-shadow:0 8px 28px #000a;
+}
+
+/* 成交飘字：鎏金铜钱感 */
+#floats div{
+  color:#ffe27a;
+  font-family:var(--serif);
+  font-weight:900;
+  text-shadow:0 2px 6px #231202,0 0 16px #d6851a88;
+}
+#floats .negative{color:#ff8a75;text-shadow:0 2px 6px #2a0602}
+
+/* 弹窗/盘账页/账谱/战报：黑金漆盒 */
+.page,dialog,.page.shop{
+  background:
+    radial-gradient(circle at 10% 0%,#4b311855,transparent 46%),
+    linear-gradient(150deg,#261d16f9 0%,#17110df9 58%,#110d0afc 100%);
+  border:1px solid #dfa95366;
+  border-top:3px solid #f0be62;
+  border-radius:12px;
+  box-shadow:0 18px 88px #000c,inset 0 1px 0 #ffe8b02e;
+  color:#f6eedc;
+}
+.page h2,dialog h2,.shop h2{
+  font-family:var(--serif);
+  font-weight:900;
+  letter-spacing:.06em;
+  text-transform:none;
+  color:#fff6e2;
+  text-shadow:0 3px 10px #0008;
+}
+.page p,dialog p{color:#d3c3aa}
+.offer{
+  background:linear-gradient(155deg,#31251c,#1e1611 90%);
+  border:1px solid #deb0604d;
+  box-shadow:0 4px 14px #0006;
+}
+.offer .art{background:linear-gradient(135deg,#2a1e15,#120d0a);border-bottom:1px solid #e6ba6b2e}
+.offer.buyable:is(:hover,:focus-visible){border-color:#f6c566;background:linear-gradient(155deg,#3f2e1f,#261b12)}
+.offer.owned{background:#1d2f22;border-color:#7fd49a80}
+.cardname h3,.system h3,.perkHead h3,.order b{font-family:var(--serif);font-weight:800;letter-spacing:.03em}
+.systems{background:#120d098c;border:1px solid #dfa95333}
+.systems button[aria-pressed=true]{background:#ebb45324;color:#ffd275;border-color:#f0be6299;box-shadow:inset 0 -2px #f0be62}
+.defenseArt{background:#1c140f;border:1px solid #dfa9534d}
+.order{background:#1a130e;border:1px solid #c996485e}
+.order.emp{--signal:#7bcaff;border-color:#4b7a9e77}
+.intel>div{background:#1b140f;border:1px solid #dfa9536e}
+dialog{scrollbar-color:#b68842 #17110d}
+
+/* TapTap 激励视频按钮（玉佩/虎符样式：克制、高辨识、零欺骗） */
+.perkTools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.adBtn{
+  display:flex;align-items:center;gap:10px;
+  text-align:left;border-radius:8px;
+  color:#fff4d8;
+  border:1px solid #f3c267a6;
+  background:linear-gradient(135deg,#663612ee,#3a1d0af5 65%,#281307fa);
+  box-shadow:inset 0 1px 0 #ffe6ad45,0 3px 0 #1f0d03,0 6px 18px #0007;
+  transition:transform .1s ease,filter .15s ease,border-color .15s ease;
+}
+.adBtn:hover{filter:brightness(1.12);border-color:#ffe094}
+.adBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #1f0d03}
+.adBtn svg{width:22px;height:22px;color:#ffd06b;flex:none}
+.adBtn span{display:flex;flex-direction:column;gap:2px;line-height:1.15}
+.adBtn b{font-family:var(--serif);font-size:15px;font-weight:800;color:#ffe6a8;letter-spacing:.04em}
+.adBtn em{font-size:11px;font-weight:600;color:#e0c69f;letter-spacing:.02em}
+.adInline{padding:6px 12px}
+.adRevive{
+  width:100%;
+  justify-content:center;
+  padding:12px 18px;
+  margin-bottom:14px;
+  background:linear-gradient(135deg,#8a271ae8,#54160ef2 60%,#350e09f8);
+  border-color:#f5bd5eb8;
+}
+.adRevive b{font-size:18px;color:#ffeaaf}
+.adRevive em{font-size:13px;color:#f3d6b0}
+
+@media(max-width:860px) and (min-height:540px),(max-aspect-ratio:1/1) and (min-height:540px){
+  #market{inset:auto calc(8px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(8px + var(--safe-left))}
+  #control{top:auto;left:auto;bottom:calc(7px + var(--safe-bottom));right:calc(10px + var(--safe-right))}
+  #viewTools{bottom:calc(7px + var(--safe-bottom));left:calc(9px + var(--safe-left))}
+}
+@media(max-width:700px){
+  .adInline{padding:5px 9px}
+  .adInline b{font-size:13px}
+  .adInline em{font-size:10px}
+  .adRevive{padding:10px 12px}
+  .adRevive b{font-size:16px}
+  .adRevive em{font-size:12px}
+}
+

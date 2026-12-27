@@ -26,7 +26,7 @@ const r = (e) => Math.floor(e / 60) + ":" + String(Math.floor(e % 60)).padStart(
             (c.day - 1) % l === 0 &&
             (mt += `<line x1="${N(s)}" x2="${N(s)}" y1="0" y2="${E}" class="day"/><text x="${+N(s) > R - 44 ? R : +N(s) + 4}" y="${E + 13}"${+N(s) > R - 44 ? ' text-anchor="end"' : ""}>第${c.day}天</text>`);
         }),
-        `<figure id="chart"><figcaption><span><i style="background:#c23a34"></i>东方领先</span><span><i style="background:#2f7fcf"></i>西方领先</span></figcaption><svg viewBox="0 0 ${R} ${E + 18}" role="img" aria-label="战争战线走势图">${mt}<path d="${st(0)}" fill="#c23a34"/><path d="${st(1)}" fill="#2f7fcf"/><line x1="0" x2="${R}" y1="${D}" y2="${D}" class="mid"/>${n ? `<line x1="${N(n.i)}" x2="${N(n.i)}" y1="0" y2="${E}" class="lost"/>` : ""}<line id="cx" y1="0" y2="${E}" class="cross"/></svg><p id="ctip"></p></figure>`
+        `<figure id="chart"><figcaption><span><i style="background:#d9483b"></i>西楚占优</span><span><i style="background:#3e8ed0"></i>汉军占优</span></figcaption><svg viewBox="0 0 ${R} ${E + 18}" role="img" aria-label="楚汉战线走势图">${mt}<path d="${st(0)}" fill="#d9483b"/><path d="${st(1)}" fill="#3e8ed0"/><line x1="0" x2="${R}" y1="${D}" y2="${D}" class="mid"/>${n ? `<line x1="${N(n.i)}" x2="${N(n.i)}" y1="0" y2="${E}" class="lost"/>` : ""}<line id="cx" y1="0" y2="${E}" class="cross"/></svg><p id="ctip"></p></figure>`
       );
     }
     function a(e, n) {
@@ -47,7 +47,7 @@ const r = (e) => Math.floor(e / 60) + ":" + String(Math.floor(e % 60)).padStart(
             F("cx").setAttribute("x2", st),
             w.classList.add("hot"),
             (F("ctip").textContent =
-              `${r(I.t)}，第 ${I.day} 天：${Math.abs(I.lead) < 0.08 ? "势均力敌" : ct[I.lead > 0 ? 0 : 1].name + " 胜势 " + Math.round(Math.abs(I.lead) * 100) + "%"}。东方 ${I.alive[0]} 兵，西方 ${I.alive[1]} 兵。`);
+              `${r(I.t)}，第 ${I.day} 天：${Math.abs(I.lead) < 0.08 ? "鸿沟拉锯" : ct[I.lead > 0 ? 0 : 1].name + " 占优 " + Math.round(Math.abs(I.lead) * 100) + "%"}。西楚 ${I.alive[0]} 卒，汉军 ${I.alive[1]} 卒。`);
         }),
         (R.onpointerleave = () => {
           w.classList.remove("hot"), (F("ctip").textContent = n);

@@ -6,7 +6,7 @@
       G = ut.Audio || { init() {}, play() {}, update() {}, setMuted() {} },
       W = ut.TUNE.STEP,
       gt = new URLSearchParams(location.search),
-      pt = Octant.store("wgb.modern.1.");
+      pt = Octant.store("chuhan.goodbusiness.1.");
     let Z;
     try {
       Z = new ut.Renderer(at);
@@ -78,8 +78,8 @@
         V.ticker.clear(),
         V.news(
           V.teach
-            ? ut.touch?"点击口粮下方的东方或西方，派出你的第一辆卡车。":"同时补给双方军队。按 1 发货给东方，按 7 发货给西方。"
-            : `${S.sim.cause.name}. ${S.sim.cause.text}`,
+            ? ut.touch?"点「敖仓粟米」下面的西楚或汉军，先发第一辆粮车！":"两头供货才发财！按 1 给西楚发粮，按 7 给汉军发粮。"
+            : `${S.sim.cause.name}：${S.sim.cause.text}`,
           "big",
           8,
         );
@@ -171,6 +171,48 @@
           V.shownAt=shown;
         }
       },
+      async adReroll() {
+        const g = S.sim;
+        if (g.phase !== "dawn" || g.dawnAdUsed || g.offers.some((o) => o.sold) || N._adBusy) return;
+        N._adBusy = true;
+        try {
+          const res = await window.TapBridge.showRewardedVideo("dawn_reroll_bonus");
+          if (res.rewarded) {
+            const bonus = g.rerollOffersByAd();
+            if (bonus) {
+              G.play("coin");
+              const shown = V.shownAt;
+              V.dawn(g, `门路打通！秘术已换新，另筹得急钱 ${ut.fmt(bonus, true)}。`);
+              V.shownAt = shown;
+            }
+          }
+        } finally {
+          N._adBusy = false;
+        }
+      },
+      async adRevive() {
+        const g = S.sim;
+        if (S.mode !== "over" || g.adRevives >= 1 || N._adBusy) return;
+        N._adBusy = true;
+        try {
+          const res = await window.TapBridge.showRewardedVideo("over_honggou_revive");
+          if (res.rewarded && g.reviveFromAd()) {
+            S.mode = "play";
+            S.paused = false;
+            u = 5;
+            document.body.className = "";
+            V.hide();
+            Z.resize();
+            n();
+            G.play("horn");
+            V.ticker.clear();
+            V.news("鸿沟之约重签！大营抢修完毕，生力军火速驰援，买卖接着做！", "big", 6, 2);
+            V.update(g, 0, S.best);
+          }
+        } finally {
+          N._adBusy = false;
+        }
+      },
     });
     V.init(),
       t(),
@@ -194,15 +236,15 @@
       }
       switch ((Z.event(g), g.type)) {
         case 'unitdown':{
-          const title={quad:'隐身炮艇',carrier:'无人机母机',ac130:'AC-130',jet:'战机',gunship:'武装直升机',medevac:'医疗后送机',airlift:'空运机',medic:'野战医疗车',rover:'漫游车',launcher:'发射阵地',ciws:'近防炮'};
-          if(g.kind==='truck')V.news('卡车在交火中被毁，5 秒后补充新车。','bad',3,2);
-          else if(g.air||g.rebuild)V.news(ct[g.side].name+' · '+title[g.kind]+(g.air?'被击落。':'被摧毁，修复需 '+g.rebuild+' 秒。'),'bad',2.8,1);
+          const title={quad:'夜枭战鸢',carrier:'飞鸢母船',ac130:'天枢巨舰',jet:'火龙飞舟',gunship:'玄铁战鸢',medevac:'飞鸢医队',airlift:'急递飞援',medic:'机关药傀',rover:'木牛流马',launcher:'重器土坡',ciws:'连发防城弩'};
+          if(g.kind==='truck')V.news('一辆辎重车挨了流矢散架，5 秒后再套新车。','bad',3,2);
+          else if(g.air||g.rebuild)V.news(ct[g.side].name+' · '+title[g.kind]+(g.air?'被打落了。':'被砸毁，抢修需 '+g.rebuild+' 秒。'),'bad',2.8,1);
           break;
         }
-        case 'operation': V.news(g.kind==='nuke'?'双方军队已被核弹清空，请尽快重新运送兵员与防护装备。':'双方机械化单位已全部瘫痪，步兵仍可推进。','big',4,2);break;
-        case 'brick': V.news(ct[g.side].name+' 今日剩余时间内采购出价下调 25%。','bad',4,2);break;
-        case 'restored': V.news(ct[g.side].name+' 已恢复上线。','',3);break;
-        case 'intercept': if(h.stats.intercepts===1)V.news(g.escort?'履带护航车拦截了一架无人机。':g.defense==='laser'?'激光防空拦截了一架无人机。':g.defense==='dome'?'铁穹系统拦截了来袭火力。':'近防炮拦截了来袭火力。','',4);break;
+        case 'operation': V.news(g.kind==='nuke'?'连营大火烧清前线，毒烟滚滚，快给两家补兵送药！':'墨家总闸拉下，两家机关兽与飞鸢全趴窝了，步卒照打。','big',4,2);break;
+        case 'brick': V.news(ct[g.side].name+'破口大骂，今日余下时辰出价压低 25%。','bad',4,2);break;
+        case 'restored': V.news(ct[g.side].name+'的机关已修好复动。','',3);break;
+        case 'intercept': if(h.stats.intercepts===1)V.news(g.escort?'护驾弩车射落一只火鸢。':g.defense==='laser'?'阳燧镜台烧落一只火鸢。':g.defense==='dome'?'八牛巨弩阵拦下来袭火箭。':'连发防城弩挡下了石弹。','',4);break;
 
         case "hit":
           T("hit", 0.5);
@@ -214,19 +256,19 @@
           k &&
             (T("drums"),
             V.news(
-              `${ct[g.side].name} 派出了破门坦克！${ct[1 - g.side].name} 需要反坦克武器或火力支援。`,
+              `${ct[g.side].name}推出了攻城冲车！快给${ct[1 - g.side].name}送破甲兵械或抛石重器。`,
               "bad",
               7,
               2,
             ));
           break;
         case "ramdown":
-          if(k)V.news(ct[g.side].name+' 失去了破门坦克，士气受挫。', 'big', 4);
+          if(k)V.news(ct[g.side].name+'的攻城冲车被砸了个稀烂，士气一滞。', 'big', 4);
           break;
         case "dispatch":
           if(k&&V.teach&&!V.teach.step){
             V.teach.step=1;V.ticker.clear();
-            V.news("卡车已发车，抵达营地后结算利润。", "big", 3.7);
+            V.news("辎重车上道了，货进大营才见现钱。", "big", 3.7);
           }
           T("dispatch");
           break;
@@ -238,19 +280,19 @@
           if (k) {
             if(V.teach&&V.teach.step===1){
               V.teach.step=2;V.ticker.clear();
-              V.news("保住双方总部别倒！多给弱势方供货以维持战线。","big",5);
+              V.news("切记别让哪边打赢！谁快撑不住，就赶紧给谁赊货输血。","big",5);
             }
-            if(g.recruits)V.news(ct[g.side].name+' 已收到后勤物资，征兵恢复。','big',3.5,2);
+            if(g.recruits)V.news(ct[g.side].name+'吃上了敖仓新粮，重新开始募兵。','big',3.5,2);
             h.profit > pt.get("best", 0) && pt.set("best", h.profit), T("arrive", 0.7), T("coin");
             const X = St.CAMP[g.side],
               Q = Z.screen(X.x, St.height(X.x, X.z) + 4, X.z);
             V.float(
               Q[0],
               Q[1]+at.offsetTop,
-              ut.fmt(g.gain,true) + (g.wanted ? " 急单加成！" : ""),
+              ut.fmt(g.gain,true) + (g.wanted ? " 加急赏钱！" : ""),
               g.gain < 0,
               g.boost >= 1.3 &&
-                `${(g.load||h.item(g.good)).name} · ${g.boost.toFixed(1)}× 效果`,
+                `${(g.load||h.item(g.good)).name} · ${g.boost.toFixed(1)}× 奇效`,
             );
           }
           break;
@@ -263,7 +305,7 @@
         case "want":
           k &&
             V.news(
-              `${ct[g.side].name} 急需${(g.load||h.item(g.good)).name}，愿意加价收购。`,
+              `${ct[g.side].name}急缺${(g.load||h.item(g.good)).name}，愿出高价现收。`,
               "",
               4,
               0,
@@ -271,14 +313,14 @@
           break;
         case "alarm":
           k &&
-            (T("alarm"), V.news(`${ct[g.side].name} 总部遇袭！快派援军！`, "bad", 6, 2));
+            (T("alarm"), V.news(`${ct[g.side].name}大营告急！快送援兵稳住！`, "bad", 6, 2));
           break;
         case "retreat":
           if (k) {
             T("retreat");
             const X = ct[g.side].name;
             V.news(
-              g.wary<1 ? X+' 相信了伪造撤军指令，部队正在后撤。' : X+' 正在撤退，总部开始核查你的授权。',
+              g.wary<1 ? X+'信了你的假军报，正鸣金收兵！' : X+'虽暂退兵，主帅已觉这封急报不大对劲。',
               "big",
               5,
               2,
@@ -287,7 +329,7 @@
           break;
         case "day":
 
-            k && h.cond && V.news(`${h.cond.name}. ${h.cond.text}`, "big", 6);
+            k && h.cond && V.news(`${h.cond.name}：${h.cond.text}`, "big", 6);
           break;
         case "letter":
           k && T("letter");
@@ -298,15 +340,15 @@
         case "breach":
           k &&
             (T("deny"),
-            V.news(`${ct[g.side].name} 执行了禁运罚单，你被罚款 ${ut.fmt(g.fine)}。`, "bad", 5, 2));
+            V.news(`${ct[g.side].name}抓了你违约的把柄，当场罚银 ${ut.fmt(g.fine)}。`, "bad", 5, 2));
           break;
         case "pactover":
-          k && V.news("禁运协议已到期，可以自由向双方供货了。", "", 4);
+          k && V.news("断货契约到期，两家生意照旧。", "", 4);
           break;
         case "glut":
           k &&
             V.news(
-              `${ct[g.side].name} 的${(g.load||h.item(g.good)).name}已经囤积过剩，出价下调。`,
+              `${ct[g.side].name}仓里的${(g.load||h.item(g.good)).name}堆满了，眼下压着价收。`,
               "",
               5,
             );
@@ -315,12 +357,12 @@
           if (k) {
             const X = ct[g.side].name;
             g.left
-              ? V.news(`${X} 还需 ${g.left} 车货，剩余 ${Math.ceil(g.t)} 秒。`, "", 3, 0)
+              ? V.news(`${X}巡仓急单还差 ${g.left} 车，剩 ${Math.ceil(g.t)} 秒。`, "", 3, 0)
               : (T(g.won ? "coin" : "deny"),
                 V.news(
                   g.won
-                    ? `${X} 已收齐 ${g.size} 批货，奖励到账 · ${ut.fmt(g.gold)}。`
-                    : `${X} 仍在等待交货，违约扣款 · ${ut.fmt(g.gold)}。`,
+                    ? `${X}点齐了 ${g.size} 车货，赏钱落袋 · ${ut.fmt(g.gold)}。`
+                    : `${X}等空了大仓，扣你违约金 · ${ut.fmt(g.gold)}。`,
                   g.won ? "big" : "bad",
                   5,
                 ));
@@ -332,8 +374,8 @@
             const X = ct[g.side].name;
             V.news(
               g.won
-                ? `${X} 在日落时保持领先，上校支付了 ${ut.fmt(g.gold)}。`
-                : `${X} 未能在日落时领先，你输给上校 ${ut.fmt(g.gold)}。`,
+                ? `日落时${X}真翻了盘！赌坊掌柜肉痛赔你 ${ut.fmt(g.gold)}。`
+                : `${X}没能翻盘，你输给赌坊 ${ut.fmt(g.gold)}。`,
               g.won ? "big" : "bad",
               5,
             );
@@ -343,7 +385,7 @@
           k &&
             (T("buy"),
             V.news(
-              `触发应急贷款 ${ut.fmt(g.amount,true)}，从利润扣除 ${ut.fmt(g.penalty)}。`+ (h.loans>1?" 已达信用上限。":""),
+              `向钱庄急借 ${ut.fmt(g.amount,true)}，先扣利钱 ${ut.fmt(g.penalty)}。`+ (h.loans>1?" 钱庄不肯再借了。":""),
               "bad",
               6,
             ));
@@ -358,7 +400,7 @@
         case "unlock":
           if(k&&h.upgradeDay!==h.day){
             h.upgradeDay=h.day;
-            V.news("新货上架 · "+[0,1,2,3].filter(i=>h.unlocked(i)&&h.item(i).day===h.day).map(i=>h.item(i).label).join(" / "),"big",4)
+            V.news("新货入栈 · "+[0,1,2,3].filter(i=>h.unlocked(i)&&h.item(i).day===h.day).map(i=>h.item(i).label).join(" / "),"big",4)
           } break;
         case "dawn":
           m.clear();
@@ -369,14 +411,14 @@
             (u = 4),
             k &&
               (V.ticker.clear(),
-              V.news("资金与信用额度耗尽，补给站已倒闭。", "bad", 6));
+              V.news("本钱与钱庄拆借全空了，敖仓栈关门歇业。", "bad", 6));
           break;
         case "fall":
           if ((T("fall"), (u = 5.2), k && (document.body.className = "falling"), k)) {
             const X = Z.cam;
             (X.tx = (g.side ? 1 : -1) * 42), (X.tz = 1), (X.tdist = 46), (X.tyaw = (g.side ? -1 : 1) * 0.45);
           }
-          V.ticker.clear(), V.news(`${ct[g.side].name} 总部沦陷！`, "bad", 6);
+          V.ticker.clear(), V.news(`${ct[g.side].name}大营告破！`, "bad", 6);
           break;
       }
     }
@@ -389,19 +431,19 @@
       if(urgent){
         if(V.ticker.now?.rank>=2||g.time<S.alertAt)return;
         const leader=h>0?0:1,buyer=1-leader;
-        const action=g.k[buyer].plague?'快发后勤物资恢复征兵！':
-          g.k[leader].rout||g.disabled(leader,3)?'立刻增援弱势方！':
-          !V.recallBlock(g)?'使用伪造撤军拦住领先方！':
-          g.brickInfo(leader).tier>=3&&!g.brickReason(leader)?'远程锁机'+(leader?'西方':'东方')+'以阻断推进！':'立刻增援弱势方！';
+        const action=g.k[buyer].plague?'快发粮草稳住募兵！':
+          g.k[leader].rout||g.disabled(leader,3)?'火速给弱方输血！':
+          !V.recallBlock(g)?'快发假传军报叫停胜方！':
+          g.brickInfo(leader).tier>=3&&!g.brickReason(leader)?'催动暗锁卡死'+(leader?'汉军':'西楚')+'！':'火速给弱方输血！';
         S.alertAt=g.time+6;
-        V.news(ct[buyer].name+' 濒临崩溃！'+action,'bad',3.8,2);
+        V.news(ct[buyer].name+'快顶不住了！'+action,'bad',3.8,2);
         return;
       }
       if(V.ticker.now)return;
       const side=h>0?1:0,T=ct[side].name,missing=g.lacks(side);
-      const hint={bread:'后勤物资',powder:'火力支援',both:'全套四类补给',arms:'武器或防护装备'};
-      if(missing)V.news(T+' 需要'+hint[missing]+'。','',4);
-      else if(S.tip++<3)V.news(ct[1-side].name+' 处于领先，出价更高。记得让双方继续打下去。','',5)
+      const hint={bread:'粮草补员',powder:'抛石重器',both:'全套军需',arms:'兵刃或甲胄'};
+      if(missing)V.news(T+'眼下缺'+hint[missing]+'。','',4);
+      else if(S.tip++<3)V.news(ct[1-side].name+'正占上风、出价更肥，可别让他们真把对面灭了。','',5)
     }
     const canMoveCamera = () => S.mode === "play" && _t("screen").hidden;
     const cameraKeys = new Set(["w","a","s","d","q","e","arrowup","arrowdown","arrowleft","arrowright"]);

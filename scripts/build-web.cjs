@@ -63,7 +63,7 @@ for (const f of fs.readdirSync(path.join(SRC, 'sfx'))) {
 }
 
 // 3. Copy external assets (assets, sfx, fonts, roster.bin)
-copyDir(path.join(SRC, 'assets'), path.join(DIST, 'assets'), (name) => name.endsWith('.webp') || name.endsWith('.png'));
+copyDir(path.join(SRC, 'assets'), path.join(DIST, 'assets'), (name) => /\.(webp|png|jpg|jpeg)$/i.test(name));
 copyDir(path.join(SRC, 'sfx'), path.join(DIST, 'sfx'), (name) => /\.(wav|mp3|ogg)$/i.test(name));
 copyDir(path.join(SRC, 'fonts'), path.join(DIST, 'fonts'), (name) => name.endsWith('.woff2') || name.endsWith('.txt'));
 fs.copyFileSync(path.join(SRC, 'roster.bin'), path.join(DIST, 'roster.bin'));
@@ -78,7 +78,7 @@ const fontCss = [
   .map(([name, w, f]) => `@font-face{font-family:${name};font-weight:${w};src:url("fonts/${f}.woff2") format("woff2")}`)
   .join('\n');
 
-const styleCss = fontCss + '\n' + readText(path.join(SRC, 'style.css')).replaceAll('url(ART)', 'url("assets/convoy.webp")');
+const styleCss = fontCss + '\n' + readText(path.join(SRC, 'style.css')).replaceAll('url(ART)', 'url("assets/cover-chuhan.jpg")');
 fs.writeFileSync(path.join(DIST, 'style.css'), styleCss);
 
 // 5. Build game.bundle.js (logic + shaders, assets referenced by URL)
