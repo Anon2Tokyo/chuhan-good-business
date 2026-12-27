@@ -114,8 +114,8 @@ void main(){
   }
   if(vFlash< -1.1){
     float rust=smoothstep(.12,.86,.56*vn(vP.xz*3.2)+.44*vn((vP.zy+vP.xy)*9.));
-    alb=mix(vec3(.012,.012,.012),vec3(.131,.064,.031),rust)*(.44+1.7*dot(alb,vec3(.32,.45,.23)));
-    metal=.37; rough=.77; em=0.;
+    alb=mix(vec3(.09,.06,.04),vec3(.24,.15,.08),rust)*(.55+1.4*dot(alb,vec3(.32,.45,.23)));
+    metal=.18; rough=.86; em=0.;
   }else if(vFlash<0.) alb=mix(alb,dot(alb,vec3(.3,.5,.2))*vec3(1.,.86,.68),-vFlash)*(1.+.4*vFlash); // the fallen fade to the colour of mud
   float cloud=1.;
   if(vType==18) {

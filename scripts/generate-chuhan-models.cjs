@@ -443,90 +443,90 @@ function buildSoldier(side, tier) {
       b.color(trimCol).box(0.14, -0.15, 0, 0.09, 0.08, 0.13);
     }),
     part('torso', [0.0, 0.98, 0.0], (b) => {
-      // Skirt & waist belt
-      b.color(robe).box(0, -0.14, 0, 0.28 * bulk, 0.24, 0.44 * bulk, 0.88);
-      b.color(team).box(0, 0.04, 0, 0.3 * bulk, 0.11, 0.46 * bulk);
+      // Bold ancient Chu-Han lamellar armor + wide battle cloak + tall war back-banner (靠旗) for unmistakable top-down silhouette!
+      b.color(robe).box(0, -0.2, 0, 0.34 * bulk, 0.32, 0.54 * bulk, 0.88);
+      b.color(team).box(0, 0.04, 0, 0.36 * bulk, 0.14, 0.56 * bulk);
       // Chest lamellar cuirass
-      b.color(armorCol).box(0, 0.12, 0, 0.31 * bulk, 0.44, 0.46 * bulk, 1.08);
-      // Chest bronze mirror / plate & sash
-      b.color(trimCol).box(0.15 * bulk, 0.26, 0, 0.06, 0.18, 0.22);
-      b.color(team).box(0, 0.44, 0, 0.33 * bulk, 0.12, 0.52 * bulk);
-      // Back quiver or Mohist gear pack / battle banner
-      if (tier === 'rifle') {
-        b.color(PAL.WOOD).box(-0.18, 0.18, 0.08 * mir, 0.12, 0.38, 0.14);
-        b.color(PAL.CANVAS).box(-0.18, 0.56, 0.08 * mir, 0.1, 0.12, 0.12);
-      } else if (tier === 'powered') {
-        // Bronze Mohist clockwork exoskeleton pack
-        b.color(PAL.BRONZE).box(-0.22, 0.14, 0, 0.18, 0.44, 0.34);
-        b.color(PAL.GOLD).cylX(-0.33, 0.36, 0, 0.11, 0.08, 8);
-        b.color(PAL.LAMP).cbox(-0.32, 0.36, 0, 0.04, 0.09, 0.09);
-      } else {
-        // Heavy Cataphract / General backplate + war cape + mini banner pole
-        b.color(PAL.IRON_DARK).box(-0.24, 0.08, 0, 0.22, 0.52, 0.42);
-        b.color(team).box(-0.26, -0.18, 0, 0.06, 0.66, 0.44, 0.8);
-        b.color(PAL.GOLD).cyl(-0.24, 0.42, -0.16 * mir, 0.025, 0.44, 6);
-        b.color(team).box(-0.28, 0.62, -0.16 * mir, 0.14, 0.24, 0.03);
+      b.color(armorCol).box(0, 0.14, 0, 0.38 * bulk, 0.48, 0.54 * bulk, 1.08);
+      // Gleaming bronze chest mirror guard
+      b.color(PAL.GOLD).box(0.19 * bulk, 0.28, 0, 0.08, 0.22, 0.26);
+      b.color(team).box(0, 0.46, 0, 0.4 * bulk, 0.16, 0.64 * bulk);
+      // Flowing ancient battle cape
+      b.color(team).box(-0.26, -0.18, 0, 0.08, 0.72, 0.54, 0.76);
+      // Tall ancient Chinese sashimono / war pennant rising behind shoulders so squads read instantly as ancient army!
+      const bannerH = tier === 'suit' ? 1.05 : tier === 'powered' ? 0.82 : 0.65;
+      b.color(PAL.WOOD_LIGHT).cyl(-0.24, 0.42, -0.14 * mir, 0.032, bannerH, 6);
+      b.color(team).box(-0.34, 0.42 + bannerH * 0.42, -0.14 * mir, 0.28, bannerH * 0.58, 0.05);
+      b.color(PAL.GOLD).box(-0.34, 0.42 + bannerH * 0.72, -0.14 * mir, 0.3, 0.06, 0.06);
+      if (tier === 'powered') {
+        b.color(PAL.BRONZE).box(-0.25, 0.16, 0, 0.2, 0.44, 0.36);
+        b.color(PAL.LAMP).cbox(-0.36, 0.38, 0, 0.06, 0.11, 0.11);
       }
     }),
     part('head', [0.1, 1.55, 0.0], (b) => {
-      // Face & neck
-      b.color(PAL.SKIN).ball(0, 0.08, 0, 0.115, 0.13, 0.115, 8, 5);
-      // Ancient Qin-Han helmet (y > 1.716 local y > 0.166 gets team tinted!)
+      b.color(PAL.SKIN).ball(0, 0.08, 0, 0.13, 0.14, 0.13, 8, 5);
+      // Exaggerated ancient Qin-Han headgear for crisp mobile high-altitude read
       if (tier === 'rifle') {
         if (!isWest) {
-          // Chu conical bamboo/lacquer war hat with crimson top knot
-          b.color(PAL.LACQUER).cyl(0, 0.12, 0, 0.23, 0.06, 10, 0.16);
-          b.color(team).cyl(0, 0.18, 0, 0.15, 0.12, 10, 0.03);
-          b.color(PAL.GOLD).cyl(0, 0.28, 0, 0.04, 0.05, 6);
+          // Broad Chu bamboo/lacquer conical war-hat (宽大楚式斗笠) with bright crimson tassel
+          b.color(PAL.BAMBOO).cyl(0, 0.13, 0, 0.34, 0.08, 10, 0.2);
+          b.color(team).cyl(0, 0.2, 0, 0.2, 0.16, 10, 0.03);
+          b.color(PAL.GOLD).cyl(0, 0.34, 0, 0.06, 0.08, 6);
         } else {
-          // Han iron helmet cap with ear flaps & crest
-          b.color(PAL.IRON).cyl(0, 0.11, 0, 0.15, 0.11, 10, 0.13);
-          b.color(team).box(0, 0.21, 0, 0.18, 0.1, 0.07, 0.7);
+          // Broad Han iron helmet with gilded rim & tall blue crest
+          b.color(PAL.IRON).cyl(0, 0.11, 0, 0.22, 0.14, 10, 0.16);
+          b.color(PAL.GOLD).cyl(0, 0.11, 0, 0.25, 0.05, 10);
+          b.color(team).box(-0.02, 0.24, 0, 0.28, 0.16, 0.09, 0.65);
         }
       } else {
-        // Heavy lamellar helmet with iron brow guard, face visor (suit), tall plume
-        b.color(armorCol).cyl(0, 0.09, 0, 0.165, 0.13, 10, 0.135);
-        b.color(trimCol).box(0.06, 0.08, 0, 0.12, 0.06, 0.26);
+        b.color(armorCol).cyl(0, 0.09, 0, 0.22, 0.16, 10, 0.16);
+        b.color(PAL.GOLD).box(0.06, 0.09, 0, 0.16, 0.08, 0.34);
         if (tier === 'suit') {
-          b.color(PAL.IRON_DARK).box(0.11, 0.02, 0, 0.05, 0.11, 0.18); // fierce iron mask
-          b.color(PAL.LAMP).box(0.14, 0.07, 0, 0.02, 0.03, 0.12);     // visor glint
+          b.color(PAL.IRON_DARK).box(0.13, 0.02, 0, 0.06, 0.13, 0.2);
+          b.color(PAL.LAMP).box(0.16, 0.08, 0, 0.03, 0.04, 0.14);
         }
-        // High plume / crest in team color
-        b.color(team).box(-0.02, 0.2, 0, 0.24, 0.13, 0.09, 0.6);
-        b.color(PAL.GOLD).cyl(0, 0.19, 0, 0.05, 0.08, 6);
+        // Tall sweeping pheasant-feather / war crest
+        b.color(team).box(-0.04, 0.24, 0, 0.34, 0.24, 0.1, 0.55);
+        b.color(PAL.GOLD).cyl(0, 0.22, 0, 0.07, 0.1, 6);
       }
     }),
     part(armGun, [0.05, 1.43, 0.23 * mir], (b) => {
-      b.color(team).box(0, -0.06, 0, 0.17 * bulk, 0.16 * bulk, 0.18 * bulk); // shoulder pauldron
-      b.color(armorCol).cyl(0, -0.24, 0, 0.075 * bulk, 0.22, 8);
+      b.color(team).box(0, -0.06, 0, 0.2 * bulk, 0.18 * bulk, 0.22 * bulk);
+      b.color(armorCol).cyl(0, -0.24, 0, 0.08 * bulk, 0.22, 8);
     }),
     part(foreGun, [0.07, 1.2, 0.3 * mir], (b) => {
-      b.color(tier === 'rifle' ? PAL.WOOD_DARK : trimCol).cylX(0, 0, -0.04 * mir, 0.065 * bulk, 0.28, 8);
-      b.color(PAL.SKIN).ball(0.28, 0, -0.06 * mir, 0.06, 0.06, 0.06, 6, 4);
+      b.color(tier === 'rifle' ? PAL.WOOD_DARK : trimCol).cylX(0, 0, -0.04 * mir, 0.07 * bulk, 0.28, 8);
+      b.color(PAL.SKIN).ball(0.28, 0, -0.06 * mir, 0.065, 0.065, 0.065, 6, 4);
     }),
     part(armSupp, [0.09, 1.43, -0.21 * mir], (b) => {
-      b.color(team).box(0, -0.06, 0, 0.17 * bulk, 0.16 * bulk, 0.18 * bulk);
-      b.color(armorCol).cyl(0, -0.24, 0, 0.075 * bulk, 0.22, 8);
+      b.color(team).box(0, -0.06, 0, 0.2 * bulk, 0.18 * bulk, 0.22 * bulk);
+      b.color(armorCol).cyl(0, -0.24, 0, 0.08 * bulk, 0.22, 8);
     }),
     part(foreSupp, [0.32, 1.17, -0.14 * mir], (b) => {
-      b.color(tier === 'rifle' ? PAL.WOOD_DARK : trimCol).cylX(-0.08, 0.04, 0.05 * mir, 0.065 * bulk, 0.32, 8);
-      b.color(PAL.SKIN).ball(0.22, 0.06, 0.1 * mir, 0.06, 0.06, 0.06, 6, 4);
+      b.color(tier === 'rifle' ? PAL.WOOD_DARK : trimCol).cylX(-0.08, 0.04, 0.05 * mir, 0.07 * bulk, 0.3, 8);
+      // Prominent ancient Qin-Han rectangular lacquered battle shield (秦汉大盾)!
+      b.color(PAL.LACQUER).cbox(0.28, 0.02, -0.22 * mir, 0.1, 0.88, 0.52);
+      b.color(team).cbox(0.32, 0.02, -0.22 * mir, 0.05, 0.72, 0.38);
+      b.color(PAL.GOLD).cbox(0.35, 0.04, -0.22 * mir, 0.06, 0.24, 0.22);
     }),
     // Weapon node MUST stay named 'rifle' for bone 34 & muzzle alignment!
+    // Crafted as an unmistakable tall ancient Bronze Halberd / Ge + Crossbow prod!
     part('rifle', [0.11, 1.49, 0.18 * mir], (b) => {
-      // Ancient Qin repeating crossbow (heavy wooden stock + bow prod + bronze trigger + bolt)
-      b.color(PAL.WOOD_DARK).cbox(0.28, -0.1, -0.02 * mir, 0.86, 0.1, 0.11);
-      // Top bamboo bolt magazine
-      b.color(PAL.WOOD_LIGHT).cbox(0.24, -0.01, -0.02 * mir, 0.34, 0.09, 0.09);
-      // Curved bow prod (spanning Z)
-      b.color(tier === 'suit' ? PAL.GOLD : PAL.WOOD).cbox(0.62, -0.08, -0.02 * mir, 0.09, 0.07, 0.54);
-      // Bronze bow tips & sighting mount
-      b.color(PAL.BRONZE).cbox(0.62, -0.08, 0.26 * mir, 0.08, 0.08, 0.08);
-      b.color(PAL.BRONZE).cbox(0.62, -0.08, -0.3 * mir, 0.08, 0.08, 0.08);
-      // Steel bolt protruding forward toward muzzle (+X)
-      b.color(PAL.STEEL).cylX(0.45, -0.05, -0.02 * mir, 0.022, 0.48, 6, 0.004);
+      // Long angled wooden polearm shaft (2.2m) rising boldly above head so squads look like ancient spearmen!
+      b.at(0.35, 0.1, -0.02 * mir, 0, 0, 0.58);
+      b.color(PAL.WOOD_LIGHT).cylX(-0.75, 0, 0, 0.045, 2.35, 6);
+      // Gleaming golden-bronze Ge dagger-axe & spear tip
+      b.color(PAL.GOLD).cylX(1.52, 0, 0, 0.075, 0.52, 6, 0.01);
+      b.color(PAL.GOLD).cbox(1.42, -0.18, 0, 0.14, 0.38, 0.05);
+      // Bright team tassel right below halberd blade
+      b.color(team).ball(1.32, 0, 0, 0.11, 0.11, 0.11, 6, 4);
+      b.resetTx();
+      // Horizontal Qin bow prod at waist level so volleys still visually fire forward
+      b.color(PAL.WOOD).cbox(0.55, -0.08, -0.02 * mir, 0.09, 0.07, 0.62);
+      b.color(PAL.BRONZE).cbox(0.55, -0.08, 0.3 * mir, 0.08, 0.08, 0.08);
+      b.color(PAL.BRONZE).cbox(0.55, -0.08, -0.34 * mir, 0.08, 0.08, 0.08);
       if (tier === 'suit') {
-        b.color(PAL.LAMP).cbox(0.55, -0.02, -0.02 * mir, 0.14, 0.05, 0.06); // Yangsui crystal glow
+        b.color(PAL.LAMP).cbox(0.58, -0.02, -0.02 * mir, 0.16, 0.06, 0.07);
       }
     }),
   ];
@@ -572,17 +572,17 @@ function buildTank(side) {
     plow.color(PAL.LAMP).cbox(0.95, -0.1, s * 0.36, 0.12, 0.12, 0.12);
   }
 
-  // Turret: armored wooden crossbow tower with pitched Qin eaves at (-0.29, 1.72, 0)
-  // NOTE: pivot.x = -0.29 ensures roster.js (pivot.z < -0.2) splits turret into rotating bone 50!
+  // Turret: tall crimson-and-timber ancient Chinese Siege Tower Pavilion (攻城飞檐楼车) at (-0.29, 1.72, 0)
   const turret = new PartBuilder();
-  turret.color(PAL.IRON_DARK).cyl(0, -0.18, 0, 1.45, 0.34, 12);
-  turret.color(hull).box(-0.15, 0.12, 0, 2.85, 1.02, 2.35, 0.88, 0.88);
-  turret.color(team).box(-0.15, 0.62, 0, 2.95, 0.28, 2.45, 0.9);
-  turret.eaveRoof(-0.15, 1.1, 0, 2.75, 0.52, 2.3, PAL.IRON_DARK, trim);
-  // Twin battle flags at back corners of turret
+  turret.color(PAL.WOOD_DARK).cyl(0, -0.18, 0, 1.55, 0.38, 12);
+  turret.color(PAL.CRIMSON).box(-0.15, 0.12, 0, 3.05, 1.38, 2.55, 0.9, 0.9);
+  turret.color(team).box(-0.15, 0.82, 0, 3.16, 0.36, 2.65, 0.92);
+  turret.eaveRoof(-0.15, 1.48, 0, 3.35, 0.88, 2.85, PAL.IRON_DARK, PAL.GOLD);
+  // Twin tall Chu/Han war banners rising high above the siege chariot!
   for (const s of [-1, 1]) {
-    turret.color(PAL.WOOD_LIGHT).cyl(-1.18, 1.1, s * 0.92, 0.05, 1.15, 6);
-    turret.color(team).box(-1.55, 1.62, s * 0.92, 0.72, 0.48, 0.06);
+    turret.color(PAL.WOOD_LIGHT).cyl(-1.35, 1.2, s * 1.05, 0.07, 2.25, 6);
+    turret.color(team).box(-1.95, 2.15, s * 1.05, 1.15, 0.95, 0.08);
+    turret.color(PAL.GOLD).box(-1.95, 3.12, s * 1.05, 1.2, 0.12, 0.1);
   }
 
   // Barrel: giant siege Eight-Ox ballista arm + twin heavy bows at (1.73, 2.24, 0)
@@ -693,29 +693,32 @@ function buildWagon(kind) {
   chassis.color(PAL.SKIN).ball(0.86, 2.08, 0, 0.17, 0.18, 0.17, 7, 4);
   chassis.color(PAL.BAMBOO).cyl(0.86, 2.16, 0, 0.42, 0.14, 10, 0.08); // broad bamboo hat
 
-  // Twin Guanzhong draught horses pulling in front (+X: x = 1.6..3.6)
+  // Bright Guanzhong draught horses (one white, one chestnut) with crimson caparisons pulling in front (+X)
   for (const s of [-1, 1]) {
-    const hz = s * 0.54;
-    const hcol = s > 0 ? PAL.HORSE_BAY : PAL.HORSE_DARK;
-    // Horse barrel body
-    chassis.color(hcol).box(2.35, 0.98, hz, 1.55, 0.62, 0.52, 0.95);
-    // Neck & proud head
-    chassis.at(3.05, 1.52, hz, 0, 0, -0.45).color(hcol).cbox(0, 0, 0, 0.38, 0.68, 0.32).resetTx();
-    chassis.color(hcol).box(3.38, 1.66, hz, 0.52, 0.28, 0.26, 0.75);
-    // Dark mane & tail
-    chassis.color(PAL.HORSE_MANE).box(2.96, 1.56, hz, 0.2, 0.44, 0.12);
-    chassis.color(PAL.HORSE_MANE).box(1.52, 0.88, hz, 0.18, 0.58, 0.12);
-    // Crimson bridle & yoke collar
-    chassis.color(PAL.CRIMSON).cbox(2.88, 1.32, hz, 0.16, 0.54, 0.56);
-    chassis.color(PAL.GOLD).cbox(3.36, 1.82, hz, 0.12, 0.14, 0.28);
-    // Four sturdy legs
-    for (const lx of [1.75, 2.88]) {
-      for (const lz of [-0.16, 0.16]) {
-        chassis.color(hcol).cyl(lx, 0.05, hz + lz, 0.075, 0.96, 6);
-        chassis.color(PAL.LACQUER).cyl(lx, 0.0, hz + lz, 0.082, 0.12, 6);
+    const hz = s * 0.58;
+    const hcol = s > 0 ? PAL.WHITE_CLOTH : PAL.HORSE_BAY;
+    // Larger, high-contrast horse body clearly visible from mobile camera!
+    chassis.color(hcol).box(2.38, 1.02, hz, 1.75, 0.78, 0.6, 0.95);
+    // Crimson saddle blanket on horse back
+    chassis.color(PAL.CRIMSON).box(2.35, 1.56, hz, 0.85, 0.26, 0.66);
+    // Proud arched neck & head
+    chassis.at(3.15, 1.68, hz, 0, 0, -0.42).color(hcol).cbox(0, 0, 0, 0.46, 0.85, 0.38).resetTx();
+    chassis.color(hcol).box(3.52, 1.88, hz, 0.62, 0.34, 0.32, 0.75);
+    chassis.color(PAL.HORSE_MANE).box(3.04, 1.72, hz, 0.24, 0.52, 0.14);
+    chassis.color(PAL.HORSE_MANE).box(1.45, 0.92, hz, 0.2, 0.68, 0.14);
+    chassis.color(PAL.CRIMSON).cbox(2.96, 1.44, hz, 0.2, 0.64, 0.66);
+    chassis.color(PAL.GOLD).cbox(3.52, 2.06, hz, 0.16, 0.18, 0.34);
+    for (const lx of [1.72, 2.95]) {
+      for (const lz of [-0.18, 0.18]) {
+        chassis.color(hcol).cyl(lx, 0.05, hz + lz, 0.09, 1.02, 6);
+        chassis.color(PAL.LACQUER).cyl(lx, 0.0, hz + lz, 0.1, 0.14, 6);
       }
     }
   }
+  // Golden merchant banner pole flying over the wagon cab
+  chassis.color(PAL.WOOD_LIGHT).cyl(0.65, 1.4, -0.95, 0.05, 2.4, 6);
+  chassis.color(PAL.CRIMSON).box(0.2, 3.25, -0.95, 0.85, 0.56, 0.08);
+  chassis.color(PAL.GOLD).box(0.2, 3.25, -0.95, 0.42, 0.32, 0.12);
 
   // Distinct cargo payload per good type (fits inside wagon bed x=-3.3..0.4, y=1.35..3.3)
   const payload = new PartBuilder();

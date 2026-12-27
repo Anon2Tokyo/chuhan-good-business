@@ -334,26 +334,29 @@
       function chunk(x,z,deep=false){
         o.at(x,0,z).mat().bone(W.CRUMBLE,x,z,(deep?10:0)+.08+(6-x)*.043+rnd()*.12);
       }
-      // Stacked HESCO cells. Each wall section has its own failure time.
+      // Qin-Han blue-grey brick fortress walls with unmistakable crenellated battlements (青砖城墙+雉堞垛口).
       for(const z of both)for(let i=-4;i<=4;i++){
         const x=i*1.27;chunk(x,8*z);
-        o.col(i%2?0x9c8664:0x85775f).mat(0,4).box(0,-.64,0,1.24,1.95,1.36).col(i%3?0xab9877:0xb6a385).mat(0,4).box(0,1.32,0,1.24,1.16,1.22);
-        o.col(0x71614c).box(0,2.46,0,1.25,.08,1.25).col(0x98896e).box(0,2.54,0,1.13,.074,1.11,.91);
-        for(const d of both)o.col(0x736650).box(d*.567,-.16,0,.029,2.63,1.36);
-        o.col(0x655844).box(0,1.28,0,1.249,.073,1.389);
+        o.col(i%2?0x6c6a63:0x605e58).mat(0,4).box(0,-.64,0,1.26,2.35,1.45,.92)
+         .col(0x7c7971).box(0,1.7,0,1.28,.55,1.35)
+         .col(0x52504a).box(0,2.24,0,1.3,.12,1.42);
+        // Tall crenelations (城垛) visible from high mobile camera!
+        if((i+4)%2===0)o.col(0x88847b).box(0,2.35,z*.42,.86,.82,.42).col(0x4b4a46).box(0,3.16,z*.42,.92,.1,.48);
+        else o.col(team).box(0,2.34,z*.42,.7,.18,.32);
       }
       for(const i of both)for(let j=0;j<12;j++){
         if(i===1&&(j===5||j===6))continue;
         const z=(j-5.5)*1.3;chunk(i*5.7,z);
-        o.col(j%2?0x998869:0x8f7e61).mat(0,4).box(0,-.64,0,1.32,2.12,1.27)
-          .col(j%3?0xafa183:0xb8a17e).mat(0,4).box(0,1.48,0,1.2,1.26,1.27).col(0x917b5b).box(0,2.73,0,1.21,.075,1.28).col(0xad9e82).box(0,2.81,0,1.12,.04,1.17);
-        o.col(0x736650).box(0,1.42,0,1.35,.061,1.28);
-        for(const d of both)o.col(0x655844).box(0,-.2,d*.601,1.34,2.86,.035);
+        o.col(j%2?0x6b6861:0x5f5d57).mat(0,4).box(0,-.64,0,1.45,2.45,1.28,.92)
+          .col(0x7d7a72).box(0,1.8,0,1.35,.58,1.28)
+          .col(0x52504a).box(0,2.38,0,1.42,.12,1.3);
+        if(j%2===0)o.col(0x88847b).box(i*.42,2.48,0,.42,.82,.86).col(0x4b4a46).box(i*.42,3.29,0,.48,.1,.92);
         if(i===1&&j===(side?9:2)&&base.dome>0)mount(o,orient,team,'dome');
         if(i===1&&j===(side?2:9)&&base.laser>0)mount(o,orient,team,'laser');
       }
-      for(const dir of both){
-        const x=dir>0?5.23:-5.68,z=dir*orient*7.45;
+      // Four grand corner watchtowers (四角飞檐箭楼) for unmistakable ancient Chinese fortress silhouette!
+      for(const dx of both)for(const dz of both){
+        const x=dx>0?5.23:-5.68,z=dz*orient*7.45;
         chunk(x,z,true);tower(o,x,z,team);
       }
       // Rammed-earth Qin-Han fortress gatehouse with crimson timber doors & lanterns.
@@ -369,22 +372,23 @@
       o.bone(W.GATE).col(lacquer).box(0,0,0,.44,3.18,3.34);
       for(let k=0;k<6;k++)for(const d of both)o.col(gold).box(.24,.38+k*.48,d*.85,.08,.12,.14);
       o.col(tar).box(.26,0,0,.09,3.18,.14);
-      // Qin-Han grand central command hall (中军重檐大殿) with double hipped tile roofs.
+      // Qin-Han grand central command palace (朱墙重檐中军大殿) with bold crimson walls & curved roofs.
       chunk(-1.16,.11,true);
-      const facade=side?0x7b7162:0x8b745a,edge=0x3a2a20;
-      o.col(0x6b5c48).box(0,-.45,0,6.8,1.15,8.6,.93)
-       .col(facade).box(0,.68,0,6.1,3.05,7.8)
-       .col(lacquer).box(0,3.58,0,6.55,.42,8.2)
-       // First grand curved tile eave
-       .col(tile).box(0,3.96,0,7.55,.32,9.2,.92)
-       .col(0x475055).box(0,4.26,0,6.8,.62,8.4,.8,.82)
-       // Upper pavilion story
-       .col(edge).box(-.23,4.82,-.21,4.6,1.38,4.4)
-       .col(team).box(-.23,5.12,-.21,4.72,.32,4.52)
-       // Upper pitched tile roof & golden ridge
-       .col(tile).box(-.23,6.18,-.21,5.68,.3,5.38,.9)
-       .col(0x495359).box(-.23,6.46,-.21,4.95,.95,4.72,.28,.65)
-       .col(gold).box(-.23,7.4,-.21,1.6,.22,3.4);
+      const facade=side?0x8a3a2d:0x9c3224,edge=0x782b1f;
+      o.col(0x726d64).box(0,-.45,0,7.2,1.25,9.0,.92)
+       .col(facade).box(0,.78,0,6.2,3.15,7.9)
+       .col(gold).box(0,3.62,0,6.55,.35,8.2)
+       // Grand sweeping lower tile roof
+       .col(tile).box(0,3.96,0,8.2,.36,9.8,.91)
+       .col(0x313a40).box(0,4.3,0,7.3,.92,8.9,.72,.78)
+       // Upper crimson palace pavilion
+       .col(edge).box(-.23,5.15,-.21,4.8,1.55,4.6)
+       .col(team).box(-.23,5.5,-.21,4.95,.36,4.75)
+       // Sweeping upper double-eave roof & golden dragon ridge
+       .col(tile).box(-.23,6.65,-.21,6.4,.34,6.1,.89)
+       .col(0x313a40).box(-.23,6.98,-.21,5.5,1.25,5.2,.24,.64)
+       .col(gold).box(-.23,8.22,-.21,1.6,.3,3.8)
+       .col(gold).box(-.23,8.32,1.72,.42,.52,.42).box(-.23,8.32,-2.14,.42,.52,.42);
       for(const d of both){
         // Crimson wooden palace pillars
         for(let i=-3;i<=3;i++){
@@ -479,14 +483,10 @@
         c(...a,Math.atan2(dx,dz),1,Math.atan2(Math.hypot(dx,dz),dy));
         o.col(col).mat(0,.22).box(0,0,0,w,Math.hypot(dx,dy,dz),d);
       }
-      function hazard(x,y,z,w,h=.25,n=5){
+      function hazard(x,y,z,w,h=.25){
+        // Replaced modern black-yellow hazard stripes with carved crimson & gold Qin wooden lintel.
         c(x,y,z);
-        o.col(P.seal).box(0,0,0,w,h,.045);
-        const gap=w/(n+.65);
-        for(let i=0;i<n;i++){
-          const a=-w*.5+gap*(.09+i),b=a+gap*.52,u=gap*.6;
-          o.col(P.stripe).quad([a,0,.028],[b,0,.028],[b+u,h,.028],[a+u,h,.028]);
-        }
+        o.col(lacquer).box(0,0,0,w,h,.08).col(gold).box(0,h*.28,.045,w*.86,h*.42,.03);
       }
       function pad(w,d){
         c();
@@ -697,33 +697,43 @@
     // The mouth and the plume share a single attachment point.
     S.flues=[0,1].map(i=>({x:-8.83+i*1.79,y:.26+10.51-i*1.84+.16,z:42.8+2.66}));
     function factory(o) {
-      // Grand Aocang Imperial Granary & Mohist Foundry (敖仓总栈)
-      const floor=.26, P=yardPaint, trim=0x3a2a1e, wall=0xa88f6c;
+      // Grand Aocang Imperial Granary Courtyard Palace (红墙黛瓦三进飞檐敖仓总栈)
+      const floor=.26, trim=0x3a261a, wall=0xd8ccb4;
       const c=(x=0,y=0,z=0,...r)=>o.bone().mat().at(x,floor+y,z+42.8,...r);
+      // Helper for ancient Qin-Han curved double-tier tiled pavilion roof
+      function palaceRoof(x,y,z,w,h,d){
+        o.col(0x2d353b).box(x,y,z,w*1.16,.34,d*1.16,.93)
+          .col(0x3a434a).box(x,y+.32,z,w*1.04,h,d*1.04,.82,.26)
+          .col(gold).box(x,y+.32+h,z,w*.86,.26,.44)
+          .col(gold).box(x-w*.44,y+.4+h,z,.38,.44,.48).box(x+w*.44,y+.4+h,z,.38,.44,.48);
+      }
       c();
-      // Broad rammed-earth stone terrace & timber granary hall
-      o.col(0x7a6a55).box(0,-.65,0,22.2,.72,10.3)
-        .col(0x635544).box(0,.05,0,19.9,1.12,7.6)
-        .col(wall).box(0,1.15,0,19.6,2.15,7.4)
-        .col(lacquer).box(0,2.85,0,19.9,.48,7.7)
-        // Grand layered Qin-Han hipped tile roofs across the entire granary
-        .col(tile).box(0,3.3,0,21.4,.34,9.1,.94)
-        .col(0x475055).box(0,3.62,0,20.2,1.65,8.1,.86,.32)
-        .col(gold).box(0,5.24,0,17.8,.28,.52);
-      // Corner upturned eave ornaments & crimson wooden colonnade
+      // Broad carved blue-stone courtyard terrace (青石台基)
+      o.col(0x7c786e).box(0,-.65,0,22.8,.75,10.6)
+        .col(0x69655c).box(0,.08,0,20.6,1.0,8.0)
+        // Main granary walls in warm whitewashed lime plaster & crimson wooden colonnade
+        .col(wall).box(0,1.05,0,19.8,2.25,7.4)
+        .col(lacquer).box(0,2.95,0,20.2,.44,7.75);
+      // Left & right symmetric hipped-roof granary wings (东西耳房粮仓)
       for(const d of both){
-        o.col(gold).box(d*9.1,5.32,0,.55,.45,.62);
+        o.col(lacquer).box(d*6.8,1.05,0,6.2,2.2,7.55);
+        palaceRoof(d*6.8,3.25,0,6.8,1.55,8.2);
+        // Crimson pillars
         for(let i=-4;i<=4;i++){
-          o.col(lacquer).cyl(i*2.32,.08,d*3.72,.18,3.2,8);
+          o.col(lacquer).cyl(i*2.32,.08,d*3.75,.18,3.2,8);
         }
       }
-      // Rooftop crimson-and-gold imperial seal emblem (敖仓大印) facing camera
-      c(0,5.28,1.2,0,1,.42);
-      o.col(lacquer).box(0,0,0,3.8,1.75,.28)
-        .col(gold).box(0,.08,.16,3.45,1.45,.08)
-        .col(lacquer).box(0,.18,.21,2.95,1.15,.06)
-        .col(gold).box(0,.38,.25,1.6,.68,.06);
-      // Three arched timber loading bays with animated wooden shutters (W.SHUTTER) & warm lanterns
+      // Grand central double-eave Aocang Main Pavilion Tower (中央重檐主阁)
+      o.col(lacquer).box(0,3.25,0,9.4,2.35,7.2)
+        .col(wall).box(0,3.55,0,8.8,1.75,7.32)
+        .col(gold).box(0,5.25,0,9.6,.28,7.4);
+      palaceRoof(0,3.25,0,10.4,1.15,8.6);
+      palaceRoof(0,5.5,0,9.2,1.95,7.0);
+      // Crimson imperial plaque on central pavilion facing camera (敖仓大匾)
+      o.col(lacquer).box(0,4.15,3.72,3.4,1.15,.22)
+        .col(gold).box(0,4.24,3.84,3.1,.95,.08)
+        .col(lacquer).box(0,4.34,3.9,2.7,.74,.06);
+      // Three timber loading archways with animated wooden shutters (W.SHUTTER) & bright red lanterns
       for(let bay=-1;bay<=1;bay++){
         const x=bay*4.45;
         c(x,0,3.73);
@@ -731,30 +741,42 @@
           .col(0x1b1511).box(0,.08,.12,3.48,2.44,.025)
           .col(tile).box(0,2.72,.42,4.35,.26,1.08,.94);
         o.bone(W.SHUTTER,bay+1,floor+2.49)
-          .col(0x6c4829).box(0,.1,.155,3.44,2.36,.042)
+          .col(0x6e4728).box(0,.1,.155,3.44,2.36,.042)
           .col(gold).box(0,1.25,.185,3.45,.18,.048);
         for(let i=0;i<5;i++)o.col(trim).box(0,.22+i*.4,.18,3.38,.05,.04);
-        o.bone().col(0x5c4c3b).box(0,.06,.52,2.52,.66,.64);
+        o.bone().col(0x69645a).box(0,.06,.52,2.52,.66,.64);
         for(const d of both){
           o.col(lacquer).cyl(d*1.92,0,.44,.14,2.7,7);
-          lamp(o,d*1.92,2.35,.68,.26,.4,.26,0xffc662);
+          lamp(o,d*1.92,2.38,.72,.32,.46,.32,0xff4c24);
+          lamp(o,d*1.92,2.46,.72,.22,.28,.22,0xffd068);
         }
       }
-      // Twin brick-and-bronze foundry kiln chimneys (matching S.flues smoke points!)
+      // Twin ancient blue-brick bronze-casting kiln pavilions (青砖冶铸窑炉, matches S.flues smoke!)
       for(let i=0;i<2;i++){
         const flue=S.flues[i],x=flue.x,h=flue.y-floor-.16;
         c(x,0,flue.z-42.8);
-        o.col(0x635547).cyl(0,0,0,.95,4.1,10,.78)
-          .col(0x7c6a57).cyl(0,4.05,0,.74,h-4.05,10,.56)
-          .col(lacquer).cyl(0,h-.75,0,.62,.58,10,.6)
-          .col(0x302620).lathe(0,h,0,[[.66,-.1],[.66,.18],[.46,.18],[.44,.02],[0,.02]],10);
-        lamp(o,0,h-.06,0,.38,.18,.38,0xff7426);
+        o.col(0x6c685f).box(0,0,0,1.95,3.6,1.95,.84)
+          .col(tile).box(0,3.55,0,2.4,.28,2.4,.9)
+          .col(0x5c5850).cyl(0,3.8,0,.62,h-3.8,8,.46)
+          .col(lacquer).cyl(0,h-.7,0,.55,.5,8,.55)
+          .col(0x302620).lathe(0,h,0,[[.6,-.1],[.6,.16],[.42,.16],[.4,.02],[0,.02]],8);
+        lamp(o,0,h-.05,0,.36,.2,.36,0xff7824);
       }
-      // Stone courtyard apron & stacked Aocang supply crates
+      // Grand crimson-and-gold wooden Memorial Archway (敖仓朱漆三间大牌坊) framing the yard entrance!
+      c(0,0,-13.4);
+      for(const px of [-6.2,-2.3,2.3,6.2]){
+        o.col(0x7c786e).box(px,-.1,0,.78,.72,.78)
+          .col(lacquer).cyl(px,.58,0,.22,Math.abs(px)<3?5.6:4.4,8);
+      }
+      o.col(lacquer).box(0,4.6,0,13.2,.42,.42).col(gold).box(0,5.2,0,5.4,.95,.36).col(lacquer).box(0,5.32,0,4.9,.68,.4);
+      palaceRoof(0,6.15,0,5.8,1.0,1.45);
+      palaceRoof(-4.25,4.95,0,4.2,.75,1.2);
+      palaceRoof(4.25,4.95,0,4.2,.75,1.2);
+      for(const px of [-4.25,0,4.25])lamp(o,px,4.18,0,.34,.48,.34,0xff5226);
+      // Courtyard stone terrace & stacked wooden grain crates
       c(0,-.084,7.48);
       const shoulder=G.SERVICE_X+2.5;
-      o.col(0x8e7c64).box((10.85+shoulder)*.5,0,0,10.85-shoulder,.062,5.17);
-      for(let i=-2;i<=2;i++)o.col(0x6f5f4d).box(4.45*i,.063,0,.09,.015,5.08);
+      o.col(0x888378).box((10.85+shoulder)*.5,0,0,10.85-shoulder,.062,5.17);
       for(let i=0;i<4;i++){
         c(7.73+i%2*1.46,-.029,5.62+Math.floor(i/2)*1.13);
         caseBox(o,i%2?olive:0x83583b);
@@ -763,7 +785,7 @@
     }
 
     function serviceRoad(o) {
-      // Ancient packed-earth imperial post road (秦直道 / 敖仓官道) with wooden mileposts.
+      // Ancient packed-earth imperial post road (秦直道 / 敖仓黄土官道) with red lantern posts.
       o.at().mat().bone();
       const strip=(x,w,a,b,y,color)=>{
         const pt=(j,z)=>[serviceX(z)+x+j*w*.5,serviceY(z)+y,z];
@@ -772,23 +794,22 @@
       for(let z=29;z<221;){
         const end=Math.min(z+(z<53?1:z<81?4:10),221);
         if(z>=38){
-          strip(0,5.55,z,end,.025,0x9b8262);
-          strip(0,4.85,z,end,.038,0x826c51);
-          for(const x of [-1.45,1.45])strip(x,.26,z,end,.043,0x6b5842); // wooden wheel ruts
+          strip(0,5.4,z,end,.025,0xa68e66);
+          strip(0,4.6,z,end,.038,0x937c58);
+          for(const x of [-1.4,1.4])strip(x,.24,z,end,.043,0x7d6748);
         }
         z=end;
       }
-      for(const d of both)for(let z=38;z<76;z+=8){
-        if(z===46&&d>0)continue;
-        const X=serviceX(z)+3.35*d;
-        o.at(X,serviceY(z),z).col(0x5a3b22).cyl(0,-.15,0,.12,1.65,7)
-          .col(lacquer).box(0,1.35,0,.28,.36,.28);
-        lamp(o,0,1.4,0,.22,.26,.22,0xffbe55);
+      for(const d of both)for(let z=38;z<76;z+=9){
+        if(z===47&&d>0)continue;
+        const X=serviceX(z)+3.45*d;
+        o.at(X,serviceY(z),z).col(lacquer).cyl(0,-.15,0,.11,2.2,7)
+          .col(gold).box(-d*.28,1.98,0,.62,.09,.09);
+        lamp(o,-d*.52,1.62,0,.28,.4,.28,0xff5628);
       }
       o.at().bone().mat();
     }
     function laneDist(x,z){
-      // Nearest point on the dispatch spline, without stair-stepped tire tracks.
       x=Math.abs(x);
       let t=F((x-3)/34,0,1);
       for(let i=0;i<3;i++){
@@ -799,33 +820,31 @@
       return Math.hypot(x-p.x,z-p.z);
     }
     S.colAt=(x,z)=>{
-      const broad=V(x*.111+31,z*.135,3),fine=St(x*.84,z*.91),dust=St(x*2.6,z*2.6);
-      let c=et.mix(gt(0xae7955),gt(0xe8c899),at(.2,.76,broad));
-      const field=at(20,9,Math.abs(z+3))*at(47,30,Math.abs(x));
-      c=et.mix(c,gt(0xb29676),field*(.19+.51*at(.32,.63,fine)));
+      // Lush Central Plains green-and-gold valley (青绿中原荥阳鸿沟) replacing desert sand!
+      const broad=V(x*.095+31,z*.115,3),fine=St(x*.84,z*.91),dust=St(x*2.6,z*2.6);
+      let c=et.mix(gt(0x4c6b3b),gt(0x7c934e),at(.18,.78,broad));
+      // Trampled yellow-earth ancient battlefield strip along the Honggou front line
+      const field=at(18,7,Math.abs(z+2))*at(46,26,Math.abs(x));
+      c=et.mix(c,gt(0x9d865d),field*(.26+.48*at(.28,.65,fine)));
       const entry=Math.abs(x-G.SERVICE_X)+.31-1.24*at(31.2,27.6,z);
-      const road=(z>26.5?Math.min(laneDist(x,z),entry):laneDist(x,z))+(dust-.5)*.13;
+      const road=(z>26.5?Math.min(laneDist(x,z),entry):laneDist(x,z))+(dust-.5)*.16;
       const yard=Math.min(Math.hypot(x,z-26)-5.46,Math.hypot(Math.abs(x)-37,z-17)-4,Math.max(Math.abs(Math.abs(x)-49)-7.11,Math.abs(z)-8.74));
-      c=et.mix(c,gt(0x9b7e5c),at(1.17,-.48,yard+fine-.51));
-      c=et.mix(c,gt(0xc49c6e),at(3.52,2.96,road));
-      c=et.mix(c,gt(0x886e51),at(3.03,2.76,road));
-      c=et.mix(c,gt(0x556847),at(4.16,2.46,Math.abs(z-G.riverZ(x))+fine-.5));
+      c=et.mix(c,gt(0x8c7b5c),at(1.17,-.48,yard+fine-.51));
+      // Warm packed-earth ancient post roads (夯土黄褐官道)
+      c=et.mix(c,gt(0x887450),at(3.45,2.85,road));
+      c=et.mix(c,gt(0xa58d63),at(2.92,2.58,road));
+      // Lush emerald-moss Honggou riverbanks
+      c=et.mix(c,gt(0x335933),at(5.2,2.2,Math.abs(z-G.riverZ(x))+fine-.5));
+      // Blue-stone paved Aocang caravan yard
       const lot=Math.max(Math.abs(x)-11.67,Math.abs(z-29.41)-5.93);
       const loop=Math.hypot(Math.abs(x)-30.7,z-20.8);
-      c=et.mix(c,gt(0x846c50),at(5.37,4.66,loop));
-      c=et.mix(c,gt(0x7a644b),at(.56,-.54,lot));
-      const tracks=at(.28,.06,Math.abs(Math.abs(road-1.55)-.74));
-      // Baked once into the existing terrain map. The tank route crosses
-      // both gates at z=-1. Dust interrupts the tread marks in exposed sand.
-      const shoulder=at(.49,.02,Math.abs(road-2.9)+.27*(fine-.5));
+      c=et.mix(c,gt(0x927d5a),at(5.2,4.5,loop));
+      c=et.mix(c,gt(0x7b776c),at(.56,-.54,lot));
+      const tracks=at(.28,.06,Math.abs(Math.abs(road-1.45)-.68));
       const ruts=tracks*at(5,9,Math.abs(x))*at(30.72,27.3,Math.abs(x));
-      const lane=Math.abs(z+1+.11*Math.sin(x*.35));
-      const tread=at(.45,.19,Math.abs(lane-1.29)+.15*(dust-.5))*at(47,39,Math.abs(x));
-      const print=tread*(.11+.17*dust+.065*Math.cos(x*9.2))*at(.22,.67,fine);
-      const scuff=at(2.74,1.55,lane+fine*.56)*at(47,38,Math.abs(x));
       const apron=at(2.35,.28,yard+fine*.62);
-      const bank=at(1.39,.12,Math.abs(Math.abs(z-G.riverZ(x))-2.35)+fine*.45);
-      return et.mul(c,(.76+fine*.23+dust*.22)*(1-.23*ruts-.12*shoulder-print-.07*scuff-.13*apron-.23*bank));
+      const bank=at(1.45,.12,Math.abs(Math.abs(z-G.riverZ(x))-2.35)+fine*.45);
+      return et.mul(c,(.8+fine*.2+dust*.18)*(1-.18*ruts-.1*apron-.22*bank));
     };
     S.paint = (l, c) => {
         const s = new Uint8Array(l * c * 4);
@@ -903,46 +922,53 @@
       rim(-76,-53,-62,53,1);rim(62,-53,76,53,1);
       rim(-76,-221,76,-53,4);rim(-76,53,76,221,4);rim(-240,-221,-76,221,4);rim(76,-221,240,221,4);
       o.bone();
-      // Stratified cliffs: wind-eroded lips project beyond darker seams.
+      // Chinese Shan-Shui blue-green mountain peaks (千里江山青绿群峰) replacing flat-top desert mesas!
       const geology=ct(75764);
       function mesa(X,Z,radius,height){
-        const r=geology,b=bed(X,Z)[1],sides=r.int(5)+15,tilt=r.range(-.091,.091);
+        const r=geology,b=bed(X,Z)[1],sides=r.int(4)+11,tilt=r.range(-.12,.12);
         const angles=Array.from({length:sides},(_,i)=>{
-          const a=(i+r.range(-.32,.32))*6.283/sides;
-          return [Math.sin(a),Math.cos(a),r.range(.83,1.21),r.range(-.056,.056)+tilt*Math.sin(a),r.range(.0,.07)];
+          const a=(i+r.range(-.28,.28))*6.283/sides;
+          return [Math.sin(a),Math.cos(a),r.range(.78,1.25),r.range(-.06,.06)+tilt*Math.sin(a)];
         });
-        const ring=(k,h)=>angles.map(([x,z,f,skew,lip])=>{
-          const width=(k+lip*.25+r.range(-.039,.039))*radius*f;
-          return [X+x*width,b+height*(h+skew+r.range(-.014,.014)),Z+z*width*.78];
+        const ring=(k,h)=>angles.map(([x,z,f,skew])=>{
+          const width=k*radius*f;
+          return [X+x*width,b+height*(h+skew*k+r.range(-.018,.018)),Z+z*width*.82];
         });
         o.bone(18);
-        let edge=ring(1.37,-.41);
-        const tint=r.range(.87,1.13);
-        for(const [k,f,col] of [[1.1,.098,0xac815e],[.91,.28,0xbe956f],[.81,.34,0xb58f6a],[.815,.394,0x93684e],[.76,.46,0xac805b],[.7,.62,0xb38059],[.653,.67,0xcc9b6e],[.63,.71,0x94664b],[.65,.77,0x976747],[.57,.95,0xb1805d],[.51,1,0xd6ad83]]){
+        let edge=ring(1.42,-.38);
+        const tint=r.range(.88,1.12);
+        // Taper sharply to graceful Chinese ink-painting mountain peaks (shanshui palette: ochre foot -> slate cliff -> pine emerald -> indigo-green summit)
+        for(const [k,f,col] of [
+          [1.15,.12,0x736b54],
+          [.92,.28,0x5a684d],
+          [.74,.45,0x466343],
+          [.56,.64,0x3a5c44],
+          [.38,.82,0x315246],
+          [.18,.96,0x2b4a45]
+        ]){
           const next=ring(k,f);
           for(let j=0;j<sides;j++){
             const n=(j+1)%sides;
-            o.col(et.mul(gt(col),tint*r.range(.89,1.09))).quad(edge[j],edge[n],next[n],next[j]);
+            o.col(et.mul(gt(col),tint*r.range(.88,1.1))).quad(edge[j],edge[n],next[n],next[j]);
           }
           edge=next;
         }
-        for(let i=0;i<sides;i++)o.col(0xc39976).tri(edge[i],edge[(i+1)%sides],[X,b+height*1.02,Z]);
+        for(let i=0;i<sides;i++)o.col(et.mul(gt(0x284742),tint)).tri(edge[i],edge[(i+1)%sides],[X+r.range(-.5,.5),b+height*1.12,Z+r.range(-.5,.5)]);
         o.bone();
       }
       for(let i=-9;i<=9;i++){
-        mesa(i*16+rnd.range(-4,4),rnd.range(-91,-68),rnd.range(11,23),rnd.range(12,33));
-        mesa(i*12+rnd.range(-5,5),rnd.range(-58,-48),rnd.range(6,13),rnd.range(6,16));
+        mesa(i*16+rnd.range(-4,4),rnd.range(-91,-68),rnd.range(12,24),rnd.range(16,38));
+        mesa(i*12+rnd.range(-5,5),rnd.range(-58,-48),rnd.range(7,14),rnd.range(8,19));
       }
       for(const d of both)for(let i=-4;i<=5;i++){
-        // Bury the end of the water strip beneath an existing cliff.
         const side=d*rnd.range(70,85), X=i===-2?d*(riverEnd+2):side;
         const Z=i===-2?G.riverZ(X):i===-3?-42:i*13;
-        mesa(X,Z,rnd.range(7,17),rnd.range(4,18));
+        mesa(X,Z,rnd.range(8,17),rnd.range(7,21));
       }
-      for(const [x,z,r,h] of [[-47,-36,7,7],[-39,-37,4,5],[-14,-39,5,6],[24,-39,7,5],[39,-36,4,6],[46,-38,6,9],[52,-36,3,4],[-54,27,6,4],[-49,29,3,3],[55,28,7,4],[28,37,3,2],[-38,32,3,3]])mesa(x,z,r,h);
+      for(const [x,z,r,h] of [[-47,-36,7,9],[-39,-37,4,6],[-14,-39,5,7],[24,-39,7,7],[39,-36,4,7],[46,-38,6,11],[52,-36,3,5],[-54,27,6,5],[-49,29,3,4],[55,28,7,6],[28,37,3,3],[-38,32,3,4]])mesa(x,z,r,h);
       function rock(X,Z,size,r=rnd){
         const y=riverBed(X,Z);
-        o.bone(18).at(X,y-.15*size,Z,r()*6.28,size).col(r.pick([0xb59070,0xc7946b,0x906d55,0x987c69,0xd4af88]))
+        o.bone(18).at(X,y-.15*size,Z,r()*6.28,size).col(r.pick([0x6d6e65,0x595e57,0x7d7a6e,0x546251,0x858071]))
           .lathe(0,0,0,[[.7,-.2],[.62,.24],[.29,.53],[0,.59]],6,.33,r);
       }
       // Overlapping spurs hide the channel as it bends behind the canyon rim.
@@ -1013,49 +1039,69 @@
           o.tri(A,B,C).tri(B,A,C);
         }
       }
-      // Burnt-out hulls and blackened blast depressions around the old crossing.
-      o.at().bone();
-      const erosion=ct(229),soot=gt(0x312c26);
-      for(let k=0;k<21;k++){
-        const X=rnd.range(-37,37),Z=rnd.range(-18,12),scale=rnd.range(.51,1.61);
-        const center=[X,H(X,Z)+.052,Z],ring=[];
-        for(let j=0;j<13;j++){
-          const a=(j+erosion.range(-.22,.22))*Math.PI*2/13, rad=scale*erosion.range(.81,1.19);
-          const P=(v,h)=>{const xx=X+Math.cos(a)*v*rad,zz=Z+Math.sin(a)*v*rad*.89;return [xx,H(xx,zz)+h,zz];};
-          ring.push({rim:P(.65,erosion.range(.14,.27)),edge:P(1.45,0),burnt:et.mul(gt(0x8c6752),erosion.range(.56,1.14)),dry:et.mul(gt(0xc29c70),erosion.range(.72,1.3))});
-        }
-        for(let j=0;j<13;j++){
-          const A=ring[j],B=ring[(j+1)%13];
-          if(j%2===0){
-            const i=geology.range(.78,1.24),x=X+(A.rim[0]-X)*i,z=Z+(A.rim[2]-Z)*i;
-            o.at(x,H(x,z)+.11,z,geology()*3,scale*geology.range(.08,.26)).col(geology.pick([0x7d5f4e,0x624e3c,0x87684f])).lathe(0,0,0,[[.84,0],[.7,.42],[.1,.61],[0,.62]],5,.48,geology);
-            o.at();
+      // Ancient Honggou Stone Arch Bridge (鸿沟青石古拱桥) spanning the northern river!
+      {
+        const bz=G.riverZ(0),by=G.WATER_Y+.35;
+        o.at(0,by,bz).bone();
+        for(let s=-4;s<=4;s++){
+          const arch=1.15*(1-(s/4.5)*(s/4.5));
+          o.col(0x888479).box(0,arch,s*1.05,4.2,.42,1.12);
+          for(const d of both){
+            o.col(lacquer).box(d*1.95,arch+.38,s*1.05,.2,.75,1.12);
+            if(s%2===0)o.col(0x9a968b).box(d*1.95,arch+.38,s*1.05,.32,1.05,.32);
           }
-          o.tri(center,B.rim,A.rim,[soot,B.burnt,A.burnt])
-           .tri(A.rim,B.rim,B.edge,[A.burnt,B.burnt,B.dry])
-           .tri(A.rim,B.edge,A.edge,[A.burnt,B.dry,A.dry]);
         }
+        for(const d of both)for(const e of both){
+          o.col(0x7c786e).box(d*2.05,.2,e*4.6,.6,1.6,.6);
+          lamp(o,d*2.05,1.95,e*4.6,.34,.44,.34,0xffbe52);
+        }
+        o.at().bone();
+      }
+      // Ancient wooden war barricades (木拒马鹿砦) & weathered field banners replacing modern bomb craters!
+      o.at().bone();
+      for(let k=0;k<12;k++){
+        const X=(k%2?1:-1)*rnd.range(10,34),Z=rnd.range(-15,-9)*(k%3?1:-1.1);
+        if(clear(X,Z))continue;
+        const Y=H(X,Z);
+        o.at(X,Y,Z,rnd()*6.28,1).col(0x5d3d23).box(0,.52,0,2.2,.16,.16);
+        for(const s of [-.75,0,.75]){
+          o.at(X,Y+.5,Z,rnd()*6.28,1,.65).col(0x744f30).box(s,-.65,0,.1,.1+1.3,.1);
+          o.at(X,Y+.5,Z,rnd()*6.28,1,-.65).col(0x744f30).box(s,-.65,0,.1,.1+1.3,.1);
+        }
+      }
+      o.at().bone();
+      // Ancient Chinese conical war tents (楚汉连营军帐) around both army camps!
+      function tent(X,Z,scale,teamCol){
+        const Y=H(X,Z);
+        o.at(X,Y-.08,Z,rnd()*6.28,scale).bone()
+          .col(0xe4d9be).cyl(0,0,0,1.65,1.15,10,1.52)
+          .col(teamCol).cyl(0,.98,0,1.6,.24,10,1.56)
+          .col(0xede3cc).cone(0,1.2,0,1.72,1.45,10)
+          .col(gold).cyl(0,2.6,0,.07,.65,6)
+          .col(teamCol).box(.35,2.85,0,.68,.38,.06);
+        o.at();
       }
       for(const i of [0,1]){
         const X=G.CAMP[i].x,Z=G.CAMP[i].z,d=i?1:-1,team=teamPaint[i];
-        o.at(X+d*5.26,H(X+d*5.26,Z)-.18,Z,-d*1.44,.91);iso(o,i?0x465d68:0x825840);
-        o.at(X+d*5.23,H(X+d*5.26,Z)+2.07,Z,-d*1.44,.92);shed(o,4.92,0xc4b692);
-        o.col(team).box(0,.626,0,4.939,.374,2.66);
-        o.at(X+d*5.26,H(X+d*5.26,Z)+4.378,Z-.64,.3,.695,.87);dish(o);
-        o.at(X+d*5.53,H(X+d*5.26,Z)+4.38,Z-1.7);aerial(o,2.72);
+        // Command pavilion tent + 4 soldier tents forming a true Chu-Han military encampment
+        tent(X+d*4.8,Z,1.35,team);
+        tent(X+d*7.6,Z-3.4,.95,team);
+        tent(X+d*7.6,Z+3.2,.95,team);
+        tent(X+d*2.4,Z+4.8,.88,team);
+        tent(X+d*4.2,Z-5.2,.85,team);
+        o.at(X+d*5.2,H(X+d*5.2,Z)+3.8,Z);aerial(o,3.2);
         for(const e of both){
-          o.at(X+d*3.88,H(X+d*3.88,Z)+.12,Z+e*2.83);
-          o.col(tar).cyl(0,0,0,.102,2.16,8);lamp(o,0,2.12,0,.26,.24,.26,team);
+          o.at(X+d*2.8,H(X+d*2.8,Z+e*2.6),Z+e*2.6);
+          o.col(lacquer).cyl(0,0,0,.11,2.2,7);lamp(o,0,2.25,0,.28,.36,.28,team);
         }
-        o.at(X+d*2.4,H(X+d*2.4,Z-2.6),Z-2.6,0,.77);barrel(o,0x774031);
-        for(let j=0;j<4;j++){o.at(X+d*(1.72+j*1.52),H(X+d*(1.72+j*1.52),Z+4.35),Z+4.35,.08);caseBox(o,j===1?team:olive);}
-        for(let j=0;j<3;j++){o.at(X+d*(1.06+j*1.08),H(X+d*(1.06+j*1.08),Z+5.63),Z+5.63);barrel(o,j?steel:team);}
-        // Stone Mohist Kite-Launch Terrace (飞鸢石台) beyond each camp.
+        for(let j=0;j<3;j++){o.at(X+d*(1.2+j*1.4),H(X+d*(1.2+j*1.4),Z+2.8),Z+2.8,.08);caseBox(o,j===1?team:olive);}
+        for(let j=0;j<2;j++){o.at(X+d*(1.1+j*1.1),H(X+d*(1.1+j*1.1),Z-2.5),Z-2.5);barrel(o,j?0x774031:team);}
+        // Stone Mohist Kite-Launch Terrace (飞鸢八卦石台) beyond each camp.
         const padX=52*d,padZ=-15;
-        o.at(padX,H(padX,padZ)+.26,padZ).col(0x6b5c49).cyl(0,-1,0,5.48,1,16)
-          .col(0x8c785d).lathe(0,.015,0,[[5.37,0],[4.78,0]],16)
-          .col(0x786752).cyl(0,0,0,4.65,.012,16)
-          .col(gold).lathe(0,.022,0,[[4.35,0],[4.0,0]],16)
+        o.at(padX,H(padX,padZ)+.26,padZ).col(0x6b685e).cyl(0,-1,0,5.48,1,8)
+          .col(0x8a8679).lathe(0,.015,0,[[5.37,0],[4.78,0]],8)
+          .col(0x787469).cyl(0,0,0,4.65,.012,8)
+          .col(gold).lathe(0,.022,0,[[4.35,0],[4.0,0]],8)
           .col(gold).lathe(0,.025,0,[[1.55,0],[1.22,0]],8);
         for(let j=0;j<8;j++){
           const a=j*Math.PI/4;
@@ -1065,156 +1111,72 @@
         }
         o.at(padX,H(padX,padZ)+.26,padZ);
       }
-      // Forward Aocang caravan yard (敖仓车马坪). Keep the loading lane open for dispatches.
+      // Forward Aocang blue-stone caravan courtyard (敖仓青石车马坪) — ZERO asphalt, ZERO painted numbers or modern arrows!
       {
-        const P=yardPaint, asphalt=0x776249, paint=0xd9b87c, amber=0xd4943a;
         const bays=[-9.3,-6.2,-3.1,0,3.1,6.2,9.3];
-        const mark=(x,z,w,d,color=paint,y=.028,angle=0)=>{
-          o.bone().mat().at(x,H(x,z)+y,z,angle).col(color)
+        const mark=(x,z,w,d,color,y=.024)=>{
+          o.bone().mat().at(x,H(x,z)+y,z,0).col(color)
             .quad([-w*.5,0,d*.5],[w*.5,0,d*.5],[w*.5,0,-d*.5],[-w*.5,0,-d*.5]);
         };
-        // Painted bay numbers. Match the fleet slot order as it expands from
-        // the center toward the outside. Each stroke is an individual stencil.
-        const masks=[6,91,79,102,109,125,7];
-        function stencil(x,z,n){
-          const bits=masks[n-1];
-          for(const [j,u,v] of [[0,0,-.49],[1,.29,-.25],[2,.29,.25],[3,0,.49],[4,-.29,.25],[5,-.29,-.25],[6,0,0]]){
-            if(bits&(1<<j))mark(x+(n===1?-.29:0)+u,z+v,u?.116:.52,u?.4:.115,paint,.047);
-          }
-        }
-        const ink=ct(151);
         for(let j=0;j<7;j++){
-          const X=bays[j],number=[6,4,2,1,3,5,7][j];
-          // Asphalt patches, seams and paired tire marks stay below the
-          // clearance envelope, even on the tightest reverse turns.
-          mark(X,32.58,3.02,4.84,j%2?0x514e49:asphalt,.013);
-          for(const s of both){
-            mark(X+s*.677,32.32,.24,4.24,0x433f3b,.022);
-            for(let i=0;i<8;i++)mark(X+s*.677+ink.range(-.06,.06),30.47+.51*i,.16,.11,0x393836,.029,-s*.26);
-            mark(X+s*1.185,30.34,.55,.145,paint,.043);
-            mark(X+s*1.185,34.75,.55,.14,paint,.043);
-            mark(X+s*1.15,33.92,.14,.59,amber,.042);
-          }
-          stencil(X,32.21,number);
-          mark(X,34.61,1.81,.18,amber,.045);
-          // Low black-and-amber concrete wheel stops, behind all rear bumpers.
-          o.at(X,H(X,35.22)-.06,35.22);
-          o.col(P.seal).box(0,0,0,2.08,.23,.31,.91,.67);
-          for(let i=-2;i<=2;i++)o.col(i%2?P.edge:P.stripe).box(i*.366,.222,0,.36,.036,.222);
+          const X=bays[j];
+          // Alternating warm blue-grey flagstones
+          mark(X,32.58,2.92,4.78,j%2?0x827e73:0x787469,.014);
+          // Carved wooden hitching beam behind each wagon berth
+          o.at(X,H(X,35.22)-.04,35.22).col(0x5b3b22).box(0,0,0,2.1,.28,.28);
+          for(const s of both)o.col(0x7c786e).box(s*.95,0,0,.24,.45,.32);
         }
-        for(let i=0;i<=7;i++){
-          const x=(i-3.5)*3.1;
-          for(let j=0;j<6;j++)mark(x,30.68+j*.747,.118,.732,paint,.045);
-          mark(x,30.4,.18,.39,amber,.051);
+        // Ancient wooden courtyard hitching rail along the back
+        for(let i=-4;i<=4;i++){
+          const x=i*2.46,y=H(x,35.95);
+          o.at(x,y,35.95).mat().col(0x6e6a60).box(0,-.35,0,2.38,.62,.42,.95,.7);
         }
-        // Weathered stop line, raised-dot guides, and opposing direction
-        // arrows on the two junction lanes. No solid objects on the apron.
-        for(let i=-8;i<=8;i++)mark(i*1.28,29.85,1.12,.085,0xbb9660,.037);
-        for(const d of both){
-          for(let j=0;j<10;j++){
-            const t=.119+j*.071,p=G.road(d>0?1:0,t),angle=d*Math.atan2(24*t-3,40.88-13.76*t);
-            mark(p.x,p.z,1.24,.111,paint,.055,angle);
-          }
-          for(const z of [24.62,27.69]){
-            const sign=(z<26?-1:1)*d,X=7.51*d;
-            mark(X,z,1.42,.136,0xc8be9f,.052);
-            for(const s of both)mark(X+sign*.46,z+s*.164,.752,.15,0xc8be9f,.053,sign*s*.55);
-          }
-          for(let j=0;j<7;j++)mark(d*(11.44+j*.097),31.67+j*.461,.93,.106,0xd49a4a,.043,d*.61);
-        }
-        // Two functional sides to the compound: vehicle service to the west
-        // and an elevated dispatch office facing the loading line to the east.
+        // Two traditional Chu-Han courtyard wings: West Horse Stable & Haystacks, East Two-Story Merchant Tea/Ledger Inn!
         for(const side of both){
           const X=side<0?-21.64:15.11,Z=side<0?38.98:33.17,Y=bed(X,Z)[1]+.125;
           const c=(x=0,y=0,z=0,...args)=>o.bone().mat().at(X+x,Y+y,Z+z,...args);
-          const kit=yardTools(o,c);
-          kit.pad(5.59,6.92);
-          const outer=side*1.39, inner=-side*1.28;
-          c(outer,.091,0,Math.PI*.5,.989);
-          iso(o,side<0?0xb66030:0x6c7256);
+          c();
+          // Blue-stone foundation plinth
+          o.col(0x7c786e).box(0,-.9,0,6.2,1.0,7.2);
           if(side<0){
-            // An open service tent with a fabric canopy, steel storage rack,
-            // spares, roll-up shade and a hoist on the container roof.
-            kit.canopy(inner,-.38,2.42,5.3,2.53,0x9b8967);
-            c(inner,0,-2.93);
-            o.col(P.panel).box(0,.11,0,2.32,2.42,.1);
-            kit.locker(inner,0,-2.57,1.99,0x99603e);
-            kit.reel(inner-.45,.56,1.22,.535);
-            c(inner+.49,.04,1.59,0,.81);barrel(o,0x837260);
-            c(inner,2.39,2.34);
-            o.col(P.conduit).box(0,0,0,2.32,.29,.175);
-            kit.hazard(inner,2.415,2.451,2.32,.244,6);
+            // West Wing: Ancient Timber Horse Stable + Golden Haystacks + Spare Wagon Wheels
+            c(0,.1,0,Math.PI*.5,1);
+            iso(o,0x8a5430);
+            // Golden straw haystacks (稻草粮垛)
+            for(const hz of [-2.0,1.8]){
+              c(-1.5,.1,hz);
+              o.col(0xcfa654).cyl(0,0,0,1.15,.95,10,1.02).col(0xdcb462).cone(0,.92,0,1.12,.85,10);
+            }
             for(let i=0;i<3;i++){
-              c(outer,2.568,-2.02+i*1.25,.021*i,.96);caseBox(o,i===2?0x66694e:0x856d48);
+              c(1.4,.1,-1.8+i*1.6,0,.95);barrel(o,0x7c482e);
             }
-            // Tubular hoist, inclined jib, two pulley lines, and lifting hook.
-            c(outer,2.53,2.01);
-            o.col(P.edge).cyl(0,0,0,.557,.21,10).col(P.stripe).cyl(0,.2,0,.327,1.06);
-            kit.beam([outer,3.56,2.01],[outer+1.74,4.67,2.01],.23,0xbf8038,.29);
-            kit.beam([outer,3.18,2.01],[outer+1.23,4.24,2.01],.105,P.edge);
-            for(const d of both)kit.beam([outer+1.68,4.68,2.01+d*.077],[outer+1.68,3.31,2.01+d*.077],.032,P.seal);
-            c(outer+1.68,3.21,2.01);o.col(P.seal).box(0,0,0,.21,.21,.24);
           }else{
-            c(inner,0,0,-Math.PI*.5,.95);shed(o,5.81,0x6d7269);
-            c(outer,2.57,0,Math.PI*.5,.938);iso(o,0xb06438);
-            // Observation cabin on the loading side. The viewports are
-            // recessed behind dark frames, with a metal sun visor above.
-            c(inner,2.39,1.02);
-            o.col(P.edge).box(0,0,0,2.51,.18,3.14)
-              .col(0xafa58b).box(0,.18,0,2.34,.82,2.96)
-              .col(P.seal).box(0,1,0,2.39,.988,2.99)
-              .col(P.blue).mat(.079,.39).box(0,1.087,0,2.425,.798,3.018,.954,.955)
-              .mat(0,.21).col(P.edge).box(0,1.982,0,2.59,.156,3.26)
-              .col(P.fabric).box(0,2.138,0,2.61,.135,3.27,.916,.923);
+            // East Wing: Two-Story Ancient Aocang Ledger Pavilion / Tea Inn (两层飞檐账房阁楼)
+            c(0,.1,0,0,1);
+            o.col(0x8c3022).box(0,0,0,4.8,2.45,5.6)
+              .col(0xd8ccb4).box(0,.2,0,4.3,1.85,5.7)
+              .col(tile).box(0,2.42,0,5.8,.3,6.6,.92)
+              .col(0x3a434a).box(0,2.7,0,5.1,.68,5.9,.8,.82)
+              // Second floor veranda
+              .col(0x8c3022).box(0,3.35,0,3.6,1.85,4.2)
+              .col(gold).box(0,4.85,0,3.8,.2,4.4)
+              .col(tile).box(0,5.05,0,4.8,.3,5.4,.9)
+              .col(0x3a434a).box(0,5.32,0,4.1,1.15,4.7,.25,.62)
+              .col(gold).box(0,6.45,0,1.2,.24,3.1);
             for(const u of both){
-              o.col(P.edge).box(.52*u,1.029,1.502,.092,.95,.099)
-                .box(-1.182,1.029,.54*u,.099,.95,.107);
-              for(const v of both)o.box(1.17*u,.164,1.481*v,.107,1.826,.111);
-              lamp(o,u*.94,1.974,1.661,.24,.099,.086,0xfdd196);
+              lamp(o,u*2.45,2.2,2.6,.3,.44,.3,0xff5226);
+              lamp(o,u*1.95,4.8,2.1,.28,.4,.28,0xffca62);
             }
-            o.col(P.stripe).box(0,.665,0,2.356,.162,2.975);
-            kit.cooler(inner,4.67,1.46,1.77,1.26);
-            c(inner,2.41,-1.76);
-            o.col(P.edge).cyl(0,0,0,.42,.33,10).col(P.conduit).cyl(0,.33,0,.21,.42);
-            c(inner,3.19,-1.76,-.69,.672,.93);dish(o);
-            c(outer+.44,4.98,-1.88,0,.84);aerial(o,3.59);
-            kit.rail(outer,4.995,2.65,1.95,0,.56);
-            kit.cooler(outer,4.997,.87,1.5,1.21);
+            // High merchant flagstaff beside the ledger inn
+            c(2.6,.1,-2.2);aerial(o,6.4);
           }
-          // Rear service shelves, strapped loads and fuel cans.
-          for(let i=0;i<3;i++){
-            c(inner+(i-1)*.78,0,2.977,0,.654);
-            barrel(o,[0x596055,0xae6330,0x766a5b][i]);
-          }
-          kit.hazard(outer,.36,3.08,1.94,.28,5);
-          for(const s of both){
-            c(outer+s*.958,0,3.124);
-            o.col(P.edge).cyl(0,0,0,.095,.91,8);
-            o.col(P.stripe).cyl(0,.62,0,.107,.214,8);
-          }
-          // Clear the truck envelope by keeping the footing outside x=11.5.
+          // Ancient crimson timber lantern standards flanking the courtyard gate (replaces steel street lamps!)
           const post=side*11.86,Yp=H(post,30.55);
-          o.at(post,Yp,30.55).mat().col(P.edge).box(0,-.12,0,.49,.37,.48,.83)
-            .col(P.conduit).cyl(0,.19,0,.111,4.88,8,.081)
-            .col(P.seal).box(0,.27,0,.277,.8,.281)
-            .col(P.stripe).box(0,.46,0,.286,.42,.289)
-            .col(P.panel).box(0,4.71,0,1.74,.119,.204);
-          for(const s of both){
-            o.at(post+s*.458,Yp+4.88,30.55,-side*.35,1,.57);
-            o.col(P.edge).box(0,0,0,.795,.46,.29)
-              .col(P.conduit).box(0,.035,.142,.736,.395,.072);
-            lamp(o,0,.079,.191,.62,.296,.065,0xc9deeb);
-          }
-          o.at(post,Yp+5.12,30.55);
-          o.col(P.seal).cyl(0,0,0,.149,.081,8);
-          lamp(o,0,.081,0,.188,.181,.188,0xff972b);
-        }
-        // A low curb at the rear keeps parked vehicles visible at grazing angles.
-        for(let i=-4;i<=4;i++){
-          const x=i*2.46,y=H(x,35.95);
-          o.at(x,y,35.95).mat().col(0x888477).box(0,-.43,0,2.391,.71,.48,.968,.617)
-            .col(P.edge).box(0,.27,0,2.297,.09,.295);
-          for(const s of both)o.col(P.stripe).box(.85*s,.275,0,.277,.103,.306);
+          o.at(post,Yp,30.55).mat().col(0x7c786e).box(0,-.12,0,.68,.55,.68,.82)
+            .col(lacquer).cyl(0,.4,0,.15,4.2,8,.11)
+            .col(gold).box(0,4.25,0,1.65,.14,.16)
+            .col(tile).box(0,4.55,0,1.95,.22,.68,.7);
+          for(const s of both)lamp(o,s*.68,3.82,0,.32,.48,.32,0xff5624);
         }
         o.at().bone().mat();
       }

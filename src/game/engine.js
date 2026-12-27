@@ -1360,7 +1360,7 @@ void main(){ vec3 p=vp(uv); vec3 dx=vp(uv+vec2(uPx.x,0.))-p,dx2=p-vp(uv-vec2(uPx
     // so the game's quotes, ledger, score thresholds and saves keep their units.
     function money(value, signed, exact) {
       let units = Math.abs(value);
-      if (!units) return "$0";
+      if (!units) return "0贯";
       const sign = value < 0 ? "−" : signed ? "+" : "";
       // Round once in ledger units, then select the suffix so a carry into
       // trillions displays as $1T. Tooltips can retain the exact quote.
