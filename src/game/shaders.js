@@ -74,8 +74,8 @@ void main(){
   if(t==28&&aBone.y>0.&&(aBone.y>iD.y||vFlash<0.)){vM.x=0.;vC=vec3(.056,.039,.03);}
   if((t==30||t==44)&&iD.y==-5.)vType=81;
   if(t==34&&iD.y>=11.&&aPos.z>.71){
-    vC=iD.y>=14.?vec3(1.,.43,.047):iD.y==13.?vec3(.13,.91,1.):vec3(.033,.45,1.);
-    vM=vec2(.65,.19);
+    vC=iD.y>=14.?vec3(1.,.62,.14):iD.y==13.?vec3(.92,.85,.35):vec3(1.,.74,.22);
+    vM=vec2(.48,.22);
   }
   gl_Position=uVP*vec4(p,1.);
 }`.replace(

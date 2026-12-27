@@ -139,8 +139,8 @@
         (this.m = {
           scenery: t(r.scenery()),
           castle: [0, 1].map((a) => t(r.castle(a))),
-          rounds:[0,1,2].map(i=>t(r.round(i),100)), tracers:t(r.tracer(),400),
-          energy:t(r.tracer(0xffffff),768),walkers:{}
+          rounds:[0,1,2].map(i=>t(r.round(i),100)), tracers:t(r.arrow(),400),
+          energy:t(r.tracer(0xffd27a),768),walkers:{}
         }),
           this.interceptors=[],this.bursts=[],this.beams=[],this.rays=[],this.exhaust=new WeakMap(),
           this.satellite=ut.Satellite&&new ut.Satellite(this.mesh),
@@ -475,22 +475,18 @@
           this.bursts[keep++]=burst;
           if(age<0)continue;
           if(age<burst.cut&&age>=burst.flash&&age<count*step){
-            burst.flash=age+.029;
-            this.light(e.x,e.y,e.z,[12,5.6,1.4],5,.088);
-            this.parts.add({x:e.x,y:e.y,z:e.z,s0:.87+scale*.76,s1:.11,life:.074,
-              type:1,add:1,c:[10,4.5,.82],soft:.16});
-            this.parts.add({x:e.x,y:e.y,z:e.z,vx:dx/range*1.5,vy:1.3,vz:dz/range*1.5,
-              life:.56,s0:.26,s1:.97,type:0,a:.28,c:[.58,.54,.46]});
+            burst.flash=age+.045;
+            // Subtle wooden dust puff from rapid fortress crossbow string snap (no modern gun muzzle fireball!)
+            this.parts.add({x:e.x,y:e.y,z:e.z,vx:dx/range*1.2,vy:.6,vz:dz/range*1.2,
+              life:.32,s0:.14,s1:.46,type:0,a:.18,c:[.62,.54,.42]});
           }
           for(let j=0;j<count;j++){
             const birth=j*step,f=(age-birth)/flight;
             if(birth>=burst.cut||f<0||f>=1)continue;
-            // Limit each dash to half the gap. Adjacent bullets must not
-            // merge into a solid line even on a point-blank interception.
-            const tail=Math.min(.046,step*.52/flight,1.85/range),back=Math.max(0,f-tail);
-            const a=(f+back)*.5,hot=j%3===0,width=(.086+.094*scale)*(hot?1.16:.89);
-            b.push(e.x+dx*a,e.y+dy*a,e.z+dz*a,yaw,0,0,0,0,
-              hot?8:5,hot?3.8:1.26,hot?1.55:.39,0,width,(f-back)*range/width,pitch,0);
+            // Distinct ancient bronze-tipped crossbow bolts flying in rapid volley
+            const width=.11+.08*scale, boltLen=Math.min(2.1,range*.32);
+            b.push(e.x+dx*f,e.y+dy*f,e.z+dz*f,yaw,0,0,0,0,
+              .92,.76,.46,0,width,boltLen/width,pitch,0);
           }
         }
         this.bursts.length=keep;
@@ -502,14 +498,26 @@
         this.parts.add({x:u.tx,y:u.ty,z:u.tz,s0:1,s1:4,life:1.7,vy:1.3,type:0,a:.62,c:[.19,.16,.15]});
       }
       streak(s,side,defense){
-        const dx=s.tx-s.x,dz=s.tz-s.z,dist=Math.hypot(dx,dz),y=s.y??at.height(s.x,s.z)+1.35,
+        const dx=s.tx-s.x,dz=s.tz-s.z,dist=Math.hypot(dx,dz),y=s.y??at.height(s.x,s.z)+1.45,
           dy=(s.ty??at.height(s.tx,s.tz)+1.1)-y, length=Math.hypot(dist,dy);
-        if(!isFinite(length)||length<.6)return;
-        const color=side?[.46,.82,2.8]:[1.9,.66,.29],t=this.time;
-        const count=s.escort?4:defense?9:2;
-        for(let i=0;i<count;i++)this.beams.push({x:s.x,y,z:s.z,dx,dy,dz,range:length,size:defense?.087:.058,
-          duration:defense?.25:.135,delay:t+i*(defense?.021:.058),color,yaw:Math.atan2(dx,dz),pitch:Math.atan2(dy,dist)});
-        this.parts.add({x:s.x+.83*dx/length,y:y+.83*dy/length,z:s.z+.83*dz/length,s0:defense?1.6:.85,s1:.07,life:.14,type:1,c:[8,4,1],add:1});
+        if(!isFinite(length)||length<.3)return;
+        // Close-quarters melee clash (长戈短兵相接): steel sparks & bronze slash ring, ZERO bullets or muzzle flash!
+        if(!defense && !s.escort && (length<4.8 || (s.weapon!=null && s.weapon<3))){
+          const mx=s.x+dx*.65, my=y+dy*.5, mz=s.z+dz*.65;
+          this.sparkle(mx,my,mz,4,[4.8,3.4,1.2],2.2);
+          this.parts.add({x:mx,y:my,z:mz,s0:.28,s1:1.05,life:.16,type:2,add:1,c:side?[1.6,2.1,2.8]:[2.8,1.5,.7],a:.58});
+          return;
+        }
+        // Ranged Qin crossbow arrow volley (抛物线羽箭齐射): wooden-bronze arrows arching naturally, NO muzzle fireball!
+        const color=side?[.78,.86,.96]:[.98,.78,.56],t=this.time;
+        const count=s.escort?3:defense?6:1;
+        const arc=defense?0:Math.min(2.6,length*.14);
+        for(let i=0;i<count;i++)this.beams.push({
+          x:s.x,y,z:s.z,dx,dy,dz,range:length,arc,
+          size:defense?.13:.105,boltLen:defense?2.0:1.45,
+          duration:defense?.26:Math.min(.42,.18+length*.015),
+          delay:t+i*(defense?.028:.06),color,yaw:Math.atan2(dx,dz),pitch:Math.atan2(dy,dist)
+        });
       }
       // Launchers scatter burning fragments across the ground. Guided rounds
       // punch a narrow vertical plume through a bright, short detonation.
@@ -572,7 +580,7 @@
         if(!Number.isFinite(len)||len<.04)return;
         const rail=kind==='rail',arc=kind==='arc',support=source==='support';
         const heavy=u.heavy||support||source==='mech',power=support?2.8:heavy?1.84:source==='chain'?.76:1;
-        const c=arc?[.13,2.28,3.83]:rail?[5.9,1.38,.124]:[.062,1.02,5.55];
+        const c=arc?[.95,2.45,3.1]:rail?[4.9,2.1,.28]:[4.8,2.75,.42];
         const width=(rail?.096:arc?.069:.078)*power;
         const life=(heavy?.239:.122)*(arc?.9:1);
         const segments=arc?Math.min(10,Math.max(3,Math.ceil(len/1.8))):1;
@@ -682,16 +690,16 @@
           }
         }
       }
-      // A direct optical intercept has no ballistic delay or ground scorch.
+      // Yangsui giant concave bronze solar mirror beam (阳燧聚日火光束)
       laserIntercept({x,y,z,tx,ty,tz}){
-        const c=[.056,4.8,2.48],path=segment(x,y,z,tx,ty,tz);
-        this.rays.push({...path,c,width:.129,life:.206,t:this.time});
+        const c=[5.2,3.1,.52],path=segment(x,y,z,tx,ty,tz);
+        this.rays.push({...path,c,width:.135,life:.22,t:this.time});
         for(const [X,Y,Z] of [[x,y,z],[tx,ty,tz]]){
           this.parts.add({x:X,y:Y,z:Z,type:1,add:1,c,life:.24,s0:1.39,s1:.11,soft:.11});
-          this.light(X,Y,Z,[1,19,9],4,.175);
+          this.light(X,Y,Z,[19,11,2],4,.175);
         }
         this.sparkle(tx,ty,tz,9,[8,3.6,.55],3.7);
-        this.parts.add({x:tx,y:ty,z:tz,type:0,c:[.135,.169,.178],a:.65,s0:.49,s1:2.09,vy:.77,life:.83});
+        this.parts.add({x:tx,y:ty,z:tz,type:0,c:[.24,.19,.15],a:.65,s0:.49,s1:2.09,vy:.77,life:.83});
       }
       // A defense event commits one missile. Its nose follows a climb out of
       // the launcher cell and a turn toward the shell, airframe or decoy.
@@ -808,15 +816,13 @@
           p = Math.random;
         switch (u.type) {
           case 'burst':{
-            // One committed round per event. Each burst can be interrupted.
+            // Mohist airship / automaton repeating crossbow bolt burst (no modern cannon fireball)
             const {x,y,z,tx,ty,tz}=u,dx=tx-x,dy=ty-y,dz=tz-z,run=Math.hypot(dx,dz);
             const range=Math.hypot(run,dy);
             if(range<.06)break;
-            // A cannon pulse leaves a short train of visible tracers.
-            for(let j=0;j<(u.air?3:1);j++)this.beams.push({x,y,z,dx,dy,dz,range,yaw:Math.atan2(dx,dz),pitch:Math.atan2(dy,run),
-              size:u.air?.143:u.tier<=12?.085:.106,color:[3.5,1.61,.56],duration:u.air?.218:.142,delay:this.time+j*.047});
-            this.light(x,y,z,[12,6.2,1.4],3,.112);
-            this.parts.add({x,y,z,type:1,add:1,s0:.81,s1:.21,c:[8.7,3.9,.7],life:.116,soft:.1});
+            for(let j=0;j<(u.air?3:1);j++)this.beams.push({x,y,z,dx,dy,dz,range,arc:u.air?0:Math.min(1.4,range*.08),
+              yaw:Math.atan2(dx,dz),pitch:Math.atan2(dy,run),
+              size:u.air?.16:.12,boltLen:u.air?2.4:1.7,color:[1.0,.82,.48],duration:u.air?.25:.2,delay:this.time+j*.055});
             this.sparkle(tx,ty,tz,3,[4.8,2.3,.49],2.3);
             break;
           }
@@ -882,15 +888,15 @@
             break;
           }
           case 'tankshot': {
+            // Giant Eight-Ox siege ballista lance shot (攻城巨弩劲射) — arched heavy spear-bolt + dust, no tank cannon fireball!
             const {x,y,z,tx,ty,tz}=u, dx=tx-x,dz=tz-z,dy=ty-y,
               range=Math.hypot(dx,dy,dz),yaw=Math.atan2(dx,dz),pitch=Math.atan2(dy,Math.hypot(dx,dz));
-            this.beams.push({x,y,z,dx,dy,dz,yaw,pitch,range,size:.15,color:[4,2,.51],duration:u.duration||.2,delay:this.time});
-            this.light(x,y,z,[48,25,8],9,.19);
-            this.shake=Math.min(1,this.shake+.099);
-            this.parts.add({x,y,z,type:1,s0:1.7,s1:.3,c:[13,8,2],life:.15,add:1});
-            for(let i=0;i<10*this.q.parts;i++){
-              const speed=(p()*.84+.53)*5/Math.max(.1,range);
-              this.parts.add({x,y,z,type:0,s0:.35,s1:1.43,vx:dx*speed+(p()-.5)*3,vy:.47+p()*.86,vz:dz*speed+(p()-.5)*3,drag:3,c:[.46,.425,.37],life:.52+p()*.43,a:.54});
+            this.beams.push({x,y,z,dx,dy,dz,yaw,pitch,range,arc:Math.min(2.2,range*.1),
+              size:.22,boltLen:3.2,color:[1.0,.82,.42],duration:u.duration||.28,delay:this.time});
+            this.shake=Math.min(1,this.shake+.07);
+            for(let i=0;i<5*this.q.parts;i++){
+              const speed=(p()*.6+.3)*3/Math.max(.1,range);
+              this.parts.add({x,y,z,type:0,s0:.24,s1:.85,vx:dx*speed+(p()-.5)*1.8,vy:.3+p()*.6,vz:dz*speed+(p()-.5)*1.8,drag:3,c:[.56,.49,.38],life:.38+p()*.3,a:.38});
             }
             break;
           }
@@ -1508,8 +1514,11 @@
         for(const l of this.beams){
           const a=(this.time-l.delay)/l.duration;
           if(a<0||a>1)continue;
-          let k=.14+.77*a;
-          b.push(l.x+l.dx*k,l.y+l.dy*k,l.z+l.dz*k,l.yaw,0,0,0,0,...l.color,0,l.size,Math.min(3.4,l.range*.17)/l.size,l.pitch,0)
+          const k=.08+.86*a, arc=l.arc||0;
+          const ay=arc?4*arc*k*(1-k):0;
+          const pitch=arc?Math.atan2(l.dy+4*arc*(1-2*k),Math.hypot(l.dx,l.dz)):l.pitch;
+          const len=l.boltLen||Math.min(2.2,l.range*.22);
+          b.push(l.x+l.dx*k,l.y+l.dy*k+ay,l.z+l.dz*k,l.yaw,0,0,0,0,...l.color,0,l.size,len/l.size,pitch,0);
         }
         b.upload();
         for(const s of u.wagons){

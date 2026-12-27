@@ -1744,7 +1744,17 @@
    return o.done();
  };
  S.Builder=Z;
- S.tracer=(color=0xffcf77)=>new Z().bone(17).col(color,1).mat(3).box(0,-.5,0,1,1,1).done();
+ // Ancient wooden-and-bronze arrow bolt mesh (replaces glowing modern bullet tracer!)
+ S.arrow=()=>{
+   const o=new Z().bone(17);
+   // Slender dark-wood shaft along Z (scaled by length), bronze arrowhead at +Z, crimson fletching at -Z
+   o.col(0x6e4724,1).mat(.12,.15).box(0,-.15,0,.36,.36,.88)
+     .col(0xe2b44c,1).mat(.35,.35).box(0,-.24,.46,.56,.56,.18,.2)
+     .col(0xc43b28,1).mat(.25,.1).box(0,-.22,-.44,.95,.18,.22)
+     .box(0,-.22,-.44,.18,.95,.22);
+   return o.done();
+ };
+ S.tracer=(color=0xffcf77)=>new Z().bone(17).col(color,1).mat(2.2).box(0,-.5,0,1,1,1).done();
  (ut.Models = S),
       (ut.BONE = W),
       (ut.hex = gt);
