@@ -93,11 +93,19 @@
     if (buffers.has(id)) return buffers.get(id);
     const url=window.unitSounds?.[id];
     if (!url) return Promise.resolve(null);
-    const request=Promise.resolve().then(()=>{
-      const raw=atob(url.slice(url.indexOf(',')+1));
-      const bytes=new Uint8Array(raw.length);
-      for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
-      return ctx.decodeAudioData(bytes.buffer);
+    const request=Promise.resolve().then(async()=>{
+      let buf;
+      if (url.startsWith('data:')) {
+        const raw=atob(url.slice(url.indexOf(',')+1));
+        const bytes=new Uint8Array(raw.length);
+        for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+        buf=bytes.buffer;
+      } else {
+        const resp=await fetch(url);
+        if(!resp.ok) return null;
+        buf=await resp.arrayBuffer();
+      }
+      return ctx.decodeAudioData(buf);
     }).catch(()=>null);
     buffers.set(id,request);
     return request;

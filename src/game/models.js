@@ -177,124 +177,115 @@
       e = 15906354;;
 
 {
-    // Painted steel, sun-baked canvas and dark anti-glare glass.
-    const sand=0xc6ad86, tar=0x282e30, steel=0x59605d, zinc=0xb9bbae,
-      ivory=0xf2e8cb, glass=0x24495b, safety=0xb77734, olive=0x78784d,
-      teamPaint=[0xbc402b,0x286591], both=[-1,1];
-    function lamp(o,x,y,z,w=.19,h=.18,d=.19,color=0xffbc64) {
-      o.col(color).mat(1.7).box(x,y,z,w,h,d).mat();
+    // Qin-Han rammed earth, black lacquer, dark bronze, blue-grey roof tile and hemp canvas.
+    const sand=0xb99668, tar=0x2d211b, steel=0x585046, zinc=0x76746c,
+      ivory=0xe8dcc0, glass=0x3a2a1e, safety=0xb87630, olive=0x6b4a2d,
+      tile=0x3c4347, lacquer=0x8d3022, gold=0xd9a646,
+      teamPaint=[0xc23826,0x27628f], both=[-1,1];
+    function lamp(o,x,y,z,w=.19,h=.18,d=.19,color=0xffbc58) {
+      o.col(color).mat(1.85).box(x,y,z,w,h,d).mat();
     }
-    // Intermodal steel containers, with corner castings, seals and tie-downs.
-    function iso(o,color=0x9b5931){
-      const coat=gt(color),rib=et.mul(coat,.68),light=et.mul(coat,1.24);
-      o.mat(0,.21).col(rib).box(0,0,0,5.92,2.38,2.36);
-      for(let j=-8;j<=8;j++){
-        o.col(coat).box(j*.32,.12,0,.206,2.17,2.43).col(light).box(j*.32,2.38,0,.18,.034,2.19);
+    // Ancient Qin-Han timber granary / lacquered warehouse hall with pitched tile roof.
+    function iso(o,color=0x7a4b2c){
+      const coat=gt(color),rib=et.mul(coat,.66),light=et.mul(coat,1.18);
+      // Rammed-earth plinth & timber walls
+      o.mat(0,.18).col(0x6b5c49).box(0,0,0,6.1,.34,2.55)
+        .col(coat).box(0,.34,0,5.8,1.76,2.32);
+      // Crimson/dark timber framing pillars & horizontal beams
+      for(let j=-3;j<=3;j++){
+        for(const d of both)o.col(lacquer).box(j*.92,.34,d*1.17,.16,1.78,.14);
       }
       for(const d of both){
-        for(const y of [.02,2.29])o.col(rib).box(0,y,1.206*d,6,.15,.12);
-        for(const e of both){
-          o.col(coat).box(d*2.887,.02,e*1.18,.218,2.37,.16);
-          for(const y of [0,2.3])o.col(steel).box(d*2.89,y,e*1.19,.224,.164,.188).col(tar).box(d*2.89,y+.059,e*1.291,.13,.06,.031);
-          o.col(coat).box(d*2.968,.13,.53*e,.089,2.11,1.015)
-           .col(steel).box(3.039*d,.21,.57*e,.047,1.99,.053)
-           .col(zinc).box(3.055*d,.71,.42*e,.06,.06,.33);
-          for(const y of [.27,1.92])o.col(rib).box(d*3.025,y,e*1.033,.098,.14,.2);
-        }
-        o.col(ivory).box(-2.06,1.41,1.23*d,.62,.38,.035);
-        for(let k=0;k<3;k++)o.col(tar).box(-2.11,1.49+k*.081,1.253*d,.38-k*.074,.035,.023);
-        o.col(0xeec167).box(2.47,.24,1.22*d,.36,.18,.028);
+        o.col(tar).box(0,2.04,d*1.19,6.04,.16,.18);
+        // Official wax-sealed warehouse plaque
+        o.col(ivory).box(0,1.18,d*1.19,.95,.54,.06)
+          .col(lacquer).box(0,1.3,d*1.23,.48,.22,.03);
       }
+      // Curved Qin-Han blue-grey tiled hipped roof & gilded ridge
+      o.col(tile).box(0,2.14,0,6.42,.24,2.86,.95,.93)
+        .col(0x474f53).box(0,2.36,0,5.96,.58,2.52,.84,.24)
+        .col(gold).box(0,2.92,0,5.08,.14,.32)
+        .col(light).box(-2.6,2.95,0,.22,.22,.36).box(2.6,2.95,0,.22,.22,.36);
       o.mat();
     }
+    // Bronze-cornered wooden supply crate with crimson imperial seal.
     function caseBox(o,color=olive){
-      o.mat(0,.17).col(0x322e23).box(0,.01,0,1.34,.86,.9,.966)
-       .col(color).box(0,.09,0,1.35,.591,.94,.96).box(0,.73,0,1.378,.16,.974,.942);
+      o.mat(0,.16).col(tar).box(0,.01,0,1.34,.86,.9,.966)
+       .col(color).box(0,.08,0,1.35,.64,.94,.96).box(0,.74,0,1.38,.15,.98,.94);
       for(const i of both){
-        o.col(tar).box(.44*i,.003,0,.101,.916,.99)
-          .col(0x999381).box(.44*i,.601,.498,.12,.152,.038);
-        o.col(0x34362d).box(.68*i,.42,0,.03,.14,.45);
+        o.col(gold).box(.44*i,.01,0,.09,.91,.99)
+          .col(tar).box(.68*i,.42,0,.04,.14,.48);
       }
-      o.col(ivory).box(0,.29,.476,.44,.193,.027).col(tar).box(0,.38,.493,.33,.035,.012);
-      o.col(0xcc9030).box(0,.892,-.21,.47,.016,.121).mat();
+      o.col(ivory).box(0,.31,.48,.42,.2,.03).col(lacquer).box(0,.37,.5,.18,.14,.02);
+      o.col(gold).box(0,.895,-.18,.44,.02,.14).mat();
     }
+    // Terracotta war-oil & millet wine jar bound with hemp rope.
     function barrel(o,color){
-      o.mat(0,.25).col(color).cyl(0,0,0,.449,1.32,12);
-      for(const y of [.02,.4,.921,1.312])o.col(y>.05&&y<1.1?steel:tar).cyl(0,y,0,.467,.044,12);
-      o.col(ivory).cyl(0,.5,0,.455,.221,12).col(tar).cyl(0,1.308,0,.40,.04,12);
-      o.col(color).cyl(0,1.33,0,.371,.025,12).col(tar).cyl(.21,1.355,0,.082,.04,7).mat();
+      o.mat(0,.22).col(color).lathe(0,0,0,[[0,0],[.34,0],[.46,.42],[.48,.78],[.36,1.16],[.26,1.3],[.31,1.36],[0,1.36]],12);
+      for(const y of [.42,.86])o.col(ivory).cyl(0,y,0,.485,.065,12);
+      o.col(lacquer).cyl(0,1.34,0,.28,.07,10).mat();
     }
-    // Panelled dish with triangular feed stays, LNB and focus cable.
+    // Mohist bronze armillary & Yangsui concave solar signal mirror.
     function dish(o){
-      o.col(tar).mat(0,.38).cyl(0,-.51,0,.45,.41,16,.62);
-      o.col(steel).lathe(0,0,0,[[0,-.24],[.54,-.13],[1.17,.17],[1.56,.51],[1.56,.62]],24)
-       .col(0xd3d2c1).mat(0,.14).lathe(0,0,0,[[1.55,.62],[1.12,.29],[.72,.136],[.375,.063],[0,.05]],24)
-       .col(0x888d87).lathe(0,0,0,[[1.56,.54],[1.59,.6],[1.54,.66],[1.5,.604]],24);
-      for(let j=0;j<12;j++){
-        const u=Math.sin(j*Math.PI/6),v=Math.cos(j*Math.PI/6);
-        function strip(rad,y){return [u*rad,y,v*rad]}
-        const left=(r,y)=>[u*r-v*.018,y,v*r+u*.018],right=(r,y)=>[u*r+v*.018,y,v*r-u*.018];
-        o.col(0x93958d).quad(left(.16,.08),left(.9,.235),right(.9,.235),right(.16,.08)).quad(left(.9,.235),left(1.48,.583),right(1.48,.583),right(.9,.235));
-        if(j%4===0)for(const d of both){
-          const A=left(1.39,.53),B=right(1.39,.53),C=left(.089,1.32),D=right(.089,1.32);
-          o.col(tar);if(d>0)o.quad(A,B,D,C);else o.quad(B,A,C,D);
-        }
-      }
-      o.col(tar).cyl(0,1.17,0,.195,.26,10,.12).col(zinc).cyl(0,1.44,0,.127,.15,10).mat();
+      o.col(tar).mat(0,.34).cyl(0,-.51,0,.42,.44,12,.58);
+      o.col(0x6e552c).lathe(0,0,0,[[0,-.22],[.56,-.12],[1.18,.18],[1.55,.52],[1.55,.62]],18)
+       .col(gold).mat(.12,.38).lathe(0,0,0,[[1.52,.62],[1.1,.28],[.68,.13],[.34,.06],[0,.05]],18)
+       .col(0x9a7738).lathe(0,0,0,[[1.55,.54],[1.6,.6],[1.54,.66],[1.49,.6]],18);
+      o.col(gold).cyl(0,1.12,0,.16,.28,8,.1).col(0xffcb5c).mat(1.5).ball(0,1.42,0,.16,8).mat();
     }
+    // High bamboo-and-timber Chu-Han signal banner mast with lantern top.
     function aerial(o,height){
-      o.col(steel).cyl(0,0,0,.124,height,8,.049);
-      for(const i of both){
-        o.col(tar).box(.23*i,height*.69,0,.46,.085,.1).col(0xb6b7a9).box(.43*i,height*.55,0,.12,height*.26,.17);
-        o.col(tar).box(.43*i,height*.57,.09,.13,.05,.045);
-      }
-      for(const y of [.08,.39,.84])o.col(0x2b3637).cyl(0,height*y,0,.161,.103,8);
-      o.col(steel).cyl(0,0,0,.33,.2,10,.27);
-      lamp(o,0,height,0,.18,.21,.18,0xff4426);
+      o.col(0x5c3c22).cyl(0,0,0,.11,height,8,.055);
+      o.col(gold).cyl(0,0,0,.32,.22,8,.25);
+      // Streaming banner cloth
+      o.col(lacquer).box(.44,height*.54,0,.82,height*.36,.07);
+      o.col(gold).box(.44,height*.68,0,.84,.08,.09);
+      for(const y of [.25,.55,.82])o.col(gold).cyl(0,height*y,0,.14,.08,8);
+      lamp(o,0,height,0,.24,.32,.24,0xffa63a);
     }
+    // Bronze tripod signal brazier (青铜烽火鼎) glowing with embers.
     function hvac(o,x,y,z,w=1){
-      o.col(0x363831).box(x,y,z,1.4*w,.43*w,1.21*w).col(0x83847b).box(x,y+.09*w,z,1.38*w,.38*w,1.25*w);
-      o.col(steel).cyl(x,y+.46*w,z,.544*w,.07*w,12).col(tar).cyl(x,y+.53*w,z,.444*w,.04*w,12);
-      for(let i=-2;i<=2;i++)o.col(zinc).box(x+i*.14*w,y+.574*w,z,.042*w,.036*w,(.88-.061*i*i)*w);
-      for(const s of both)for(let i=0;i<3;i++)o.col(tar).box(x,y+(.16+.09*i)*w,z+s*.63*w,1.12*w,.038*w,.057*w);
+      o.col(0x4d3f2b).cyl(x,y,z,.52*w,.18*w,10).col(0x7c6238).cyl(x,y+.16*w,z,.64*w,.36*w,10,.56*w);
+      o.col(gold).cyl(x,y+.5*w,z,.68*w,.08*w,10);
+      lamp(o,x,y+.54*w,z,.62*w,.22*w,.62*w,0xff8e2c);
     }
+    // Qin-Han multi-tier wooden corner watchtower with curved tile eaves & lanterns.
     function tower(o,x,z,color){
-      o.at(x,0,z).col(tar);
+      o.at(x,0,z).col(0x8e795c);
+      // Rammed-earth base terrace
+      o.box(0,-.52,0,3.3,2.35,3.3,.86);
+      o.col(0x6e5f4a).box(0,1.8,0,3.15,.22,3.15);
+      // Four crimson timber columns rising to lookout deck
       for(const a of both)for(const b of both){
-        o.at(x,0,z).col(0x716a58).box(a,-.52,b,.51,1.3,.51,.81).col(tar).box(a,.67,b,.22,3.55,.22);
-        o.at(x,2.45,z+a,0,1,0,b*.52).box(0,-1.89,0,.125,3.78,.135);
-        o.at(x+a,2.45,z,0,1,b*.52).box(0,-1.89,0,.135,3.78,.125);
+        o.col(lacquer).cyl(a*1.12,1.95,b*1.12,.16,4.55,8);
       }
-      o.at(x,0,z).col(steel).box(0,4.05,0,3.44,.33,3.44)
-        .col(0x6a6957).box(0,4.38,0,3.12,.92,3.12,.92)
-        .col(color).box(0,5.02,0,3.19,.24,3.16)
-        .col(tar).box(0,5.26,0,3.22,.22,3.22)
-        .col(glass).mat(.06,.51).box(0,5.48,0,2.94,1,2.94,1.056)
-        .mat().col(0x242b29).box(0,6.47,0,3.4,.15,3.4)
-        .col(0x8a8977).box(0,6.62,0,3.56,.225,3.56,.95)
-        .col(0x45493f).cyl(0,6.845,0,1.22,.12,16);
+      // Mid timber gallery deck + wooden battlements
+      o.col(tar).box(0,4.05,0,3.62,.32,3.62)
+        .col(0x6e4a2b).box(0,4.36,0,3.32,.86,3.32,.96)
+        .col(color).box(0,4.96,0,3.4,.28,3.4)
+        .col(0x3a2a1d).box(0,5.24,0,2.72,1.22,2.72)
+        // Curved Qin-Han double-tier blue-grey tile roof
+        .col(tile).box(0,6.38,0,4.28,.28,4.28,.92)
+        .col(0x485156).box(0,6.66,0,3.72,.82,3.72,.28)
+        .col(gold).cyl(0,7.48,0,.38,.36,8,.08);
       for(const a of both){
-        for(const b of [-1.47,-.51,.51,1.47]){
-          o.col(0x31393a).box(b,5.45,a*1.543,.098,1.07,.074).box(a*1.543,5.45,b,.074,1.07,.098);
-        }
-        for(const b of both)o.col(steel).box(a*1.42,4.44,b*1.48,.188,.55,.16);
-        o.col(tar).box(1.69,6.17,a*.99,.25,.34,.49);
-        lamp(o,1.83,6.22,a*.99,.06,.212,.368,0xffefc2);
-        if(x<0)o.col(tar).box(0,6.86,a*1.47,2.97,.089,.1);
+        // Hanging warm paper lanterns under the eaves
+        lamp(o,1.82,6.05,a*1.15,.24,.38,.24,0xffc766);
+        lamp(o,-1.82,6.05,a*1.15,.24,.38,.24,0xffc766);
       }
-      if(x<0){hvac(o,.45,6.92,.34,1.22);o.at(x-.91,6.84,z-.92);aerial(o,3.46);}
+      if(x<0){hvac(o,.65,7.45,.55,.85);o.at(x-.85,7.1,z-.85);aerial(o,3.2);}
     }
-    // Armored replenishment rack above the ammunition pallets, below the mast.
+    // Timber arrow-bolt replenishment rack by the walls.
     function magazine(o,dir,team){
       const x=-1.58,z=-5.58*dir;
       o.at(x,.92,z).col(tar).box(0,0,0,4.26,.17,2.05)
         .col(team).box(0,.17,0,4.22,.24,2);
       for(let i=-1;i<=1;i++){
         o.at(x+1.39*i,1.33,z).col(olive).box(0,0,0,1.31,.86,1.83)
-          .col(0x969569).box(0,.86,0,1.34,.15,1.89)
-          .col(0xeab94f).box(0,1.01,-.55,.57,.025,.24);
+          .col(0x9a7545).box(0,.86,0,1.34,.15,1.89)
+          .col(gold).box(0,1.01,-.55,.57,.04,.24);
         for(const k of both)o.col(tar).box(k*.435,.015,0,.104,1.01,1.95)
-          .col(zinc).box(0,.39,k*.924,.4,.16,.066);
+          .col(gold).box(0,.39,k*.924,.4,.16,.066);
       }
     }
     // Use the same tilted local frame as baseEmitter. All three installations
@@ -302,44 +293,39 @@
     function mount(o,dir,team,key){
       const {x,y,z,tilt,reach}=ut.baseMounts[key],h=key==='patriot'?2.505:2.85;
       if(key==='dome')for(const d of both)
-        o.at(x-.33,h-.57,z*dir+d*.74,0,1,0,.69).col(steel).box(0,-.77,0,.135,1.54,.15);
-      o.at(x,h,z*dir).mat(0,.25).col(tar).box(0,0,0,1.78,.16,2.12)
-        .col(team).box(0,.16,0,1.66,.19,2.09);
+        o.at(x-.33,h-.57,z*dir+d*.74,0,1,0,.69).col(tar).box(0,-.77,0,.16,1.54,.16);
+      o.at(x,h,z*dir).mat(0,.22).col(tar).box(0,0,0,1.82,.18,2.14)
+        .col(team).box(0,.18,0,1.7,.2,2.1);
       if(key==='laser'){
-        // Directed-energy turret with a gimballed sapphire lens and cooling fins.
-        o.col(steel).cyl(0,.35,0,.83,.5,12,.67).col(tar).cyl(0,.85,0,.7,.23,12);
-        for(const d of both)o.col(0xc7c6ac).box(-.09,1.08,d*.672,.94,1.37,.18,.7);
-        o.at(x,y,z*dir,0,1,0,-tilt).col(0x9ea99d).box(0,-.94,0,1.13,1.3,1.13,.87)
-          .col(tar).cyl(0,.36,0,.535,.31,12)
-          .col(zinc).cyl(0,.67,0,.47,.09,12)
-          .col(0x106477).cyl(0,.76,0,.383,.055,12)
-          .col(0x52eaf2).mat(.7).cyl(0,.815,0,.247,reach-.815,12);
-        for(let i=0;i<4;i++)o.mat().col(tar).box(0,-.88+i*.165,0,1.19,.078,1.19);
+        // Yangsui Giant Concave Bronze Solar-Fire Mirror (阳燧镜台)
+        o.col(0x7c6238).cyl(0,.38,0,.85,.52,12,.68).col(tar).cyl(0,.88,0,.72,.22,12);
+        for(const d of both)o.col(gold).box(-.08,1.08,d*.68,.88,1.34,.18,.72);
+        o.at(x,y,z*dir,0,1,0,-tilt).col(0x8c6d36).box(0,-.9,0,1.16,1.25,1.16,.88)
+          .col(gold).cyl(0,.36,0,.62,.28,12)
+          .col(0xffc952).mat(1.2,.3).cyl(0,.64,0,.52,.14,12)
+          .col(0xfff1a8).mat(2.2).cyl(0,.78,0,.32,reach-.78,12);
+        o.mat();
         return;
       }
-      const patriot=key==='patriot',coat=patriot?0x68734d:0xcaa575;
-      // Load-bearing side cheeks clear the center of the launcher as it elevates.
-      for(const d of both)o.col(steel).box(0,.35,d*1.035,1.55,y-h-.08,.135,.44)
-        .col(tar).box(0,y-h-.19,d*1.103,.45,.42,.19);
+      const patriot=key==='patriot',coat=patriot?0x5c3c24:0x7c5332;
+      for(const d of both)o.col(tar).box(0,.38,d*1.04,1.55,y-h-.08,.16,.48)
+        .col(gold).box(0,y-h-.18,d*1.1,.42,.4,.18);
       o.at(x,y,z*dir,0,1,0,-tilt);
       if(patriot){
-        // Four long square Patriot canisters with paired collars and recessed caps.
+        // Chasing-Wind Quad Heavy Anti-Air Bed Ballista (追风重床弩)
         for(const a of both)for(const b of both){
           const i=a*.46,j=b*.46;
-          o.col(coat).box(i,-reach,j,.878,2*reach-.09,.878);
-          for(const r of [-1.84,-.74,.95,2.17])o.col(tar).box(i,r,j,.912,.094,.912);
-          o.col(0x343c33).box(i,reach-.09,j,.782,.09,.782)
-            .col(0xdbc78f).box(i-.28,reach,j,.061,.01,.65)
-            .col(steel).cyl(i,reach,j,.107,.013,8);
+          o.col(coat).box(i,-reach,j,.62,2*reach-.12,.62);
+          o.col(gold).box(i,0,j,.72,.14,1.85); // cross bow prod
+          o.col(0xc4b8a0).cyl(i,reach-.5,j,.09,.75,8,.02); // heavy lance tip
         }
       }else{
-        // A shorter twenty-cell interceptor pod. Rings sit proud of the face.
-        o.col(coat).box(0,-reach,0,1.61,reach*2-.14,1.98)
-          .col(0x534938).box(0,reach-.14,0,1.63,.065,2);
-        for(const r of [-1.44,-.68,.71,1.24])o.col(0x817055).box(0,r,0,1.67,.087,2.04);
-        for(let a=-1.5;a<=1.5;a++)for(let b=-2;b<=2;b++)
-          o.col(sand).cyl(a*.38,reach-.075,b*.38,.179,.063,8)
-            .col(tar).cyl(a*.38,reach-.012,b*.38,.137,.012,8);
+        // Eight-Ox Triple-Bow Siege Bed Crossbow Battery (八牛巨弩阵)
+        o.col(coat).box(0,-reach,0,1.62,reach*2-.16,2.0)
+          .col(tar).box(0,reach-.16,0,1.66,.08,2.04);
+        for(const r of [-1.2,-.3,.6])o.col(gold).box(0,r,0,1.72,.12,2.75); // triple giant bows
+        for(let a=-1.5;a<=1.5;a++)for(let b=-1.5;b<=1.5;b++)
+          o.col(0xd8c8a4).cyl(a*.4,reach-.08,b*.45,.1,.26,6,.02);
       }
       o.mat();
     }
@@ -370,78 +356,61 @@
         const x=dir>0?5.23:-5.68,z=dir*orient*7.45;
         chunk(x,z,true);tower(o,x,z,team);
       }
-      // Steel vehicle gate, ribbed roller door and striped barrier.
+      // Rammed-earth Qin-Han fortress gatehouse with crimson timber doors & lanterns.
       chunk(5.44,0,true);
-      for(const d of both)o.col(steel).box(0,-.42,d*1.96,1.83,4.29,.85);
-      o.col(tar).box(0,3.13,0,2.26,1.17,5.12).col(team).box(0,3.44,0,2.31,.79,5.2);
-      for(const d of both)lamp(o,1.18,3.22,1.98*d,.09,.18,.58);
-      o.bone(W.GATE).col(steel).box(0,0,0,.42,3.17,3.3);
-      for(let k=0;k<7;k++)o.col(0x373c3c).box(.24,.24+k*.42,0,.1,.09,3.19);
-      o.col(tar).box(.31,1.16,0,.14,.49,3.22);
-      for(let k=-2;k<=2;k++)o.at(5.87,1.4,k*.64,0,1,.4).col(0xffb625).box(0,-.26,0,.08,.52,.29);
-      // Reinforced command shelter, with rails, rooftop fans and a comms mezzanine.
+      for(const d of both)o.col(0x7c6a52).box(0,-.42,d*2.02,2.05,4.42,1.05,.94);
+      o.col(tar).box(0,3.22,0,2.45,.95,5.35)
+        .col(team).box(0,3.55,0,2.5,.68,5.42)
+        // Curved gatehouse eaves roof
+        .col(tile).box(0,4.22,0,3.2,.32,6.25,.92)
+        .col(0x495257).box(0,4.52,0,2.55,.72,5.6,.35,.72)
+        .col(gold).box(0,5.22,0,.35,.2,4.3);
+      for(const d of both)lamp(o,1.32,3.18,2.02*d,.22,.36,.24,0xffb444);
+      o.bone(W.GATE).col(lacquer).box(0,0,0,.44,3.18,3.34);
+      for(let k=0;k<6;k++)for(const d of both)o.col(gold).box(.24,.38+k*.48,d*.85,.08,.12,.14);
+      o.col(tar).box(.26,0,0,.09,3.18,.14);
+      // Qin-Han grand central command hall (中军重檐大殿) with double hipped tile roofs.
       chunk(-1.16,.11,true);
-      const facade=side?0x737b76:0x857b66,edge=0x303733;
-      o.col(0x4c5048).box(0,-.45,0,6.44,1.09,8.2,.93)
-       .col(facade).box(0,.6,0,6,3.12,7.68)
-       .col(tar).box(0,3.67,0,6.51,.39,8.16)
-       .col(0xaaa188).box(0,4.01,0,6.44,.43,8.08,.939)
-       .col(0x706f5c).box(0,4.42,0,5.96,.15,7.52)
-       .col(edge).box(-.23,4.57,-.21,4.43,.55,4.08)
-       .col(team).box(-.23,4.89,-.21,4.51,.21,4.12)
-       .col(glass).mat(.08,.48).box(-.23,5.12,-.21,4.22,1.1,3.9,1.03)
-       .mat().col(tar).box(-.23,6.22,-.21,4.68,.18,4.24)
-       .col(0x9d9982).box(-.23,6.4,-.21,4.8,.245,4.34,.98);
+      const facade=side?0x7b7162:0x8b745a,edge=0x3a2a20;
+      o.col(0x6b5c48).box(0,-.45,0,6.8,1.15,8.6,.93)
+       .col(facade).box(0,.68,0,6.1,3.05,7.8)
+       .col(lacquer).box(0,3.58,0,6.55,.42,8.2)
+       // First grand curved tile eave
+       .col(tile).box(0,3.96,0,7.55,.32,9.2,.92)
+       .col(0x475055).box(0,4.26,0,6.8,.62,8.4,.8,.82)
+       // Upper pavilion story
+       .col(edge).box(-.23,4.82,-.21,4.6,1.38,4.4)
+       .col(team).box(-.23,5.12,-.21,4.72,.32,4.52)
+       // Upper pitched tile roof & golden ridge
+       .col(tile).box(-.23,6.18,-.21,5.68,.3,5.38,.9)
+       .col(0x495359).box(-.23,6.46,-.21,4.95,.95,4.72,.28,.65)
+       .col(gold).box(-.23,7.4,-.21,1.6,.22,3.4);
       for(const d of both){
-        // Exposed ribs, shuttered access points and color-coded blast panels.
+        // Crimson wooden palace pillars
         for(let i=-3;i<=3;i++){
-          o.col(0x565c54).box(3*d,.38,i*1.194,.29,3.25,.17)
-           .col(edge).box(-.23+i*.69,5.09,-.21+d*1.99,.104,1.15,.14);
-          if(i>-3&&i<3)o.box(-.23+2.151*d,5.1,-.19+i*.72,.13,1.14,.129);
+          o.col(lacquer).cyl(3.05*d,.65,i*1.18,.16,3.05,7);
         }
-        o.col(0x363d37).box(0,1.81,3.865*d,6.01,1.42,.12)
-         .col(glass).mat(.065,.44).box(.08,2.21,3.91*d,5.38,.77,.14).mat()
-         .col(team).box(0,1.59,3.927*d,5.96,.36,.091);
-        for(let i=-2;i<=2;i++)o.col(0x343631).box(i*1.08,1.9,3.98*d,.16,1.29,.14);
-        o.col(tar).box(0,3.18,4*d,6.08,.15,.55);
-        for(let i=-3;i<=3;i++)o.col(0x4d534c).box(i*.94,4.45,3.82*d,.066,.78,.065);
-        o.col(0x454a44).box(0,5.17,3.82*d,5.84,.074,.08).box(0,4.86,3.82*d,5.84,.056,.058);
-        for(let i=0;i<5;i++)o.col(0x888776).box(d*2.761,4.57,i*.57-1.14,.358,.128,.49);
-        lamp(o,2.23,6.31,d*1.59,.14,.166,.18,0xf39752);
+        // Decorative hanging palace lanterns
+        lamp(o,2.45,5.95,d*1.85,.24,.38,.24,0xffc055);
+        lamp(o,3.4,3.45,d*2.35,.26,.42,.26,0xffb848);
       }
-      for(let j=0;j<3;j++)hvac(o,-1.91+j*1.58,4.57,orient*2.815,.95);
-      for(let i=-3;i<=3;i++)o.col(steel).box(i*.56,4.59,-orient*3,.35,.29,.88);
-      o.col(0x23292c).box(3.13,0,0,.33,3.48,4.77).col(steel).box(3.29,.07,0,.14,3.04,4.3);
-      for(let i=0;i<11;i++)o.col(0x343b3c).box(3.37,.24+i*.265,0,.05,.055,4.28);
-      o.col(team).box(3.37,1.51,0,.086,.27,4.26);
-      for(const d of both){
-        o.col(tar).box(3.22,.19,d*2.28,.38,3.1,.31);
-        lamp(o,3.41,1.65,d*2.28,.067,.265,.153,0xffb937);
-        o.col(steel).box(-.18,6.638,d*1.793,4.41,.098,.124);
-      }
-      lamp(o,3.38,3.24,0,.11,.18,2.1);
-      o.col(tar).cyl(-.59,6.637,-.31,.98,.24,16,.86)
-       .col(steel).cyl(-.59,6.877,-.31,.64,.74,16,.43)
-       .col(0x726f60).box(1.61,6.62,-.81,.57,.34,1.25);
+      hvac(o,-1.4,4.88,orient*2.9,.9);
+      hvac(o,.8,4.88,orient*2.9,.9);
+      o.col(lacquer).box(3.15,0,0,.34,3.3,4.2).col(gold).box(3.34,1.65,0,.1,.32,4.0);
       o.at(-1.74,7.91,-.18,1.3*orient,1.17,.856);dish(o);
-      o.at(-3.36,6.62,1.62*orient);aerial(o,3.41);
-      // Triangular steel signal mast. Distinct team identification lights replace cloth.
+      o.at(-3.36,6.62,1.62*orient);aerial(o,3.8);
+      // Towering wooden Chu-Han war-banner & beacon tower (帅旗烽火台).
       const mx=1.64,mz=-5.13*orient;
-      chunk(mx,mz,true);o.col(0x6c6a5c).box(0,-.22,0,1.7,1.24,1.69,.8);
-      o.col(tar).box(0,1.02,0,1.39,.24,1.39);
-      for(const a of both)for(const b of both)o.col(0x5c625b).cyl(a*.432,1.24,b*.432,.103,8,7,.061);
-      for(let j=0;j<6;j++){
-        const y=1.29+j*1.234;
-        for(const d of both){
-          o.at(mx,.52+y,mz+d*.43,0,1,0,(j%2?1:-1)*.626).col(steel).box(0,-.733,0,.081,1.47,.087);
-          o.at(mx+d*.43,.52+y,mz,0,1,(j%2?1:-1)*.626).box(0,-.733,0,.087,1.47,.081);
-        }
-        o.at(mx,0,mz).col(j===5?team:tar).box(0,y,0,1,.121,1);
-      }
-      o.col(0x343b34).box(0,8.38,0,1.24,1.24,1.22).col(team).box(0,8.54,0,1.256,.71,1.243);
-      for(const d of both)for(let i=0;i<2;i++)lamp(o,0,8.64+i*.31,d*.631,1.14,.138,.044,team);
-      o.col(0x252a27).cyl(0,9.61,0,.126,2.22,8,.053);
-      lamp(o,0,11.85,0,.15,.165,.156,0xec5022);
+      chunk(mx,mz,true);
+      o.col(0x7c6a52).box(0,-.22,0,2.05,1.9,2.05,.82);
+      o.col(tar).box(0,1.68,0,1.65,.28,1.65);
+      o.col(0x5a3a22).cyl(0,1.95,0,.22,9.2,8,.11);
+      // Giant vertical fluttering Chu/Han imperial war banner
+      o.col(team).box(.95,6.4,0,1.8,3.6,.12);
+      o.col(gold).box(.95,9.85,0,1.9,.18,.16).box(.95,6.42,0,1.84,.16,.14);
+      // Top beacon fire cauldron
+      o.col(0x4c3f2c).cyl(0,11.1,0,.42,.38,8,.56);
+      lamp(o,0,11.5,0,.44,.48,.44,0xff7a22);
       chunk(-1.1,5.56*orient);o.at(-1.1,.09,5.56*orient);iso(o,side?0x485c62:0x77624a);
       if(base.patriot>0)mount(o,orient,team,'patriot');
       for(let j=0;j<3;j++){chunk(-3+j*1.42,-5.58*orient);caseBox(o);}
@@ -483,20 +452,18 @@
       for(const i of both)o.col(0xf7ac3c).box(0,.1,i*(d*.5-.2),w-.42,.025,.13);
     }
     function shed(o,width,color){
-      o.col(0x323633).box(0,0,0,width,2.27,2.55)
-       .col(color).box(0,.15,0,width+.04,.86,2.594)
-       .col(glass).mat(.085,.52).box(0,1.16,0,width-.36,.84,2.58)
-       .mat().col(0x3b3e34).box(0,2.12,0,width+.21,.22,2.82)
-       .col(0xaaa791).box(0,2.336,0,width+.15,.159,2.76,.964);
+      // Qin-Han timber merchant pavilion with pitched tiled roof & lanterns.
+      o.col(0x5b4a39).box(0,0,0,width+.2,.32,2.72)
+       .col(color).box(0,.32,0,width,1.76,2.45)
+       .col(tar).box(0,1.98,0,width+.28,.22,2.8)
+       .col(tile).box(0,2.16,0,width+.65,.26,3.15,.94)
+       .col(0x475054).box(0,2.42,0,width+.24,.64,2.65,.88,.25)
+       .col(gold).box(0,3.04,0,width*.88,.12,.26);
       for(const i of both){
-        o.col(0x4f554d).box(i*(width-.18)/2,.07,0,.18,2.26,2.63);
-        for(let j=-2;j<=2;j++)o.col(0x292e2b).box(j*width*.175,1.06,i*1.302,.09,1.08,.101);
-        o.col(0x282f2d).box(0,.92,1.314*i,width,.126,.1);
-        o.col(steel).box(0,2.485,1.18*i,width*.91,.066,.073);
-        lamp(o,.16,2.12,i*1.415,.74,.084,.06,0xffe4ab);
+        o.col(lacquer).cyl(i*(width*.46),.28,1.22,.11,1.8,7)
+          .cyl(i*(width*.46),.28,-1.22,.11,1.8,7);
+        lamp(o,i*(width*.35),1.92,1.38,.22,.32,.22,0xffcf72);
       }
-      hvac(o,width*.24,2.502,-.18,.94);
-      for(let i=0;i<6;i++)o.col(0x797d72).box(-width*.25,2.497,-.757+i*.31,width*.335,.057,.092);
     }
     // Shared steelwork for depot modules. The locator c() allows each site to
     // remain a single mesh while the investment animation drops it into place.
@@ -730,133 +697,64 @@
     // The mouth and the plume share a single attachment point.
     S.flues=[0,1].map(i=>({x:-8.83+i*1.79,y:.26+10.51-i*1.84+.16,z:42.8+2.66}));
     function factory(o) {
-      const floor=.26, P=yardPaint, trim=0x465053, rust=0x9e5732, wall=0xb0a38a;
+      // Grand Aocang Imperial Granary & Mohist Foundry (敖仓总栈)
+      const floor=.26, P=yardPaint, trim=0x3a2a1e, wall=0xa88f6c;
       const c=(x=0,y=0,z=0,...r)=>o.bone().mat().at(x,floor+y,z+42.8,...r);
-      const kit=yardTools(o,c);
       c();
-      o.col(0x817a6d).box(0,-.65,0,21.7,.65,9.9)
-        .col(0x645c52).box(0,0,0,19.6,1.18,7.46)
-        .col(wall).box(0,1.18,0,19.52,2.02,7.36)
-        .col(rust).box(0,2.68,0,19.68,.45,7.54)
-        .col(trim).box(0,3.11,0,19.87,.21,7.68);
-      // Three north-light roof spans, with glazed clerestories facing
-      // the camera. Closed triangular ends survive rotation either way.
-      for(let j=0;j<3;j++){
-        const z=-3.72+j*2.51,back=z+2.45, rise=.59+j*.31;
-        const panel=(x,y,lip=0)=>[x,3.32+rise*y+lip,z+(back-z)*y];
-        o.col(j%2?0x667271:0x737e7a).quad(panel(-9.84,1),panel(9.84,1),panel(9.84,0),panel(-9.84,0));
-        for(let i=0;i<19;i++){
-          const x=-9.68+i*1.07;
-          o.col(0x49585c).quad(panel(x,1,.018),panel(x+.06,1,.018),panel(x+.06,0,.018),panel(x,0,.018));
-        }
-        o.col(trim).box(0,3.3,back,19.72,rise,.14)
-          .col(0x486677).mat(.13,.42).box(0,3.42,back+.063,19.42,rise-.22,.058)
-          .mat().col(0xb5b2a1).box(0,3.29+rise,back,19.81,.093,.22);
-        for(let i=-6;i<=6;i++)o.col(trim).box(i*1.42,3.37,back+.09,.095,rise-.07,.09);
-        for(const sign of both){
-          const x=sign*9.84;
-          o.col(wall).tri(panel(x,0),sign>0?panel(x,1):[x,3.32,back],sign>0?[x,3.32,back]:panel(x,1));
-        }
-      }
-      // Ventilation plant sits on rubber isolators over the right trusses.
-      c(6.99,3.33,1.16);
-      o.col(P.seal).box(0,0,0,4.72,1.21,2.48)
-        .col(0x9e9b86).box(0,1.19,0,4.83,.28,2.59);
+      // Broad rammed-earth stone terrace & timber granary hall
+      o.col(0x7a6a55).box(0,-.65,0,22.2,.72,10.3)
+        .col(0x635544).box(0,.05,0,19.9,1.12,7.6)
+        .col(wall).box(0,1.15,0,19.6,2.15,7.4)
+        .col(lacquer).box(0,2.85,0,19.9,.48,7.7)
+        // Grand layered Qin-Han hipped tile roofs across the entire granary
+        .col(tile).box(0,3.3,0,21.4,.34,9.1,.94)
+        .col(0x475055).box(0,3.62,0,20.2,1.65,8.1,.86,.32)
+        .col(gold).box(0,5.24,0,17.8,.28,.52);
+      // Corner upturned eave ornaments & crimson wooden colonnade
       for(const d of both){
-        const x=6.99+d*1.145;
-        c(x,4.78,1.16);
-        o.col(0x5c6666).cyl(0,0,0,1.014,.156,12)
-          .col(0x233235).cyl(0,.15,0,.874,.04,12)
-          .col(zinc).cyl(0,.19,0,.158,.086);
-        for(let i=-3;i<=3;i++){
-          const w=2*Math.sqrt(.755-i*i*.049);
-          o.col(0x72807b).box(0,.295,i*.221,w,.038,.068);
+        o.col(gold).box(d*9.1,5.32,0,.55,.45,.62);
+        for(let i=-4;i<=4;i++){
+          o.col(lacquer).cyl(i*2.32,.08,d*3.72,.18,3.2,8);
         }
-        kit.beam([1.56,4.51,d*.37+1.18],[4.61,4.51,d*.37+1.18],.43,0xb4ac91);
       }
-      kit.cooler(.44,4.25,1.16,2.28,1.74);
-      // Orbital delta stencil from mark.svg. Mount on the maintenance
-      // deck so neither a roof rib nor the clerestory breaks the silhouette.
-      c(-3.68,4.55,.12,0,1,.075);
-      o.col(trim).box(0,-.91,0,4.91,.9,3.09)
-        .col(0x293638).box(0,-.012,0,4.96,.095,3.21);
-      const stencil=(u,v,h=.108)=>[(u-64)*.034,h,(v-44)*.034];
-      const triangle=(a,b,c,h)=>o.tri(stencil(...a,h),stencil(...c,h),stencil(...b,h));
-      o.col(0xffab37);triangle([7,81],[88,5],[46,70],.108);
-      o.col(0xe79126);triangle([88,5],[79,80],[57,62],.108);
-      // Sweep the launch arc and four-point orbital glint on the roof.
-      o.col(0xfff1cf);
-      function sweep(t,outer){
-        const q=1-t;
-        return stencil(3*q*q+2*t*q*(outer?84:73)+104*t*t,
-          (outer?84:76)*q*q+130*t*q+25*t*t,.123);
-      }
-      for(let i=0;i<12;i++)o.quad(sweep(i/12,false),sweep(i/12,true),sweep((i+1)/12,true),sweep((i+1)/12,false));
-      o.col(0xffd27b);
-      const star=[[106,2],[110,14],[123,17],[110,21],[105,34],[102,21],[89,18],[102,14]];
-      for(let i=0;i<8;i++)triangle([106,17],star[i],star[(i+1)%8],.139);
-      // Shuttered bays and amber awnings face the lower yard.
+      // Rooftop crimson-and-gold imperial seal emblem (敖仓大印) facing camera
+      c(0,5.28,1.2,0,1,.42);
+      o.col(lacquer).box(0,0,0,3.8,1.75,.28)
+        .col(gold).box(0,.08,.16,3.45,1.45,.08)
+        .col(lacquer).box(0,.18,.21,2.95,1.15,.06)
+        .col(gold).box(0,.38,.25,1.6,.68,.06);
+      // Three arched timber loading bays with animated wooden shutters (W.SHUTTER) & warm lanterns
       for(let bay=-1;bay<=1;bay++){
         const x=bay*4.45;
         c(x,0,3.73);
-        o.col(P.seal).box(0,0,0,3.93,2.68,.25)
-          .col(0x171d1e).box(0,.08,.12,3.48,2.43,.021)
-          .col(0xc58941).box(0,2.62,.29,4.19,.213,.84);
-        // Roll into the header as the truck reverses. The darker recess
-        // stays fixed in the wall while the pallet slides into the building.
+        o.col(trim).box(0,0,0,4.05,2.78,.28)
+          .col(0x1b1511).box(0,.08,.12,3.48,2.44,.025)
+          .col(tile).box(0,2.72,.42,4.35,.26,1.08,.94);
         o.bone(W.SHUTTER,bay+1,floor+2.49)
-          .col(0x7d8277).box(0,.1,.153,3.44,2.36,.039)
-          .col(0x454b4d).box(0,1.65,.178,3.45,.48,.046);
-        for(let i=0;i<6;i++)o.col(0x555b58).box(0,.18+i*.26,.18,3.38,.034,.035);
-        o.bone().col(0x434548).box(0,.08,.53,2.52,.71,.64);
-        for(const d of both)o.col(P.stripe).box(d*1.21,.79,.53,.09,.025,.64);
-        for(const d of both)o.col(P.stripe).box(d*1.948,0,.41,.147,.82,.15);
-        lamp(o,0,2.45,.16,1.52,.076,.09,0xffdba5);
-        kit.hazard(x,.04,4.64,3.45,.23,8);
+          .col(0x6c4829).box(0,.1,.155,3.44,2.36,.042)
+          .col(gold).box(0,1.25,.185,3.45,.18,.048);
+        for(let i=0;i<5;i++)o.col(trim).box(0,.22+i*.4,.18,3.38,.05,.04);
+        o.bone().col(0x5c4c3b).box(0,.06,.52,2.52,.66,.64);
+        for(const d of both){
+          o.col(lacquer).cyl(d*1.92,0,.44,.14,2.7,7);
+          lamp(o,d*1.92,2.35,.68,.26,.4,.26,0xffc662);
+        }
       }
-      // Furnace flues with sooted rims, bands, pipe feeds and service gallery.
+      // Twin brick-and-bronze foundry kiln chimneys (matching S.flues smoke points!)
       for(let i=0;i<2;i++){
         const flue=S.flues[i],x=flue.x,h=flue.y-floor-.16;
         c(x,0,flue.z-42.8);
-        o.col(trim).cyl(0,0,0,.862,3.96,12,.752)
-          .col(0xb9ae96).cyl(0,3.94,0,.655,h-3.94,12,.537)
-          .col(0xb75336).cyl(0,h-.68,0,.585,.69,12,.568).cyl(0,h-2.05,0,.641,.643,12,.621)
-          .col(0x342f2b).lathe(0,h,0,[[.62,-.1],[.62,.16],[.448,.16],[.428,.012],[0,.012]],12);
-        for(let k=0;k<3;k++)o.col(P.edge).cyl(0,.18+k*1.43,0,.892-k*.032,.139,10);
-        o.col(P.edge).cyl(0,5.11,0,.736,.2,10);
-        lamp(o,-.558,h-.1,.19,.129,.16,.124,0xff6036);
+        o.col(0x635547).cyl(0,0,0,.95,4.1,10,.78)
+          .col(0x7c6a57).cyl(0,4.05,0,.74,h-4.05,10,.56)
+          .col(lacquer).cyl(0,h-.75,0,.62,.58,10,.6)
+          .col(0x302620).lathe(0,h,0,[[.66,-.1],[.66,.18],[.46,.18],[.44,.02],[0,.02]],10);
+        lamp(o,0,h-.06,0,.38,.18,.38,0xff7426);
       }
-      c(-8.01,2.83,4.12);
-      o.col(P.edge).box(0,0,0,3.86,.14,.91);
-      kit.rail(-8.01,2.98,4.49,3.84,0,.68);
-      for(const d of both)kit.beam([-8.01+d*1.3,1.91,3.67],[-8.01+d*1.3,2.86,4.52],.111);
-      kit.beam([-9.57,4.9,2.62],[-9.57,4.9,-1.97],.36,P.conduit);
-      kit.beam([-9.57,4.92,-1.96],[-9.57,3.54,-1.96],.36,P.conduit);
-      // Ventilation deck and wall louvers on the east end.
-      c(8.28,0,3.67);
-      o.col(P.panel).box(0,0,0,2.71,2.76,1.83)
-        .col(P.seal).box(0,.42,.92,2.29,1.97,.067);
-      for(let i=0;i<8;i++)o.col(trim).box(0,.46+i*.245,.986,2.36,.104,.126);
-      kit.cooler(8.31,2.76,3.71,2.45,1.56);
-      for(const sign of both){
-        c(sign*9.78,0,0,sign*Math.PI*.5);
-        o.col(trim).box(0,1.24,.03,6.94,1.37,.09);
-        for(let i=-2;i<=2;i++)o.col(glass).mat(.17,.52).box(i*1.34,1.45,.09,1.17,.97,.03);
-        o.mat().col(steel).box(0,.44,.04,6.64,.19,.18);
-      }
-      // A concrete apron reaches the inbound road through a break in its
-      // shoulder. Keep clear space for a full-length truck at each door.
+      // Stone courtyard apron & stacked Aocang supply crates
       c(0,-.084,7.48);
       const shoulder=G.SERVICE_X+2.5;
-      o.col(0x877e6f).box((10.85+shoulder)*.5,0,0,10.85-shoulder,.062,5.17);
-      for(let i=-2;i<=2;i++)o.col(0x6f675e).box(4.45*i,.063,0,.06,.012,5.08);
-      for(let i=-2;i<=1;i++)o.col(0xd6ae66).box(4.45*i+2.225,.078,-.09,.12,.011,4.32);
-      for(let i=-1;i<=1;i++)for(const d of both){
-        const x=4.45*i+d*.74;
-        o.col(0x776f63).box(x,.067,-.14,.26,.01,4.01);
-        for(let j=0;j<5;j++)o.col(0x675e54).box(x,.08,-1.74+j*.68,.215,.01,.14);
-      }
-      for(let i=0;i<6;i++)o.col(0xcabe9b).box(shoulder+1.43,.083,i*.8-2,1.78,.013,.29);
+      o.col(0x8e7c64).box((10.85+shoulder)*.5,0,0,10.85-shoulder,.062,5.17);
+      for(let i=-2;i<=2;i++)o.col(0x6f5f4d).box(4.45*i,.063,0,.09,.015,5.08);
       for(let i=0;i<4;i++){
         c(7.73+i%2*1.46,-.029,5.62+Math.floor(i/2)*1.13);
         caseBox(o,i%2?olive:0x83583b);
@@ -865,9 +763,7 @@
     }
 
     function serviceRoad(o) {
-      const paint=0xdccdac, stripe=0xdfa047;
-      // Join the painted junction onto the terrain apron, then descend
-      // between the mesas. Ground shading fades out past the texture edge.
+      // Ancient packed-earth imperial post road (秦直道 / 敖仓官道) with wooden mileposts.
       o.at().mat().bone();
       const strip=(x,w,a,b,y,color)=>{
         const pt=(j,z)=>[serviceX(z)+x+j*w*.5,serviceY(z)+y,z];
@@ -876,21 +772,18 @@
       for(let z=29;z<221;){
         const end=Math.min(z+(z<53?1:z<81?4:10),221);
         if(z>=38){
-          strip(0,5.48,z,end,.025,0x8c7862);
-          strip(0,5.12,z,end,.038,0x655e57);
-          for(const x of [-2.07,-.76,.76,2.07])strip(x,.21,z,end,.043,0x5c554f);
+          strip(0,5.55,z,end,.025,0x9b8262);
+          strip(0,4.85,z,end,.038,0x826c51);
+          for(const x of [-1.45,1.45])strip(x,.26,z,end,.043,0x6b5842); // wooden wheel ruts
         }
-        for(const d of both)if(d<0||end<=48||z>=53)strip(d*2.37,.10,z,end,.05,paint);
         z=end;
       }
-      for(let z=29;z<220;z+=3.0)strip(0,.117,z,z+1.42,.058,stripe);
-      strip(1.34,2.37,29.26,29.52,.069,paint);
-      // Roadside guide posts, leaving a turning gap at the service apron.
-      for(const d of both)for(let z=38;z<76;z+=6){
-        if(z===50&&d>0)continue;
-        const X=serviceX(z)+3.29*d;
-        o.at(X,serviceY(z),z).col(0x43423c).box(0,-.17,0,.183,1.04,.167)
-          .col(stripe).box(0,.57,0,.197,.303,.182);
+      for(const d of both)for(let z=38;z<76;z+=8){
+        if(z===46&&d>0)continue;
+        const X=serviceX(z)+3.35*d;
+        o.at(X,serviceY(z),z).col(0x5a3b22).cyl(0,-.15,0,.12,1.65,7)
+          .col(lacquer).box(0,1.35,0,.28,.36,.28);
+        lamp(o,0,1.4,0,.22,.26,.22,0xffbe55);
       }
       o.at().bone().mat();
     }
@@ -913,14 +806,14 @@
       const entry=Math.abs(x-G.SERVICE_X)+.31-1.24*at(31.2,27.6,z);
       const road=(z>26.5?Math.min(laneDist(x,z),entry):laneDist(x,z))+(dust-.5)*.13;
       const yard=Math.min(Math.hypot(x,z-26)-5.46,Math.hypot(Math.abs(x)-37,z-17)-4,Math.max(Math.abs(Math.abs(x)-49)-7.11,Math.abs(z)-8.74));
-      c=et.mix(c,gt(0x987e64),at(1.17,-.48,yard+fine-.51));
-      c=et.mix(c,gt(0xd4ad7d),at(3.52,2.96,road));
-      c=et.mix(c,gt(0x635c55),at(3.03,2.76,road));
-      c=et.mix(c,gt(0x6e7560),at(4.16,2.46,Math.abs(z-G.riverZ(x))+fine-.5));
+      c=et.mix(c,gt(0x9b7e5c),at(1.17,-.48,yard+fine-.51));
+      c=et.mix(c,gt(0xc49c6e),at(3.52,2.96,road));
+      c=et.mix(c,gt(0x886e51),at(3.03,2.76,road));
+      c=et.mix(c,gt(0x556847),at(4.16,2.46,Math.abs(z-G.riverZ(x))+fine-.5));
       const lot=Math.max(Math.abs(x)-11.67,Math.abs(z-29.41)-5.93);
       const loop=Math.hypot(Math.abs(x)-30.7,z-20.8);
-      c=et.mix(c,gt(0x6b625a),at(5.37,4.66,loop));
-      c=et.mix(c,gt(0x5c5755),at(.56,-.54,lot));
+      c=et.mix(c,gt(0x846c50),at(5.37,4.66,loop));
+      c=et.mix(c,gt(0x7a644b),at(.56,-.54,lot));
       const tracks=at(.28,.06,Math.abs(Math.abs(road-1.55)-.74));
       // Baked once into the existing terrain map. The tank route crosses
       // both gates at z=-1. Dust interrupts the tread marks in exposed sand.
@@ -1062,26 +955,22 @@
         const X=side*(G.HX+shoal.range(.3,5.1));
         rock(X,G.riverZ(X)+bank*shoal.range(2.3,3.4),shoal.range(.7,2.1),shoal);
       }
-      // Layered, jointed date palm fronds with lighter folded upper surfaces.
+      // Ancient Central Plains Chinese pine & cypress trees (中原苍松古柏) replacing desert palms!
       function palm(X,Z,k){
         const y=H(X,Z);
-        o.at(X,y-.31,Z,rnd()*6.28,k,0,rnd.range(-.18,.18)).bone().col(0x6c503a).cyl(0,0,0,.237,4.62,7,.112);
-        for(let j=0;j<14;j++)o.col(j%3?0x916947:0x7d593d).lathe(0,.32+j*.293,0,[[.2-j*.004,0],[.264-j*.007,.208],[.15-j*.003,.27]],6,.13,geology);
-        o.col(0x765732).cyl(0,4.17,0,.18,.42,7,.5).bone(W.WIND,y+3*k,0,.49);
-        for(let i=0;i<11;i++){
-          const t=i*2.399,dx=Math.sin(t),dz=Math.cos(t),scale=rnd.range(.82,1.17),arching=i/12;
-          const P=(r,w,h)=>[(dx*r+dz*w)*scale,4.4+h+arching*r*1.04,(dz*r-dx*w)*scale];
-          const tone=gt(i<3?0x797038:rnd.pick([0x687833,0x8a9842,0x53682c,0x617a38]));
-          for(const a of both){
-            const leaf=(x,t=0)=>P(x,t, .57*x-.548*x*x);
-            for(let l=0;l<6;l++){
-              const A=leaf(l*.332),B=leaf((l+1)*.332),C=leaf(.11+l*.332,.08*a);
-              const size=.19+.221*Math.sin(l*.68);
-              const D=leaf(l*.332+.58,size*a);
-              D[1]-=.22;
-              o.col(et.mul(tone,(.74+l*.076)*(a>0?1:.87))).tri(A,B,C).tri(C,B,A).tri(A,C,D).tri(D,C,A).tri(B,C,D).tri(D,C,B);
-            }
-          }
+        o.at(X,y-.3,Z,rnd()*6.28,k,0,rnd.range(-.12,.12)).bone()
+          .col(0x523724).cyl(0,0,0,.28,3.2,7,.16)
+          .col(0x63432c).cyl(0,2.2,0,.17,2.1,7,.08);
+        o.bone(W.WIND,y+2.8*k,0,.35);
+        // Layered dark-jade Chinese pine tiers
+        const tiers=[
+          [2.1,1.95,1.25,0x334d2c],
+          [3.1,1.65,1.15,0x3d5b32],
+          [4.0,1.25,1.05,0x496939],
+          [4.75,.78,.9,0x557640]
+        ];
+        for(const [ty,rad,ht,col] of tiers){
+          o.col(col).lathe(0,ty,0,[[rad*.42,0],[rad,.22],[rad*.55,ht*.65],[0,ht]],8,.16,geology);
         }
         o.bone().at();
       }
@@ -1161,27 +1050,24 @@
         o.at(X+d*2.4,H(X+d*2.4,Z-2.6),Z-2.6,0,.77);barrel(o,0x774031);
         for(let j=0;j<4;j++){o.at(X+d*(1.72+j*1.52),H(X+d*(1.72+j*1.52),Z+4.35),Z+4.35,.08);caseBox(o,j===1?team:olive);}
         for(let j=0;j<3;j++){o.at(X+d*(1.06+j*1.08),H(X+d*(1.06+j*1.08),Z+5.63),Z+5.63);barrel(o,j?steel:team);}
-        // Landing pad beyond the base.
+        // Stone Mohist Kite-Launch Terrace (飞鸢石台) beyond each camp.
         const padX=52*d,padZ=-15;
-        o.at(padX,H(padX,padZ)+.26,padZ).col(0x454942).cyl(0,-1,0,5.48,1,32)
-          .col(0x7d7563).lathe(0,.015,0,[[5.37,0],[4.78,0]],48)
-          .col(0x585b52).cyl(0,0,0,4.65,.012,40)
-          .col(ivory).lathe(0,.02,0,[[4.39,0],[4.04,0]],32)
-          .box(-1.42,.022,0,.74,.033,4.43).box(1.42,.022,0,.74,.033,4.43).box(0,.022,0,2.26,.033,.68);
-        for(let j=-3;j<=3;j++){
-          const len=Math.sqrt(4.6*4.6-j*j*1.27*1.27)*2;
-          o.col(0x363a38).box(j*1.27,.013,0,.037,.012,len).box(0,.015,j*1.27,len,.012,.037);
-        }
-        for(let j=0;j<28;j++){
-          const a=j*Math.PI/14;
-          o.at(padX+5.03*Math.sin(a),H(padX,padZ)+.29,padZ+5.03*Math.cos(a),a).col(j%7?0xb8a57b:0xf3ad41).box(0,0,0,.7,.014,.239);
+        o.at(padX,H(padX,padZ)+.26,padZ).col(0x6b5c49).cyl(0,-1,0,5.48,1,16)
+          .col(0x8c785d).lathe(0,.015,0,[[5.37,0],[4.78,0]],16)
+          .col(0x786752).cyl(0,0,0,4.65,.012,16)
+          .col(gold).lathe(0,.022,0,[[4.35,0],[4.0,0]],16)
+          .col(gold).lathe(0,.025,0,[[1.55,0],[1.22,0]],8);
+        for(let j=0;j<8;j++){
+          const a=j*Math.PI/4;
+          o.at(padX+4.65*Math.cos(a),H(padX,padZ)+.26,padZ+4.65*Math.sin(a))
+            .col(lacquer).cyl(0,0,0,.14,.85,7);
+          lamp(o,0,.92,0,.28,.34,.28,team);
         }
         o.at(padX,H(padX,padZ)+.26,padZ);
-        for(let j=0;j<8;j++)lamp(o,4.65*Math.cos(j*.785),.03,4.65*Math.sin(j*.785),.24,.17,.24,team);
       }
-      // Forward logistics depot. Keep the loading lane open for dispatches.
+      // Forward Aocang caravan yard (敖仓车马坪). Keep the loading lane open for dispatches.
       {
-        const P=yardPaint, asphalt=0x4e4c48, paint=0xe2d7b6, amber=0xe5a444;
+        const P=yardPaint, asphalt=0x776249, paint=0xd9b87c, amber=0xd4943a;
         const bays=[-9.3,-6.2,-3.1,0,3.1,6.2,9.3];
         const mark=(x,z,w,d,color=paint,y=.028,angle=0)=>{
           o.bone().mat().at(x,H(x,z)+y,z,angle).col(color)
@@ -1343,52 +1229,34 @@
     };
 
 }
- // Local +Z is the flight direction. The plume stretches independently of the fuselage.
+ // Local +Z is the flight direction. Ancient fire-dragon arrows & blazing trebuchet boulders.
  S.round=(kind)=>{
    const o=new Z(),motor=kind!==0,air=kind===2;
    o.bone(19).at(0,0,0,0,1,Math.PI*.5);
    if(motor){
-     o.col(air?0xb7c2bb:0x777d5a).mat(0,.28)
-       .lathe(0,0,0,[[0,-1.21],[.154,-1.21],[.178,-1.12],[.178,.82],[.166,.92],[.106,1.18],[.023,1.39],[0,1.4]],14);
-     o.col(0x373c34).cyl(0,-1.22,0,.142,.125,14,.189)
-      .col(0x333334).cyl(0,.83,0,.178,.074,14,.173)
-      .col(air?0x363d42:0xe4dcc1).lathe(0,0,0,[[.174,.9],[.13,1.13],[.091,1.26],[.028,1.391],[0,1.4]],14);
-     o.col(0xf6ad29).cyl(0,.57,0,.184,.098,14).col(0xffffff,1).cyl(0,-.68,0,.181,.264,14);
-     o.col(0x2f3538).cyl(0,-.43,0,.183,.061,14);
+     // Fire-dragon rocket arrow (火龙火箭)
+     o.col(air?0x9d7a3c:0x7a3b24).mat(0,.24)
+       .lathe(0,0,0,[[0,-1.2],[.12,-1.2],[.14,-1.05],[.14,.8],[.12,.92],[.07,1.18],[0,1.42]],10);
+     o.col(0xd8a846).cyl(0,.62,0,.155,.14,10).col(0xffffff,1).cyl(0,-.58,0,.15,.28,10);
      for(let j=0;j<4;j++){
-       // Roll around the flight axis so each fin stays at the tail.
        o.at(0,0,0,0,1,0,Math.PI/2*j+Math.PI/4);
-       const fin=(a,b,c,d,col)=>{
-         const points=[[.127,a],[.127,b],[d,c],[d,a-.058]];
-         const P=(k,y)=>[points[k][0],y,points[k][1]];
-         o.col(col);
-         for(const dir of [1,-1]){
-           const y=.018*dir;
-           const quad=[0,1,2,3].map(i=>P(i,y));
-           o.quad(...(dir>0?quad:quad.reverse()));
-         }
-         for(let j=0;j<4;j++)o.quad(P(j,.018),P(j,-.018),P((j+1)%4,-.018),P((j+1)%4,.018));
-       };
-       fin(-1.116,-.54,-.962,air?.481:.404,0x414b43);
-       if(air)fin(.103,.591,.226,.34,0x6b756e);
-       o.col(0xd8d6c8).box(.178,-.019,-.113,.025,.038,.494);
+       o.col(0xc43b28).box(.24,-.015,-.82,.32,.03,.54);
      }
      o.at(0,0,-1.22,0,1,-Math.PI/2).bone(20)
-       .col(air?0xaddbff:0xffbe58).mat(4.3,.02).lathe(0,0,0,[[0,0],[.12,0],[.132,.22],[.061,.75],[0,1.44]],10)
-       .col(0xffefc4).mat(6.6,.02).cyl(0,.001,0,.132,.267,10,.143);
+       .col(0xff9f38).mat(4.3,.02).lathe(0,0,0,[[0,0],[.12,0],[.135,.22],[.06,.78],[0,1.46]],8)
+       .col(0xffe8a0).mat(6.6,.02).cyl(0,.001,0,.13,.26,8,.14);
    }else{
-     o.col(0x515938).mat(0,.23).lathe(0,0,0,[[0,-.55],[.079,-.55],[.098,-.26],[.182,-.12],[.19,.12],[.146,.314],[.066,.481],[0,.53]],12);
-     o.col(0xe3b149).cyl(0,.12,0,.192,.079,12,.178).col(0x292c23).cyl(0,.425,0,.111,.112,12,.057);
-     for(let i=0;i<3;i++)o.at(0,0,0,0,1,0,i*Math.PI/3).col(0x5c6251).box(0,-.017,-.491,.476,.035,.22);
+     // Blazing trebuchet stone boulder (霹雳火石)
+     o.col(0x6e6252).mat(0,.18).ball(0,0,0,.32,8,1)
+       .col(0xff7824).mat(2.6,.05).ball(0,.06,-.08,.24,7,1);
    }
    return o.done();
  };
- // All three aircraft share the roster's shadow pass and rotor joints.
- // Dimensions use a nose-forward (+Z) frame, with the belly below Y=0.
+ // All three heavy Mohist airships (Night-Owl Quad, Lou-Chuan Carrier, Sky Dreadnought).
  S.supportAircraft=kind=>{
    const o=new Z().bone(30),quad=kind==='quad',ac=kind==='ac130',
-     body=quad?0x696967:ac?0x636c73:0x8e8977,edge=0x969d98,
-     shadow=0x42484c,black=0x202629,glass=0x233e4a,pi=Math.PI;
+     body=quad?0x2b2421:ac?0x6e472b:0x855a36,edge=0xc99a44,
+     shadow=0x3a281c,black=0x201815,glass=0xd98a38,pi=Math.PI;
    const metal=c=>o.col(c).mat(.012,.34);
    const band=()=>o.col(0xf8f5e6,1).mat(.21,.21);
    const lamp=()=>o.col(0xffd795).mat(2.08,.11);
@@ -1563,8 +1431,9 @@
  // (hip, knee, ankle), with the torso on a separate traversing ring.
  S.mech=tier=>{
    const o=new Z(),dog=tier===12,humanoid=tier===13,escort=tier===16,end=ut.mechReach(tier);
-   const frame=0x202631,iron=0x515b62,armor=dog?0xdda631:humanoid?0xd7ddde:tier===11?0x888e8c:0xbca27e,
-     rim=0xe5e0d1,core=escort?0xffad38:0x51ceff;
+   // Mohist bronze colossus, dark lacquerwood & warm Yangsui amber core palette
+   const frame=0x2a1f18,iron=0x5e4931,armor=dog?0xc68e32:humanoid?0xb38a42:tier===11?0x7b5636:0x8e6b3a,
+     rim=0xe5c16a,core=escort?0xffa42c:0xffc852;
    const paint=()=>o.col(0xd6d6d6,1).mat(.11,.24);
    const hot=()=>o.col(core).mat(2.25,.3);
    const metal=c=>o.col(c).mat(.014,.36);

@@ -6,31 +6,24 @@
   const {smooth,World}=WG;
   const duration=2.3,feedX=-1.87;
   function satellite(){
-    const b=new WG.Models.Builder(),alloy=0xd2dcea,white=0xf2f4ed,dark=0x202b3d,gold=0xd79e40;
-    // Low-profile bus with an insulated instrument bay and flat antennas.
-    b.mat(.16,.49).col(alloy).box(feedX,-.22,0,1.74,.47,2.42,.91,.94)
-      .col(dark).box(feedX,.25,0,1.52,.09,2.24)
-      .col(gold).box(-2.54,.33,0,.22,.15,2.22)
-      .col(white).box(-1.27,.34,0,.28,.09,2.09)
-      .col(0x73869b).box(-1.83,.34,0,.72,.14,1.89);
+    // Mohist Celestial Bronze Herald-Kite (墨家天枢信鸢) passing overhead when triggering secret lock.
+    const b=new WG.Models.Builder(),bronze=0xc99a44,wood=0x5c3a22,crimson=0xa63426,gold=0xeec463,sail=0xe4d6b5;
+    // Carved bronze-and-timber bird fuselage with hanging brass signal lantern
+    b.mat(.14,.42).col(wood).box(feedX,-.18,0,2.1,.42,1.15,.85,.88)
+      .col(bronze).box(feedX-.95,-.06,0,.78,.36,.72,.4,.55)
+      .col(gold).box(feedX+.95,.05,0,1.2,.18,1.5,.65,.85)
+      .col(crimson).box(feedX,.22,0,1.65,.12,.92);
+    // Glowing golden lantern core beneath the body
+    b.col(0xffcb5c).mat(2.2).box(feedX,-.42,0,.38,.28,.38).mat(.12,.4);
     for(const side of [-1,1]){
-      b.col(white).lathe(-1.83,.48,.48*side,[[.34,0],[.32,.055],[0,.055]],10,0,()=>.5)
-        .col(gold).box(feedX,-.12,side*1.226,1.48,.21,.07)
-        .col(dark).box(-.82,-.12,side*.54,.73,.18,.18);
-      b.col(0x5cecff).mat(2).box(-2.737,-.04,side*.87,.07,.14,.33).mat(.12,.5);
-    }
-    // A single broad photovoltaic wing. Fine metallic dividers remain
-    // subordinate to the alternating blue cell banks at strategic zoom.
-    b.at(1.26,0,0,0,1,.36).col(alloy).mat(.1,.5).box(0,-.062,0,3.57,.115,2.17)
-      .col(dark).box(0,.053,0,3.5,.026,2.1);
-    for(let col=0;col<5;col++){
-      const x=(col-2)*.68;
-      for(let row=0;row<4;row++){
-        const z=(row-1.5)*.5;
-        b.mat(.3,.29).col((col+row)%2?0x175bae:0x11468b)
-          .quad([x-.32,.084,z+.236],[x+.32,.084,z+.236],[x+.32,.084,z-.236],[x-.32,.084,z-.236]);
-      }
-      if(col<4)b.col(0x7eb2db).box(x+.34,.082,0,.026,.012,1.99);
+      // Ribbed wooden & silk glider wings with crimson Chu-Han trim
+      b.at(.75,0,side*1.55,0,side*-.18,0)
+        .col(sail).mat(.16,.24).box(0,-.04,0,2.5,.08,2.75,.72,1)
+        .col(crimson).box(-.2,.04,0,.45,.04,2.55)
+        .col(bronze).box(0,.03,-side*.6,2.3,.06,.12).box(0,.03,side*.6,2.1,.06,.12)
+        .at();
+      // Wingtip ember talismans
+      b.col(0xffb444).mat(2).box(.45,.02,side*2.92,.22,.1,.18).mat(.12,.4);
     }
     return b.done();
   }

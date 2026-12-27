@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),{createRequire}=require('n
 const root=path.resolve(__dirname,'../forge'),load=createRequire(path.join(__dirname,'../package.json'));
 const T=load('three'),{GLTFLoader}=load('three/addons/loaders/GLTFLoader.js');
 const {MeshoptSimplifier:opt}=load('meshoptimizer');
-const catalog=load('./catalog.json'),loader=new GLTFLoader();
+const catalog=require(path.join(root,'catalog.json')),loader=new GLTFLoader();
 const xyz=v=>[-v.z,v.y,v.x]; // Forge models face +X. Octant faces +Z.
 const v3=()=>new T.Vector3();
 function bone(id,name,person){
